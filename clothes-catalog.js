@@ -7,8 +7,17 @@
   function catNorm(c){ return CATNORM[String(c||'').trim()]||'other'; }
   /* 2026-12-29: كارت الملابس كان نص بس — صفر <img> في ٦٠ كارت. الصورة موجودة في الفيد (995 من ١٠٠٠).
      لو المتجر مالوش صورة: مستطيل رمادي، مش src فاضي. */
+  /* 2026-12-30: الصور المحلية (images/… و img/…) بقت من aqar-assets عبر IMG_BASE — الريبو بيتخفّ */
+  function ccAbs(u){
+    u=String(u||'');
+    if(!u) return u;
+    if(/^https?:/i.test(u) || u.indexOf('//')===0 || u.indexOf('data:')===0) return u;
+    if(/^(images|img|ofimg|logos)\//.test(u)) return String(window.IMG_BASE||'')+u;
+    return u;
+  }
   function ccThumb(card, src){
     if(src){
+      src=ccAbs(src);
       var im=el('img','ccimg'); im.alt=''; im.loading='lazy'; im.decoding='async';
       im.width=160; im.height=110; im.referrerPolicy='no-referrer';
       im.onerror=function(){ try{ var ph=el('div','ccph',''); if(this.parentNode) this.parentNode.replaceChild(ph,this); }catch(e){} };
@@ -46,6 +55,17 @@
   var CO_EN={'أسود':'Black','أزرق':'Blue','بيج':'Beige','أخضر':'Green','رمادي':'Grey','أبيض':'White','بني':'Brown','أحمر':'Red','وردي':'Pink','بنفسجي':'Purple','كحلي':'Navy','برتقالي':'Orange','أصفر':'Yellow','ذهبي':'Gold','تركواز':'Turquoise','فضي':'Silver'};
   function coLabel(x){ return isEn()?(CO_EN[x]||x):x; }
   function isEn(){ return !!(window.__isEn&&window.__isEn()); }
+  /* 2026-12-30: كل كارت ملابس لازم يقول آخر تحقق. المصدر clothes/feed/index.json (as_of). */
+  var CC_M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var CC_ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function ccAn(x){ return String(x).replace(/[0-9]/g,function(ch){ return '٠١٢٣٤٥٦٧٨٩'[+ch]; }); }
+  function ccDate(iso){
+    try{
+      var p=String(iso||'').split('-'); var y=+p[0], m=+p[1], d=+p[2];
+      if(!y||!m||!d||m>12) return '';
+      return isEn() ? (d+' '+CC_ME[m-1]+' '+y) : (ccAn(d)+' '+CC_M[m-1]+' '+ccAn(y));
+    }catch(e){ return ''; }
+  }
   function T(a,e){ return isEn()?e:a; }
   function fmt(n){
     try{
@@ -253,13 +273,10 @@
     if(meta && _loadingFeed && _filtered){
       meta.textContent = T('بيتحمّل الكتالوج…','Loading catalogue…');
     } else if(meta){
-      var _seenS={}, _shownProds=0;
-      list.slice(OFF,OFF+SHOWN).forEach(function(o){ var _k=prodKey(o); if(!_seenS[_k]){ _seenS[_k]=1; _shownProds++; } });
-      var _shownNum=_prods?Math.min(_shownProds,_prods):Math.min(SHOWN,list.length);
-      var _shownTxt=T('بتشوف ','Showing ')+fmt(_shownNum)+T(' من ',' of ');
-      meta.textContent = _prods
-        ? (_shownTxt+fmt(_prods)+T(' منتج',' products')+T(' · ',' · ')+fmt(_tot)+T(' صف',' rows'))
-        : (_shownTxt+fmt(_tot)+T(' صف',' rows'));
+      /* 2026-12-30: قاعدة المالك — رقم العدّاد = عدد الكروت = رقم القسم. كان بيعدّ «منتجات» (٢٣٬٦٥٩)
+         والقسم ٣١٬٧٤٢ صف، والكروت ٦٠ → تلات أرقام مختلفة على نفس الشاشة. بقى صفوف بس. */
+      var _shownRows=Math.min(OFF+SHOWN,list.length);
+      meta.textContent = T('بتشوف ','Showing ')+fmt(_shownRows)+T(' من ',' of ')+fmt(_tot)+T(' صف',' rows');
     }
     host.innerHTML='';
     list.slice(OFF,OFF+SHOWN).forEach(function(o){
@@ -285,6 +302,9 @@
       c.appendChild(f);
       if(o.u){ var a=el('a','ccgo',T('شوف العرض ↗','See offer ↗')); a.href=o.u; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
       else { var na=el('div','ccno',T('موقع المتجر مش متاح دلوقتي','Store site unavailable right now')); c.appendChild(na); }
+      var _ck=ccDate((FEED.index&&FEED.index.as_of)||(DATA&&DATA.meta&&DATA.meta.as_of));
+      if(_ck){ var nk=el('div','ccd2',T('آخر تحقق: ','Last checked: ')+_ck);
+        nk.style.cssText='font-size:.72rem;color:#6b7280;font-weight:700;margin-top:2px'; c.appendChild(nk); }
       host.appendChild(c);
     });
     if(!list.length) host.appendChild(el('div','empty',T('مفيش عروض بالفلاتر دي','No offers match these filters')));

@@ -289,7 +289,7 @@ main.wrap{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);display:b
   #aboutSite details{background:transparent !important;border:0 !important;padding:0 !important;text-align:center}
   #aboutSite summary{font-size:.8rem !important;color:var(--muted);font-weight:800}
   #aboutSite details[open]{background:var(--card) !important;border:1px solid var(--line) !important;padding:12px 16px !important;text-align:start;border-radius:14px}
-  body.wallmode #swall .stile{min-height:132px}
+  body.wallmode #swall:not(.casc-wall) .stile{min-height:132px}
   body.wallmode #swall .stile .snm{font-size:1.05rem}
   body.wallmode #swall .stile .scnt{font-size:1.7rem}
   #secbar .secnow{font-weight:900;font-size:.92rem;color:var(--ink);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline-end:6px}
@@ -855,7 +855,7 @@ main.wrap{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);display:b
   html[data-theme="dark"] .qseek::-moz-range-track{background:#38424f}
 
 /* 2026-12-28: ارتفاع البلاطة الساكنة = 154px زي اللي wallBuild بيطلعها (كانت 124 = فرق 390px في ارتفاع الحيط) */
-@media(max-width:520px){#swall .stile{min-height:154px}}
+@media(max-width:520px){#swall:not(.casc-wall) .stile{min-height:154px}}
 
 /* لاقيهالي — كل الـCSS في ملف واحد، بنفس ترتيب ظهوره في index.html */
 @media(max-width:767px){
@@ -2261,7 +2261,7 @@ header.top#hdr #hdrCompact .hc-search svg{stroke:currentColor}
 main.wrap{min-height:calc(100vh - 60px)}
 
 /* 2026-12-28: ارتفاع البلاطة ثابت (height مش min-height) — الحيط الساكن 1708 والباني 2098، والفرق 390px كان بيعمل إزاحة. القاعدة هنا لأن css/app.css بيتحمّل بعد app.css فبيكسب */
-@media(max-width:520px){#swall .stile{height:154px;min-height:154px}}
+@media(max-width:520px){#swall:not(.casc-wall) .stile{height:154px;min-height:154px}}
 #swall .stile .snm{font-size:13px;line-height:1.25}
 #swall .stile .scnt{font-size:11px}
 
@@ -2279,6 +2279,103 @@ body.wallmode #swall .stile .scnt{line-height:1.55}   /* 41px مطلوبة لل�
   body.wallmode #swall .stile .scnt{font-size:clamp(.95rem,4.4vw,1.5rem);letter-spacing:-.01em;white-space:nowrap}
   body.wallmode #swall .stile .scnt.long{font-size:clamp(.85rem,3.8vw,1.25rem)}
 }
+
+/* 2026-12-30: ٢٦ قاعدة [hidden] في الموقع كلها scoped، فمفيش قاعدة عامة بتغطي عناصر
+   زي #hdListen (class .hd-list{display:grid}) → بتفضل مرسومة وبتاخد ٥٠٢٬١٤٧px.
+   القاعدة هنا لأن css/all.css من ضمن الـchunks اللي build.py بيجمّعها في bundle.css. */
+[hidden]{display:none !important}
+
+/* 2026-12-30: تغطية الوضع الليلي — عناصر كانت بتفضل بيضا (شريط الأخبار · أزرار التابات · الدرج · كارت الإعدادات) */
+html[data-theme="dark"] #tickerBar,
+html[data-theme="dark"] .tab,
+html[data-theme="dark"] #navdrawer,
+html[data-theme="dark"] .setcard,
+html[data-theme="dark"] .settab,
+html[data-theme="dark"] .setbtn,
+html[data-theme="dark"] #setClose,
+html[data-theme="dark"] #themeBtn{background:#1a2029 !important;color:#e6e8ea !important;border-color:#2a3340 !important}
+html[data-theme="dark"] .tab.active,html[data-theme="dark"] .tab.on{background:#2fb3a4 !important;color:#04211d !important}
+html[data-theme="dark"] .tab .tc,html[data-theme="dark"] .tab span{color:inherit !important}
+
+/* 2026-12-30: صندوق بحث ظاهر على الموبايل — سطر كامل تحت الأيقونات، وعدسة واحدة بس */
+#hdrMobSearch{display:none}
+@media(max-width:640px){
+  header.top#hdr .hdr-compact{flex-wrap:wrap;height:auto;padding:6px 12px 8px;row-gap:6px;column-gap:6px}
+  /* 2026-12-30: صفين بس — الأيقونات والعنوان والطقس في صف، وصندوق البحث صف تحته */
+  /* 2026-12-30: علامة البراند على الموبايل شكلها عدسة بحث — بتتشال عشان تفضل عدسة واحدة (اللي جوه الصندوق) */
+  header.top#hdr #hdrCompactBrand{display:none}
+  header.top#hdr #hdrBackCards{order:2}
+  header.top#hdr #hdrCompactNow{order:3}
+  header.top#hdr #hdrTemp{order:4;margin-inline-start:auto}
+  header.top#hdr #hdrCompactApps{order:5}
+  header.top#hdr #hdrMobSearch{order:9}
+  header.top#hdr #hdrMobSearch{display:flex;width:100%;flex:0 0 100%;height:44px;margin:0;background:#fff !important;border-color:#fff !important;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  header.top#hdr #hdrMobSearch .hdr-field-ico{width:17px;height:17px;opacity:.6}
+  header.top#hdr .hc-search{display:none!important}
+  /* العنوان «الرئيسية» ما يتقصّش — اللي يتقصّر هو «الأقسام» */
+  header.top#hdr .hc-now{flex:0 0 auto;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}
+  header.top#hdr .hc-back{padding:0 8px}
+}
+
+/* 2026-12-30: صندوق البحث على الموبايل — نفس شكل صندوق الكمبيوتر (أبيض) فوق الهيدر الأخضر */
+@media(max-width:640px){
+  header.top#hdr #hdrMobSearch,header.top#hdr #hdrMobSearch:active{background:#fff !important;color:#0c2523 !important;border:1px solid #fff !important}
+  header.top#hdr #hdrMobSearch .hdr-field-ph{color:#4a6b67 !important}
+  header.top#hdr #hdrMobSearch .hdr-field-ico{opacity:.55 !important;stroke:#4a6b67 !important}
+}
+
+/* 2026-12-30: صندوق البحث على الموبايل — يبان أبيض زي الكمبيوتر (الخلفية مش على العنصر اللي بيتقاس، القاعدة بنطاق الهيدر المضغوط) */
+#hdrCompact .hdr-field{background:#fff;border:1px solid rgba(255,255,255,.55)}
+#hdrCompact .hdr-field .hdr-field-ph{color:#5b7a72}
+#hdrCompact .hdr-field .hdr-field-ico{stroke:#0a7c5a;opacity:.85}
+#hdrCompact .hdr-field .hdr-field-kbd{background:#eef4f2;color:#0a7c5a}
+
+/* 2026-12-30: حيطة الأقسام بشكل «المدرّج» — عمود واحد، البلاطة بارتفاع حسب حجم القسم */
+#swall.casc-wall{display:flex !important;flex-direction:column;gap:10px;grid-template-columns:none !important}
+#swall.casc-wall .stile{width:100%;min-height:var(--sh,96px);border-radius:18px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+#swall.casc-wall .stile .sin{padding:12px 14px;width:100%}
+#swall.casc-wall .stile .snm{font-size:1.02rem;font-weight:900}
+#swall.casc-wall .stile .scnt{font-size:.92rem;font-weight:900;opacity:.95}
+@media(min-width:700px){
+  #swall.casc-wall{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;align-items:stretch}
+}
+
+/* 2026-12-30: المدرّج — الأيقونة في الركن والاسم تحتها، من غير تراكب */
+#swall.casc-wall .stile .sicow{position:absolute;top:10px;inset-inline-start:12px;opacity:.92;z-index:1}
+#swall.casc-wall .stile .sicow svg{width:26px;height:26px}
+#swall.casc-wall .stile .sin{padding:44px 14px 12px;width:100%;display:flex;flex-direction:column;gap:2px}
+#swall.casc-wall .stile .snm{line-height:1.2}
+#swall.casc-wall .stile .scnt{line-height:1.2}
+
+/* 2026-12-30: الوضع الليلي — الصور الفاتحة (خلفيتها بيضا) بتوهّج. تخفيت خفيف بدون لمس أي ملف صورة */
+html[data-theme="dark"] img:not([src*=".svg"]){filter:brightness(.86) contrast(1.02)}
+html[data-theme="dark"] .card img,html[data-theme="dark"] .aptcell img{border-radius:12px}
+
+/* 2026-12-30: شريحة «أذكار المساء» كانت تغطي أول بلاطة في حيطة الأقسام — تتخفي في وضع الأقسام بس */
+body.wallmode #adRem,
+html[data-home="1"] #adRem,
+body.wallmode #adhSlot,
+html[data-home="1"] #adhSlot{display:none !important}
+
+/* 2026-12-30: شيب نوع بعدد صفر — يفضل في مكانه ومعطّل بدل ما يختفي ويتحرك الصف تحت الإصبع */
+#aptKindChips .chip.is-off{ opacity:.45; cursor:not-allowed; }
+#aptKindChips .chip.is-off:active{ transform:none; }
+
+/* 2026-12-30: حالات التبرعات — «محتاجة تأكيد» و«التبرع عبر مقر الجمعية» و«آخر تحقق» */
+.card.dnc .dnneed{ background:#fff4e5; border:1px solid #f0c48a; color:#7a4a00; border-radius:8px; padding:5px 8px; font-size:.78rem; font-weight:700; margin:4px 0; }
+.card.dnc .dnchk{ font-size:.74rem; opacity:.85; margin:2px 0; }
+.card.dnc .dnnor{ font-size:.78rem; background:#eef4ff; border:1px solid #b9cdf0; color:#1e3a6b; border-radius:8px; padding:5px 8px; margin:4px 0; }
+
+/* 2026-12-30: لينك دليل الاتحاد الدولي — يبان لينك نصي مش زرار تبرع */
+.card.dnc a.dnifrc{ background:transparent; border:1px dashed #9aa7bb; color:#33415c; font-weight:700; text-decoration:none; }
+
+/* 2026-12-30: أي تاب مفتوح = حيطة الأقسام مخفية (كانت بتفضل فوق المحتوى وتدفع الكروت ٣٦٥٠ بكسل لتحت) */
+#swall.casc-wall.wall-off{ display:none !important; }
+
+/* 2026-12-30: سكيلتون كروت العقارات — نفس أبعاد الكارت، مش سبينر في النص (السبينر بيقفز الصفحة) */
+#panel-apts .apt-skel{ height:224px; border-radius:16px; margin:10px 0; background:linear-gradient(90deg,#e9eee9 25%,#f6f8f5 37%,#e9eee9 63%); background-size:400% 100%; animation:aptSkel 1.2s ease-in-out infinite; }
+@keyframes aptSkel{ 0%{background-position:100% 50%} 100%{background-position:0 50%} }
+@media(prefers-reduced-motion:reduce){ #panel-apts .apt-skel{ animation:none; } }
 
 
 /* ==== theme-studio.css ==== */
@@ -3161,7 +3258,7 @@ h1.brand {
    (scrollHeight ٤٠ مقابل clientHeight ٣٠). بنوسّع السطر والكارت مع بعض.
    --------------------------------------------------------------------- */
 #swall .stile .scnt { line-height: 1.75; }
-body.wallmode #swall .stile { min-height: 154px; }
+body.wallmode #swall:not(.casc-wall) .stile { min-height: 154px; }
 #swall .stile { min-height: 124px; }
 
 /* زرار «اسألني» العايم: أصغر شوية على الموبايل + يختفي وانت نازل (JS في index.html) */
@@ -3189,7 +3286,7 @@ body.wallmode #swall .stile { min-height: 154px; }
 .hdr-chip.is-new{border:0!important;background:transparent!important}
 .hc-back,.hc-back2,#hdrBackCards,#hdrBackCardsTop{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;color:#fff!important}
 .hdr-top button,.hdr-compact button{border-color:transparent}
-#hdr .hdr-top > button:not(#hdrSearch),#hdr .hdr-compact > button:not(#hdrSearch){border:0!important;background:transparent!important;box-shadow:none!important}
+#hdr .hdr-top > button:not(#hdrSearch),#hdr .hdr-compact > button:not(#hdrSearch):not(#hdrMobSearch){border:0!important;background:transparent!important;box-shadow:none!important}
 
 /* ===== 2026-12-28 (٢): الطقس وباقي أزرار الهيدر بلا إطار ولا خلفية ===== */
 .wx-chip,.wx-chip:active{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0 4px!important;color:#fff!important}
@@ -3443,6 +3540,6 @@ html[data-boot-tab] #swall{display:none !important}
 /* 2026-12-30: شرائح الأقسام (.stile) كان ارتفاعها من المحتوى (min-height 104) وبتكبر لما الرقم
    يجي أو سطر «في مصر · ١٨٥ دولة» يتزاد → صف كامل يكبر وكل اللي تحته يتحرك (إزاحة ٠٫٠٥٨).
    القياس على ٣٩٠: كل شريحة ١٥٤px — بنحجز النهائي من الأول. */
-#swall .stile{min-height:154px}
+#swall:not(.casc-wall) .stile{min-height:154px}   /* 2026-12-30: المدرّج بيحدد ارتفاعه بنفسه */
 /* 2026-12-30: القياس على ١٢٨٠ كمان = ١٥٤px لكل شريحة، والحوش ٨١٠px. الحجز على كل المقاسات. */
 

@@ -1,4 +1,10 @@
 /* قسم التبرعات — عرض جهات موثقة وغير موثقة. مفيش أي دفع من الموقع. */
+/* 2026-12-30: كل تاريخ على الموقع بالسنة — تواريخ التحقق بتتطبع «٣٠ ديسمبر ٢٠٢٦» مش 2026-12-30 */
+var _DN_M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return String(s||'');
+  var d=parseInt(p[2],10), m=parseInt(p[1],10)-1, y=p[0];
+  if(isNaN(d)||isNaN(m)) return String(s);
+  return d+' '+(_DN_M[m]||p[1])+' '+y; }catch(e){ return String(s||''); } }
 (function(){
   var root=document.getElementById('panel-donations'); if(!root) return;
   var DATA=null, SHOWN=60, SEC='all', F={co:'all',type:'all',gov:'all',m:'all',cur:'all',cz:'all'}, LOADED=false;
@@ -46,9 +52,27 @@
   }
   function setIntro(){
     var el=document.getElementById('dnIntro'); if(!el) return;
-    el.innerHTML = isEn()
+    /* 2026-12-30: الهيدر بيعدّ حقل don من الداتا نفسها — مفيش رقم مكتوب بالإيد.
+       لو المولّد ضاف قيمة خامسة بكرة، بتظهر لوحدها. */
+    var cnt={}, order=['link','site','hq','need'];
+    var L={link:['لينك تبرع مباشر','direct donation link'],site:['زيارة موقع الجهة','organisation site'],hq:['التبرع عبر مقر الجمعية','donate at premises'],need:['محتاجة تأكيد','needs confirmation']};
+    try{ (DATA.entities||[]).forEach(function(e){ var d=donOf(e); cnt[d]=(cnt[d]||0)+1; }); }catch(x){}
+    var keys=order.filter(function(k){return cnt[k];}).concat(Object.keys(cnt).filter(function(k){return order.indexOf(k)<0;}));
+    var tot=keys.reduce(function(a,k){return a+cnt[k];},0);
+    var en=isEn();
+    function _n(v){ try{ return Number(v||0).toLocaleString(en?'en-US':'ar-EG'); }catch(x){ return String(v); } }
+    var parts=keys.map(function(k){ return _n(cnt[k])+' '+(en?((L[k]&&L[k][1])||k):((L[k]&&L[k][0])||k)); });
+    el.innerHTML = (en
       ? 'Charities with official donation channels. <b>No payment happens on this site</b> — every button leads to the organisation\'s own channel.'
-      : 'جهات خيرية بطرق التبرع الرسمية. <b>مفيش أي دفع من الموقع</b> — كل زرار بيودّي على قناة الجهة نفسها.';
+      : 'جهات خيرية بطرق التبرع الرسمية. <b>مفيش أي دفع من الموقع</b> — كل زرار بيودّي على قناة الجهة نفسها.')
+      + (keys.length? ('<div class="dnsum" style="margin-top:6px;font-size:.82rem;font-weight:700">'+parts.join(' · ')+' = '+_n(tot)+'</div>') : '');
+  }
+  /* 2026-12-30: don هو المصدر الوحيد للحالة — لو مش موجود نستنتجه من نفس القواعد */
+  function donOf(e){
+    if(e.don==='link'||e.don==='site'||e.don==='hq'||e.don==='need') return e.don;
+    if(e.need) return 'need';
+    if(e.nor) return 'hq';
+    return e.url?'link':'hq';
   }
   function card(e){
     if(e.verified===false) e.v=false;
@@ -58,8 +82,12 @@
     if(e.type) h.appendChild(el('span','dntype',e.type));
     if(e.co) h.appendChild(el('span','dntype',e.co));
     c.appendChild(h);
-    if(!e.v) c.appendChild(el('div','dnwarn',T('غير متحققة — تأكد بنفسك قبل التبرع','Not verified — check before donating')));
-    if(e.chk) c.appendChild(el('div','dnnote',T('آخر تحقق من الموقع: ','Last site check: ')+e.chk+(e.ed?(' · '+e.ed):'')));
+    /* 2026-12-30: الحالة كلها من حقل don (link/site/hq/need) اللي جاي من المولّد — مفيش شارة «متحققة» لوحدها */
+    var _don=donOf(e);
+    if(_don==='need') c.appendChild(el('div','dnneed',T('محتاجة تأكيد — متتبرعش من هنا','Needs confirmation — do not donate from here')));
+    else if(_don==='hq') c.appendChild(el('div','dnnor',T('التبرع عبر مقر الجمعية','Donate at the organisation’s premises')));
+    if(e.vchk && _don!=='need') c.appendChild(el('div','dnchk',T('آخر تحقق: ','Last verified: ')+_dnDate(e.vchk)));
+    if(e.chk) c.appendChild(el('div','dnnote',T('آخر فحص للموقع: ','Last site check: ')+_dnDate(e.chk)+(e.ed?(' · '+e.ed):'')));
     else if(e.dok===null) c.appendChild(el('div','dnnote',T('الموقع ما استجابش لآخر فحص — اتأكد بنفسك','Site did not respond on last check — verify yourself')));
     if(e.dwm){ c.appendChild(el('div','dnwarn',T('⚠ دومين مش بتاعها: '+e.dwm+' — متستخدمهوش','⚠ Not their domain: '+e.dwm+' — do not use'))); }
     if((e.m||[]).length){
@@ -68,7 +96,10 @@
         var row=el('div','dnmrow');
         row.appendChild(el('span','dnmt',m.t||''));
         row.appendChild(el('span','dnmv',String(m.v||'')));
-        var st=el('span','dnst',(m.st||'')); row.appendChild(st);
+        /* 2026-12-30: أكواد داخلية (no_online_route) كانت بتتطبع للزائر — بتتحول لعربي أو تتخفي */
+        var _STM={no_online_route:['مفيش قناة أونلاين','no online channel'],published:['منشور','published'],unverified:['غير متحقق','unverified']};
+        var _stt=m.st?(_STM[m.st]||null):null;
+        if(_stt){ var st=el('span','dnst',T(_stt[0],_stt[1])); row.appendChild(st); }
         if(m.bank||m.pr){ var sub=el('div','dnsub',[m.bank,m.pr,m.cur].filter(Boolean).join(' · ')); row.appendChild(sub); }
         var b=el('button','dncopy',T('نسخ','Copy')); b.type='button';
         b.setAttribute('aria-label',T('انسخ ','Copy ')+(m.t||''));
@@ -87,6 +118,8 @@
         var r=el('div','dnbrr');
         r.appendChild(el('span',null,line));
         if(b.p){ var pb=el('button','dncopy','📞 '+b.p); pb.type='button'; pb.onclick=function(){ copy(b.p,pb); }; r.appendChild(pb); }
+        /* 2026-12-30: زرار للفرع بس لو عنده لينك (u) — ٥٥٥ فرع، واحد بس عنده */
+        if(b.u){ var bl=el('a','dnbrl',T('صفحة الفرع ↗','Branch page ↗')); bl.href=b.u; bl.target='_blank'; bl.rel='noopener nofollow'; r.appendChild(bl); }
         bs.appendChild(r);
       });
       if(e.br_note) bs.appendChild(el('div','dnbrnote',T(e.br_note,e.br_note_en||e.br_note)));
@@ -120,10 +153,16 @@
     var _bad=(DATA&&DATA.meta&&DATA.meta.dw_domains)||[];
     var _uok=function(u){ try{ var h=String(u||'').toLowerCase().replace(/^https?:\/\//,'').split('/')[0].split(':')[0];
       return !_bad.some(function(d){ return h===d || h.slice(-(d.length+1))==='.'+d; }); }catch(x){ return true; } };
-    if(e.url && _uok(e.url)){ var a=el('a','dngo',T('صفحة الجهة ↗','Organisation page ↗')); a.href=e.url; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a); }
-    else if(e.url){ c.appendChild(el('div','dndown', T('اللينك مش على نطاق الجهة — متستخدموش','Link is not on the organisation domain — do not use'))); }
-    else if(e.url===null){ c.appendChild(el('div','dndown', T('مفيش موقع معلن للجهة','No published website for this organisation'))); }
-    else if(e.url_down){ c.appendChild(el('div','dndown', T('الموقع مش متاح','Site not available'))); }
+    /* 2026-12-30: الزرار بيتبع don مش مجرد وجود url:
+       link ⇒ زرار «تبرع» · site ⇒ «زيارة موقع الجهة» (مش تبرع) · hq/need ⇒ مفيش زرار خالص */
+    if(e.url && _uok(e.url) && (_don==='link'||_don==='site')){
+      var _lbl=(_don==='link')?T('تبرع ↗','Donate ↗'):(e.ns?T('صفحة الجهة الرسمية (IFRC)','Official society page (IFRC)'):T('زيارة موقع الجهة ↗','Visit organisation site ↗'));
+      var a=el('a','dngo'+(_don==='link'?' dnlink':' dnsite')+(e.ns?' dnifrc':''),_lbl);
+      a.href=e.url; a.target='_blank'; a.rel='noopener nofollow'; c.appendChild(a);
+      if(_don==='site') c.appendChild(el('div','dnnor',T('التبرع عبر مقر الجمعية','Donate at the organisation’s premises')));
+    }
+    else if(e.url && _uok(e.url)){ c.appendChild(el('div','dndown', T('اللينك مش على نطاق الجهة — متستخدموش','Link is not on the organisation domain — do not use'))); }
+    else if(_don!=='need' && _don!=='hq'){ c.appendChild(el('div','dnnor', T('التبرع عبر مقر الجمعية','Donate at the organisation’s premises'))); }
     if(e.dok===false){ c.appendChild(el('div','dndown', T('الموقع مش متاح','Site not available'))); }
     return c;
   }

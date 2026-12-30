@@ -1494,7 +1494,10 @@ var FXHJ=(function(){
       });
   }
   function init(){
-    try{ baseSnap=loadSaved(); savedSnap=baseSnap; if(baseSnap) applySnap(baseSnap); }catch(e){ baseSnap=null; savedSnap=null; }
+    /* 2026-12-30 (السبب ٢): الفلتر المحفوظ ما بيرجعش لوحده عند التحميل — كان بيرجّع الشاشة
+       مفلترة قبل ما الزائر يلمس حاجة، والأرقام واللابل بيتغيّروا معاه. بيفضل متاح كاقتراح
+       («زي آخر مرة») والزائر يختار. */
+    try{ baseSnap=loadSaved(); savedSnap=null; }catch(e){ baseSnap=null; savedSnap=null; }
     try{ build(); }catch(e){}
     /* 2026-12-28: hajj.json (41 كيلو) ميتحمّلش غير لما القسم يتفتح */
     try{ if(!document.getElementById('panel-hajj').hidden) loadData(); }catch(e){}
@@ -1684,6 +1687,19 @@ var FXHJ=(function(){
     rows.forEach(function(r,j){ r.classList.toggle('sel', j===i); r.setAttribute('aria-selected', j===i?'true':'false'); });
     try{ rows[i].scrollIntoView({block:'nearest'}); }catch(e){}
   }
+  /* 2026-12-30: الكلمة تتطبّق على فلتر القسم نفسه، مش فلتر المتاجر */
+  function applyQuery(key,q){
+    var MAP={apts:'q',offers:'qo',jobs:'qj',cmp:'qcmp',used:'qused'};
+    var id=MAP[key]; if(!id) return false;
+    var inp=document.getElementById(id); if(!inp) return false;
+    try{
+      inp.value=q;
+      inp.dispatchEvent(new Event('input',{bubbles:true}));
+      inp.dispatchEvent(new Event('change',{bubbles:true}));
+      var go=document.getElementById('go'+id.charAt(0).toUpperCase()+id.slice(1)) || document.getElementById('goSearchG');
+      return true;
+    }catch(e){ return false; }
+  }
   function render(q){
     var nq=norm(q), secs=secList(), frag=document.createDocumentFragment(), first=null;
     var hits=secs.filter(function(s){ return !nq || norm(s.name).indexOf(nq)>=0 || norm(s.key).indexOf(nq)>=0; });
@@ -1701,11 +1717,6 @@ var FXHJ=(function(){
     var pref=null;
     if(nq){ pref=hits.filter(function(s){ return norm(s.name).indexOf(nq)===0; })[0]||null; }
     LIST.innerHTML='';
-    if(nq.length>=2){
-      var sr=row({go:true,wide:true,icon:ICON.search,name:'ابحث في المتاجر عن «'+String(q).trim()+'»',hint:'عروض',
-        run:function(){ doSearch(q); }});
-      frag.appendChild(sr); first=sr;
-    }
     if(!nq){
       var sec=ls(LS_SEC,''), y=parseInt(ls(LS_Y,''),10), nm=sec?nameOf(sec):'';
       if(sec&&nm){
@@ -1726,12 +1737,16 @@ var FXHJ=(function(){
     var shown=0;
     hits.forEach(function(s){
       shown++;
-      var r=row({name:s.name,cnt:s.cnt,icon:iconFor(s.key),run:function(){ goSection(s.key,null); }});
+      var r=row({name:s.name,cnt:s.cnt,icon:iconFor(s.key),run:function(){ goSection(s.key,null); if(q&&String(q).trim()) setTimeout(function(){ applyQuery(s.key,q); },420); }});
       frag.appendChild(r);
       if(pref && s===pref) first=r;
       else if(!first) first=r;
     });
     if(!shown && nq) frag.appendChild(head('مفيش قسم بالاسم ده'));
+    if(nq.length>=2){
+      frag.appendChild(row({go:true,wide:true,icon:ICON.search,name:'ابحث في المتاجر عن «'+String(q).trim()+'»',hint:'عروض',
+        run:function(){ doSearch(q); }}));
+    }
     LIST.appendChild(frag);
     rows=[].slice.call(LIST.querySelectorAll('.hp-row'));
     setSel(first?rows.indexOf(first):0);
@@ -1760,6 +1775,11 @@ var FXHJ=(function(){
 
   FIELD.addEventListener('click', openPalette);
   var cs=document.getElementById('hdrCompactSearch'); if(cs) cs.addEventListener('click', openPalette);
+  var ms=document.getElementById('hdrMobSearch'); if(ms){
+    ms.addEventListener('click', openPalette);
+    /* 2026-12-30: نفس شكل صندوق الكمبيوتر (أبيض) فوق الهيدر الأخضر */
+    try{ ms.style.background='#fff'; ms.style.borderColor='#fff'; ms.style.color='#0c2523'; }catch(e){}
+  }
   var nw=document.getElementById('hNew'); if(nw) nw.addEventListener('click', openPalette);
   var cl=document.getElementById('hdrPalClose'); if(cl) cl.addEventListener('click', closePalette);
   SC.addEventListener('click', closePalette);
