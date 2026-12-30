@@ -15,10 +15,14 @@ jobs:
           set -e
           curl -sL -o /tmp/src.tgz https://codeload.github.com/ilaaltalathum/aqar-wazaef/tar.gz/refs/heads/main
           rm -rf /tmp/src && mkdir -p /tmp/src
-          tar -xzf /tmp/src.tgz -C /tmp/src --strip-components=1 --exclude='*/img/*' --exclude='*/images/*' --exclude='*/ofimg/*' --exclude='*/audio/*' --exclude='*/mushaf/*' --exclude='*/node_modules/*'
+          tar -xzf /tmp/src.tgz -C /tmp/src --strip-components=1 \
+            --exclude='*/img/*' --exclude='*/images/*' --exclude='*/ofimg/*' \
+            --exclude='*/audio/*' --exclude='*/mushaf/*' --exclude='*/node_modules/*'
           cd /tmp/src
           grep -rhoE '[A-Za-z0-9_@./%-]+\.(webp|jpe?g|png|gif|svg)' . | sort -u > /tmp/refs.txt || true
-          grep -E '^(img|images|logos)/' /tmp/refs.txt | sed 's|^|aqar-wazaef-main/|' > /tmp/list.txt || true
+          sed 's|.*/||' /tmp/refs.txt | sort -u > /tmp/names.txt
+          # every image file whose basename is referenced anywhere, plus all of mushaf/
+          tar -tzf /tmp/src.tgz | grep -E '^[^/]+/(img|images|logos)/' | grep -F -f /tmp/names.txt > /tmp/list.txt || true
           echo aqar-wazaef-main/mushaf >> /tmp/list.txt
           tar -xzf /tmp/src.tgz -C /tmp/src --strip-components=1 -T /tmp/list.txt || true
           sed -i 's|https://ilaaltalathum.github.io/aqar-assets/|/|g' js/bundle-d.js js/inline-bundle.js app.js
