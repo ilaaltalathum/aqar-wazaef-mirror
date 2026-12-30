@@ -244,7 +244,7 @@ performance.mark("iblk1_s");
     im.onerror=function(){ try{ a.classList.add("nop"); if(im.parentNode) im.parentNode.removeChild(im); }catch(e){} };
     im.onload=function(){ a.classList.remove("nop"); };
     /* absUrl may live in the other <script> block — local fallback keeps the wall photos loading */
-    var absUrl=window.absUrl||function(u){ try{ u=String(u==null?"":u); if(/^(https?:)?\/\//i.test(u)||u.indexOf("data:")===0) return u; if(/^(img|images|ofimg|logos)\//.test(u)) return "/"+u; return new URL(u, document.baseURI).href; }catch(e){ return u; } };
+    var absUrl=window.absUrl||function(u){ try{ u=String(u==null?"":u); if(/^(https?:)?\/\//i.test(u)||u.indexOf("data:")===0) return u; if(/^(img|images|ofimg|logos)\//.test(u)) return "https://ilaaltalathum.github.io/aqar-assets/"+u; return new URL(u, document.baseURI).href; }catch(e){ return u; } };
     im.src=encodeURI(absUrl(src));
     a.insertBefore(im,a.firstChild);
   }

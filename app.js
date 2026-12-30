@@ -1564,7 +1564,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     });
   }
   var offersPromise=null, splitStarted=false;
-  var IMG_BASE="/";
+  var IMG_BASE="https://ilaaltalathum.github.io/aqar-assets/";
   function absUrl(u){ try{ u=String(u==null?"":u); if(/^(https?:)?\/\//i.test(u)||u.indexOf("data:")===0) return u;
     /* صور الشقق بقت في مستودع الموقع نفسه (img/apt) — مش aqar-assets */
     if(/^img\/apt\//.test(u)) return new URL(u, document.baseURI).href;
