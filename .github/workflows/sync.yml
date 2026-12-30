@@ -1,0 +1,33 @@
+name: sync-from-source
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch and prepare source
+        run: |
+          set -e
+          curl -sL -o /tmp/src.tgz https://codeload.github.com/ilaaltalathum/aqar-wazaef/tar.gz/refs/heads/main
+          rm -rf /tmp/src && mkdir -p /tmp/src
+          tar -xzf /tmp/src.tgz -C /tmp/src --strip-components=1 --exclude='*/img/*' --exclude='*/images/*' --exclude='*/ofimg/*' --exclude='*/audio/*' --exclude='*/mushaf/*' --exclude='*/node_modules/*'
+          cd /tmp/src
+          grep -rhoE '[A-Za-z0-9_@./%-]+\.(webp|jpe?g|png|gif|svg)' . | sort -u > /tmp/refs.txt || true
+          grep -E '^(img|images|logos)/' /tmp/refs.txt | sed 's|^|aqar-wazaef-main/|' > /tmp/list.txt || true
+          echo aqar-wazaef-main/mushaf >> /tmp/list.txt
+          tar -xzf /tmp/src.tgz -C /tmp/src --strip-components=1 -T /tmp/list.txt || true
+          sed -i 's|https://ilaaltalathum.github.io/aqar-assets/|/|g' js/bundle-d.js js/inline-bundle.js app.js
+          sed -i 's|https://ilaaltalathum.github.io/aqar-wazaef||g' index.html tv-preview.html
+      - name: sync into repo
+        run: rsync -a --delete --exclude '.git' --exclude '.github' /tmp/src/ ./
+      - name: commit
+        run: |
+          git config user.name "IlaAlTalathum"
+          git config user.email "ilaaltalathum@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "sync $(date -u +%Y-%m-%dT%H:%MZ)" && git push; fi
