@@ -16,17 +16,27 @@ jobs:
           curl -sL -o /tmp/src.tgz https://codeload.github.com/ilaaltalathum/aqar-wazaef/tar.gz/refs/heads/main
           rm -rf /tmp/src && mkdir -p /tmp/src
           tar -xzf /tmp/src.tgz -C /tmp/src --strip-components=1 \
-            --exclude='*/img/*' --exclude='*/images/*' --exclude='*/ofimg/*' \
-            --exclude='*/audio/*' --exclude='*/mushaf/*' --exclude='*/node_modules/*'
+            --exclude='*/ofimg/*' --exclude='*/node_modules/*' --exclude='*/audio/hadith/bukhari/*.mp3'
           cd /tmp/src
-          grep -rhoE '[A-Za-z0-9_@./%-]+\.(webp|jpe?g|png|gif|svg)' . | sort -u > /tmp/refs.txt || true
-          sed 's|.*/||' /tmp/refs.txt | sort -u > /tmp/names.txt
-          # every image file whose basename is referenced anywhere, plus all of mushaf/
-          tar -tzf /tmp/src.tgz | grep -E '^[^/]+/(img|images|logos)/' | grep -F -f /tmp/names.txt > /tmp/list.txt || true
-          echo aqar-wazaef-main/mushaf >> /tmp/list.txt
-          tar -xzf /tmp/src.tgz -C /tmp/src --strip-components=1 -T /tmp/list.txt || true
           sed -i 's|https://ilaaltalathum.github.io/aqar-assets/|/|g' js/bundle-d.js js/inline-bundle.js app.js
           sed -i 's|https://ilaaltalathum.github.io/aqar-wazaef||g' index.html tv-preview.html
+          python3 - <<'PY'
+          import os,re
+          names=set()
+          pat=re.compile(r'[A-Za-z0-9_@./%-]+\.(?:webp|jpe?g|png|gif|svg)')
+          for root,d,fs in os.walk('.'):
+              for f in fs:
+                  if f.endswith(('.html','.js','.json','.css','.svg')):
+                      try: s=open(os.path.join(root,f),encoding='utf-8',errors='ignore').read()
+                      except Exception: continue
+                      for m in pat.findall(s): names.add(m.split('/')[-1])
+          n=0
+          for root,d,fs in os.walk('img'):
+              for f in fs:
+                  if f not in names:
+                      os.remove(os.path.join(root,f)); n+=1
+          print('pruned',n,'unreferenced img files')
+          PY
       - name: sync into repo
         run: rsync -a --delete --exclude '.git' --exclude '.github' /tmp/src/ ./
       - name: commit
