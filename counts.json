@@ -1,5 +1,5 @@
 {
- "offers": 30940,
+ "offers": 30900,
  "offers_rows": 34176,
  "offers_categories": {
   "ألبان وأجبان": 622,
@@ -393,9 +393,9 @@
  },
  "cmp": 108,
  "clothes": 31742,
- "apts": 3011,
+ "apts": 3012,
  "apts_by_kind": {
-  "apartment": 2311,
+  "apartment": 2312,
   "shop": 482,
   "land": 142,
   "factory": 38,
@@ -403,11 +403,11 @@
   "cemetery": 5,
   "garage": 1
  },
- "jobs": 22,
+ "jobs": 26,
  "stores": 55,
- "govjobs": 6,
+ "govjobs": 10,
  "housing": 6,
- "courses": 10,
+ "courses": 12,
  "shoes": 88,
  "news": 60,
  "initiatives": 99,
@@ -433,7 +433,7 @@
  "adhan": 5,
  "hajj": 170,
  "fav": 0,
- "donations": 746,
+ "donations": 902,
  "donations_verified": 608,
  "donations_needs_confirmation": 133,
  "donations_failed": 0,
@@ -450,13 +450,13 @@
  "clothes_stores": 45,
  "clothes_delivery": 11,
  "offers_cat_clothes": 26742,
- "apts_total": 3011,
+ "apts_total": 3012,
  "apts_by_deal": {
-  "sale": 2385,
+  "sale": 2386,
   "rent": 626
  },
  "apts_by_deal_kind": {
-  "sale|apartment": 1934,
+  "sale|apartment": 1935,
   "rent|apartment": 377,
   "rent|land": 4,
   "rent|shop": 187,

@@ -79,6 +79,12 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
     var c=el('article','card dnc'+(e.v?'':' unv'));
     var h=el('div','dnh');
     h.appendChild(el('b',null,e.name||''));
+    /* 2026-12-31 (الأب): صفوف الفروع (١٧٢) لازم تعرض الجهة الأم. */
+    try{
+      if(e.parent_name && String(e.parent_name).trim() && String(e.parent_name).trim()!==String(e.name||'').trim()){
+        h.appendChild(el('span','dntype',T('فرع من: ','Branch of: ')+(e.parent_short||e.parent_name)));
+      }
+    }catch(err){}
     if(e.type) h.appendChild(el('span','dntype',e.type));
     if(e.co) h.appendChild(el('span','dntype',e.co));
     c.appendChild(h);
@@ -196,9 +202,15 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
         var row=el('div','ccr');
         var all=el('button','chip'+(F[key]==='all'?' active':'')); all.type='button';
         var al=el('span','lbl',T('الكل','All')); all.appendChild(al);
-        /* ٢٠٢٦-١٢-٣١: «الكل» كانت عريانة وسط شيب كلها أرقام — بقت مجموع نفس اللي تحتها */
-        var _grpTot=0; Object.keys(obj).forEach(function(k){ _grpTot+=(obj[k]||0); });
-        all.appendChild(cnt(_grpTot));
+        /* ٢٠٢٦-١٢-٣١ (الأب): «الكل» = عدد الجهات اللي الكليك بيرجّعها فعلًا (باقي الفلاتر مطبقة)،
+           مش مجموع الوسوم. المجال كان ١٤٠٦ والمحافظة ٤٢٠ والتوتال ٧٤٦. */
+        var _allN=0;
+        try{
+          var _saved=F[key]; F[key]='all';
+          _allN=DATA.entities.filter(pass).length;
+          F[key]=_saved;
+        }catch(e){ _allN=DATA.entities.length; }
+        all.appendChild(cnt(_allN));
         all.onclick=function(){ F[key]='all'; SHOWN=60; render(); }; row.appendChild(all);
         keys.sort(function(a,b){ return obj[b]-obj[a]; }).forEach(function(k){
           var b=el('button','chip'+(F[key]===k?' active':'')); b.type='button';
@@ -250,7 +262,8 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
     return fetch('donations/donations.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ if(!j) throw 0;
         try{ var _dw=(j.meta&&j.meta.dw_domains)||[]; var _hid=0;
-          j.entities=(j.entities||[]).filter(function(e){ return true; });
+          /* 2026-12-31 (الأب): أي صف فيه merged_from = صف مدموج — ميتعرضش للزائر. */
+          j.entities=(j.entities||[]).filter(function(e){ return !e.merged_from; });
           try{ j.entities.forEach(function(e){ if(e.cc&&e.co&&!CO_CC[e.co]) CO_CC[e.co]=e.cc; }); }catch(e){}
           window.__dnHidden=_hid; }catch(_x){}
         LOADING=false; DATA=j; LOADED=true; render();
@@ -267,12 +280,16 @@ function _dnDate(s){ try{ var p=String(s||'').split('-'); if(p.length<3) return 
     return fetch('donations/first.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){
         if(!j || !j.entities || !j.entities.length){ LOADING=false; return loadFull(); }
+        try{ j.entities=(j.entities||[]).filter(function(e){ return !e.merged_from; }); }catch(e){}
         DATA=j; LOADED=true; LOADING=false; render();
         try{ var tot=(j.meta&&j.meta.counts&&j.meta.counts.entities)||j.entities.length;
              var t=document.querySelector('.stile[data-skey="donations"] .scnt'); if(t) t.textContent=String(tot);
              try{ var nt=document.getElementById('n-donations'); if(nt && !(nt.textContent||'').trim()) nt.textContent=String(tot).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x];}); }catch(e){} }catch(e){}
         fetch('donations/donations.json?v='+b,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
-          .then(function(fj){ if(fj && fj.entities && fj.entities.length){ DATA=fj; render(); } }).catch(function(){});
+          .then(function(fj){ if(fj && fj.entities && fj.entities.length){
+                 /* 2026-12-31 (الأب): الملف الكامل فيه الصفوف المدموجة — تتشال هنا كمان، مش في الصفحة الأولى بس. */
+                 fj.entities=fj.entities.filter(function(e){ return !e.merged_from; });
+                 DATA=fj; render(); } }).catch(function(){});
       })
       .catch(function(){ LOADING=false; return loadFull(); });
   }

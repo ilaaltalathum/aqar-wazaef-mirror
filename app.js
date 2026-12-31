@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2026-12-31-1532-c0497d";
+  var BUILD = "2027-01-01-0052-34cccd";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -559,9 +559,32 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   function aptIdxPool(){
     return (window.APT_IDX && window.APT_IDX.length) ? window.APT_IDX : (state.data.apartments||[]);
   }
+  /* 2026-12-31 (الأب): شيب «٢ غرف ١٠٥» كان بيطلّع ٠ نتيجة لأن الشيب بيعد من فهرس الـ٣٠١١
+     بينما القايمة بتترسم من الصفحات المحمّلة (٢٨٠). لما الفلتر يطلب صفوف مش محمّلة بنجيب
+     باقي الصفحات فورًا ونعيد الرسم — نفس المصدر للشيب والنتايج والعدّاد. */
+  function aptLoadAll(){
+    if(window.__aptAllLoad) return; window.__aptAllLoad=1;
+    var pages=(typeof COUNTS!=="undefined"&&COUNTS&&COUNTS.apt_pages)||20;
+    (function next(n){
+      if(n>=pages){ window.__aptAllLoaded=1; try{ renderApts(); }catch(e){} return; }
+      loadJson("apt/p"+n+".json").then(function(k){
+        var more=(k&&k.items)||[];
+        if(more.length && state.data && state.data.apartments){
+          var seen={}; state.data.apartments.forEach(function(x){ seen[x.id]=1; });
+          more.map(mapAptItem).forEach(function(x){ if(!seen[x.id]){ seen[x.id]=1; state.data.apartments.push(x); } });
+        }
+        next(n+1);
+      }).catch(function(){ next(n+1); });
+    })(1);
+  }
+  function aptIdxCount(){
+    try{ if(window.APT_IDX&&APT_IDX.length) return aptFiltered([],APT_IDX).length; }catch(e){}
+    return 0;
+  }
   function aptFiltered(skip){
     var pool=arguments[1];   /* بركة بديلة (فهرس) — البوابة بتشترط التوقيع ده */
     skip=skip||[];
+
     function on(k){ return skip.indexOf(k)<0; }
     var list=(pool||state.data.apartments||[]).slice();
     if(on("area")&&state.selectedAreas.length){ var _sel=state.selectedAreas.map(norm); list=list.filter(function(r){ return _sel.indexOf(norm(r.area))>=0; }); }
@@ -595,9 +618,24 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       list=list.filter(function(r){ var z=r.size_m2; if(z===null||z===undefined||z==="") return false; z=Number(z);
         if(state.szMin!=null&&z<state.szMin) return false; if(state.szMax!=null&&z>state.szMax) return false; return true; });
     }
-    if(on("smart")&&typeof FXAPT!=="undefined"&&FXAPT.anySmart()){ list=list.filter(FXAPT.passSmart); }
+    /* 2026-12-31 (الأب): الفلتر السريع بقى على فلاج الصف من الفهرس v42 — نفس المصدر اللي عدّاد الشيبة
+       بيتحسب منه. مفيش إعادة حساب من نص الصفحات. */
+    if(on("smart")&&typeof FXAPT!=="undefined"&&FXAPT.anySmart()){
+      /* 2026-12-31 (الأب): مجموعة الـid بتيجي من الفهرس بعد تطبيق **كل** الفلاتر التانية عليه،
+         وبعدها الصفوف بتتفلتر بالـid بس — عشان الفلترة متتطبقش مرتين على مصدرين مختلفين
+         (كانت بتسقط صف واحد: ١٣٤٦ في النص و١٣٤٧ في الشيب). */
+      var _ids={};
+      try{
+        var _base=aptFiltered(["smart"], (window.APT_IDX&&APT_IDX.length)?APT_IDX:null);
+        _base.forEach(function(x){ if(FXAPT.passFlags(x)) _ids[String(x.id)]=1; });
+      }catch(e){}
+      var _src=(pool||state.data.apartments||[]);
+      return _src.filter(function(r){ return _ids[String(r.id)]; });
+    }
     APT_FKEYS.forEach(function(k){
-      if(on(k)&&APTF[k]!=="all"){ var gf=APT_FGET[k]; list=list.filter(function(r){ return aptNorm(gf(r))===APTF[k]; }); }
+      /* 2026-12-31: المقارنة كانت نص بحرف — قيمة الشيب رقمية والداتا نصية (أو العكس) ⇒ صفر نتايج
+         مع شيب مكتوب عليه رقم. بنوحّد الطرفين قبل المقارنة. */
+      if(on(k)&&APTF[k]!=="all"){ var gf=APT_FGET[k]; list=list.filter(function(r){ return aptNorm(gf(r))===aptNorm(APTF[k]); }); }
     });
     if(on("q")&&state.q){
       var q=state.q.trim().toLowerCase();
@@ -671,7 +709,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     if(_m2) _specs.push(arNum(_m2,0)+" م²");
     if(_fin) _specs.push(_fin);
     if(r.furnished===true||r.fu===true||r.fu==="yes"||r.fu==="مفروش"||r.furnished==="مفروش") _specs.push("مفروش");
-    if(_floor) _specs.push("دور "+(_floor===String(_floor)&&isNaN(Number(_floor))?_floor:arNum(_floor,0)));
+    /* 2026-12-31 (الأب): floor "0" معناه أرضي — يتعرض «دور أرضي» والقيمة تفضل "0" في الداتا
+       (الفلتر بيشترط "0" بالحرف). */
+    if(_floor!==undefined && _floor!==null && String(_floor).trim()!==""){
+      var _fl=String(_floor).trim();
+      if(_fl==="0"||_fl==="٠"||_fl==="صفر") _specs.push("دور أرضي");
+      else _specs.push("دور "+(isNaN(Number(_fl))?_fl:arNum(_fl,0)));
+    }
     if(_pay) _specs.push(_pay);
     if(_specs.length){
       var _sp=el("div",""); _sp.style.cssText="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:100%;padding:0 2px";
@@ -966,6 +1010,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var f=buildFacets();
     host.innerHTML="";
     function group(title,items,apply,openByDefault){
+      /* 2026-12-31 (الأب): شيب مكتوب عليه صفر مايتعرضش — يا مخفي يا معطّل.
+         بنشيله من العرض إلا لو هو المختار (المختار لازم يفضل ظاهر عشان الزائر يشيله). */
+      items=items.filter(function(i){ return (i.n>0)||i.sel; });
       if(!items.length) return;
       var d=document.createElement("details");
       if(openByDefault||items.some(function(i){return i.sel;})) d.open=true;
@@ -1088,7 +1135,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(!_cSale&&!_cRent){ all.forEach(function(r){ var d=String(r.deal||""); if(d==="sale") _cSale++; else if(d==="rent") _cRent++; }); }
         /* 2026-12-30: لحد ما الفهرس يوصل مفيش أرقام — رقم صغير بيقفز بعد ثانية أسوأ من «…» */
         var _pend=!(window.APT_IDX&&window.APT_IDX.length)&&!window.__APT_IDX_FAIL;
-        var _defs=[{k:"sale",l:"للبيع",e:"For sale",n:_pend?null:_cSale},{k:"rent",l:"للإيجار",e:"For rent",n:_pend?null:_cRent},{k:"all",l:"الكل",e:"All",n:_pend?null:(_cSale+_cRent)}];
+        var _defs=[{k:"sale",l:"للبيع",e:"For sale",n:_pend?null:_cSale},{k:"rent",l:"للإيجار",e:"For rent",n:_pend?null:_cRent},{k:"all",l:"بيع وإيجار",e:"Sale + rent",n:_pend?null:(_cSale+_cRent)}];
         dhost.innerHTML="";
         _defs.forEach(function(d){
           var b=document.createElement("button"); b.type="button";
@@ -1127,7 +1174,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         }
       }catch(e){}
       _present.sort(function(a,b){ var ia=_order.indexOf(a),ib=_order.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib); });
-      var defs=[{k:"all",l:"الكل",e:"All"}].concat(_present.map(function(k){ var L2=KIND_L[k]||[k,k]; return {k:k,l:L2[0],e:L2[1]}; }));
+      /* 2026-12-31 (الأب): «الكل» في النوع كانت بتوهم إنها كل الصفوف وهي بتمسح النوع بس */
+      var defs=[{k:"all",l:"كل الأنواع",e:"All types"}].concat(_present.map(function(k){ var L2=KIND_L[k]||[k,k]; return {k:k,l:L2[0],e:L2[1]}; }));
       host.innerHTML="";
       defs.forEach(function(d){
         var b=document.createElement("button"); b.type="button";
@@ -1184,11 +1232,18 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       }
       if(state.aptIO) state.aptIO.observe(more);
     }
+    try{ var _fb2=$("fxSheetDone"); if(_fb2){ var _r2=aptIdxCount(); _fb2.textContent="وريني "+fmt(_r2||list.length)+" نتيجة"; } }catch(e){}
     var emp=$("aptsEmpty");
     if(emp){
-      if(list.length===0 && typeof FXAPT!=="undefined"){ FXAPT.renderEmpty(emp); }
-      else if(list.length===0){ emp.textContent=window.__loadingText("مفيش نتايج بالفلتر ده."); }
-      emp.hidden = list.length>0;
+      var _idxN=aptIdxCount();
+      if(list.length===0 && _idxN>0 && !window.__aptAllLoaded){
+        /* الفهرس يقول فيه نتايج — القايمة ناقصة صفحات، مش «مفيش نتايج» */
+        aptLoadAll();
+        emp.textContent="بنجيب النتايج… ("+fmt(_idxN)+")";
+        emp.hidden=false;
+      } else if(list.length===0 && typeof FXAPT!=="undefined"){ FXAPT.renderEmpty(emp); emp.hidden=false; }
+      else if(list.length===0){ emp.textContent=window.__loadingText("مفيش نتايج بالفلتر ده."); emp.hidden=false; }
+      else { emp.hidden=true; }
     }
     if(typeof FXAPT!=="undefined"){ try{
       /* 2026-12-29: العدّاد لازم يعكس فلتر بيع/إيجار + النوع. كان «من ٢٢٢٩» والافتراضي بيع+شقق (١١١١). */
@@ -1345,12 +1400,23 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var all=(state.data&&state.data.jobs)||[];
     var groups=[
       {k:"mode",label:"مكان العمل",get:function(r){return r.work_mode;},map:MODE_L},
-      {k:"country",label:"البلد",get:function(r){return r.country;},map:{}},
+      /* 2026-12-31 (الأب): أسماء الدول بالعربي + شيبة «غير محدد» للوظايف اللي من غير بلد
+         (١٠ وظايف ريموت) — «الكل» لازم يساوي مجموع الشيبات بالحرف. */
+      {k:"country",label:"البلد",get:function(r){return r.country||"__none";},
+       map:{"__none":"غير محدد","Egypt":"مصر","Tunisia":"تونس","United Arab Emirates":"الإمارات","Saudi Arabia":"السعودية",
+            "Qatar":"قطر","Kuwait":"الكويت","Jordan":"الأردن","Oman":"عُمان","Bahrain":"البحرين","Morocco":"المغرب",
+            "Algeria":"الجزائر","Lebanon":"لبنان","Iraq":"العراق","Turkey":"تركيا","Germany":"ألمانيا","USA":"أمريكا",
+            "United States":"أمريكا","UK":"بريطانيا","United Kingdom":"بريطانيا","Canada":"كندا","Netherlands":"هولندا",
+            "France":"فرنسا","Spain":"إسبانيا","Italy":"إيطاليا","Sweden":"السويد","Norway":"النرويج","Denmark":"الدنمارك",
+            "Switzerland":"سويسرا","Austria":"النمسا","Ireland":"أيرلندا","Belgium":"بلجيكا","Poland":"بولندا","India":"الهند",
+            "Pakistan":"باكستان","Philippines":"الفلبين","Malaysia":"ماليزيا","Singapore":"سنغافورة","China":"الصين",
+            "Japan":"اليابان","Australia":"أستراليا","South Africa":"جنوب أفريقيا","Nigeria":"نيجيريا","Kenya":"كينيا",
+            "Sudan":"السودان","Syria":"سوريا","Yemen":"اليمن","Libya":"ليبيا","Palestine":"فلسطين","Russia":"روسيا"}},
       {k:"accepts",label:"بتقبل مصريين",get:function(r){ if(r.accepts_egypt===true) return "yes"; if(r.accepts_egypt===false) return "no"; return "unknown"; },map:{yes:"أيوه",no:"لأ",unknown:"مش معلن"}}
     ];
     groups.forEach(function(g){
       var pool=jobsFiltered([g.k]);
-      var vals={__all:pool.length}; pool.forEach(function(r){ var v=g.get(r); if(v) vals[v]=(vals[v]||0)+1; });
+      var vals={__all:pool.length}; pool.forEach(function(r){ var v=g.get(r); if(v||g.k==="country") { v=v||"__none"; vals[v]=(vals[v]||0)+1; } });
       var keys=Object.keys(vals).filter(function(k){return k!=="__all";});
       if(keys.length<2) return;
       var row=el("div","fgroup");
@@ -1507,7 +1573,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var list=(state.data.jobs||[]).filter(function(j){return (j.status||"active")==="active";}).filter(function(j){return !on("type")||state.type==="all"||(j.type||"أخرى")===state.type;});
     if(on("role")&&state.roles.length) list=list.filter(function(j){return state.roles.some(function(r){return jobMatchesRole(j,r);});});
     if(on("mode")&&JOBF.mode!=="all") list=list.filter(function(j){ return j.work_mode===JOBF.mode; });
-    if(on("country")&&JOBF.country!=="all") list=list.filter(function(j){ return j.country===JOBF.country; });
+    if(on("country")&&JOBF.country!=="all") list=list.filter(function(j){ return (j.country||"__none")===JOBF.country; });
     if(on("accepts")&&JOBF.accepts!=="all") list=list.filter(function(j){
       var v=(j.accepts_egypt===true)?"yes":((j.accepts_egypt===false)?"no":"unknown");
       return v===JOBF.accepts;
@@ -2958,7 +3024,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         host.innerHTML="";
         var n=0; try{ n=Object.keys(PCH||{}).length; }catch(e){ n=0; }
         if(!n) return;
-        var b=el("button","chip"+(state.pchOnly?" active":""),"اتغيّر سعره +١٠٪ ("+fmt(n)+")");
+        var _pst=0; try{ stores().forEach(function(st){ var hit1=(st.offers||[]).some(function(o){ return !o.ref && pchLookup(o.store||st.name,o.item); }); if(hit1) _pst++; }); }catch(e){ _pst=0; }
+        var _pu; try{ _pu=plNum(_pst,"متجر","متجرين","متاجر","متجر"); }catch(e){ _pu=fmt(_pst)+" متجر"; }
+        var b=el("button","chip"+(state.pchOnly?" active":""),"اتغيّر سعره +١٠٪ "+_pu);
         b.type="button";
         b.onclick=function(){ state.pchOnly=!state.pchOnly; renderOffers(); };
         host.appendChild(b);
@@ -2975,7 +3043,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         var mine=allMine.filter(function(o){return !o.ref;}).filter(offPred);
         var refsOnly=allMine.length>0 && allMine.every(function(o){return o.ref;});
         catTotal+=mine.length; if(state.pchOnly) _pchN+=mine.length;
-        if(anyOffFilter && !mine.length && !st.placeholder) return;
+        /* 2026-12-31: كارت متجر من غير ولا نتيجة كان بيتحسب في الكروت ومش في العدّاد (٤٩ مقابل ٥٢).
+           تحت أي فلتر الكارت الفاضي مبيترسمش ⇒ الشيبة = العدّاد = الكروت. */
+        if(anyOffFilter && !mine.length) return;
         var c=el("article","card scard");
         var head=el("div","storehead");
         var nm=el("div","storename");
@@ -3539,9 +3609,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       try{
         var _st=$("fxStale");
         if(_st){
-          if(_primary && _primary.stale_warning && _primary.as_of){
+          /* ٢٠٢٦-١٢-٣١ (قرار الأب): الشرط على currencies.json، والنص على الأحدث من fx.json وcurrencies.json */
+          if(j && j.stale_warning && j.as_of){
+            var _ta=Date.parse(j.as_of)||0, _tb=(fj&&fj.as_of)?(Date.parse(fj.as_of)||0):0;
+            var _newestAsOf=(_tb>_ta)?fj.as_of:j.as_of;
             _st.hidden=false;
-            _st.textContent=((window.__isEn&&window.__isEn())?("\u26a0 These figures are not current — last update from source: "):("\u26a0 الأرقام دي مش محدّثة دلوقتي — آخر تحديث من المصدر: "))+seenLabel(fj.as_of);
+            _st.textContent=((window.__isEn&&window.__isEn())?("\u26a0 These figures are not current — last update from source: "):("\u26a0 الأرقام دي مش محدّثة دلوقتي — آخر تحديث من المصدر: "))+seenLabel(_newestAsOf);
           } else { _st.hidden=true; _st.textContent=""; }
         }
       }catch(e){}
@@ -3628,6 +3701,8 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       head.appendChild(el("span","badge",_srcLbl));
       host.appendChild(head);
       var r1=el("div","fgroup");
+      /* 2026-12-31 (الأب): المجموعتين دول كانوا من غير عنوان — الزائر بيشوف أرقام وخيارات من غير ما يعرف بتغيّر إيه. */
+      try{ r1.appendChild(el("span","flabel",(window.__isEn&&window.__isEn())?"Range":"المدة")); }catch(e){}
       var _cut={"24h":86400e3,"7d":7*86400e3,"30d":30*86400e3,"year":370*86400e3};
       var cntFor=function(k){
         var c=_cut[k]||370*86400e3;
@@ -3645,6 +3720,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       host.appendChild(r1);
       host.appendChild(el("div","posted","الشرايح دي بتغيّر الرسم البياني بس — أسعار النهاردة فوق مش مرتبطة بفترة."));
       var r2=el("div","fgroup");
+      try{ r2.appendChild(el("span","flabel",(window.__isEn&&window.__isEn())?"Price":"السعر")); }catch(e){}
       [["gold21","عيار ٢١"],["gold24","عيار ٢٤"],["usd","الدولار"]].forEach(function(r){
         var b=el("button","chip"+(pick===r[0]?" active":""),r[1]); b.type="button";
         b.onclick=function(){ GCHART.pick=r[0]; draw(); }; r2.appendChild(b);
@@ -3663,7 +3739,13 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       host.appendChild(chg);
       var box2=el("div","sparkbox"); box2.innerHTML=sparkSVG(vals,Math.min(760,Math.max(280,window.innerWidth-80)),110);
       host.appendChild(box2);
-      host.appendChild(el("div","posted",fmt(pts.length)+" نقطة · آخر نقطة "+seenLabel(pts[pts.length-1].t)+" · المصدر: "+(pts[pts.length-1].source||"—")));
+      /* 2026-12-31 (الأب): السلسلة بتسجّل لما الرقم يتغيّر، مش لما يتفحص — فالكابشن بيقول
+         «آخر تغيير» + «آخر فحص» من last_checked لو موجود، بدل ما وقت التغيير يتقرا كأنه آخر قراءة. */
+      var _lp=pts[pts.length-1];
+      var _cap=fmt(pts.length)+" نقطة · آخر تغيير "+seenLabel(_lp.t);
+      if(_lp.last_checked && _lp.last_checked!==_lp.t) _cap+=" · آخر فحص "+seenLabel(_lp.last_checked);
+      _cap+=" · المصدر: "+(_lp.source||"—");
+      host.appendChild(el("div","posted",_cap));
       arabize(host);
     }
     if(GCHART.all){ draw(); return; }
@@ -5083,6 +5165,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       .catch(function(){ box.innerHTML='<div class="empty">مش قادرين نقرأ الخدمات دلوقتي.</div>'; });
   }
   function renderGovJobs(mode){
+    /* 2026-12-31 (الأب): النداء من غير وسيط (زي تغيير الترتيب) كان بيرجّع العرض لـ"all" ويمسح
+       فلتر الزائر ⇒ الحالة تتقرا من state.govMode لو مفيش وسيط. قفل اللوحة يغيّر العرض بس. */
+    if(mode===undefined||mode===null) mode=state.govMode||"all";
     var box=$("govBody"), chips=$("govChips"), meta=$("govMeta");
     function paint(){
       var all=(GOVJOBS||[]);
@@ -5363,6 +5448,16 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         if(x.city) bits.push(x.city);
         if(bits.length) c.appendChild(el("div","posted",bits.join(" · ")));
         c.appendChild(el("div","posted",(x.cost==="paid")?"بمقابل":"مجاني"));
+        /* 2026-12-31 (الأب): البرنامج اللي استمارته مش متأكد إنها فاتحة ميتعرضش كأنه مفتوح. */
+        try{
+          var _ver=String(x.verification||"");
+          var _conf=(_ver==="verified"||_ver==="verified_form_open");
+          if(x.status!=="closed" && _ver && !_conf){
+            var _un=el("div","posted","الإعلان فاتح · التسجيل لسه ما اتأكدش");
+            _un.style.cssText="color:#92400e;font-weight:700";
+            c.appendChild(_un);
+          }
+        }catch(e){}
         var dl="";
         if(x.status==="closed") dl="التقديم مقفول"+(x.apply_closes_at?(" · كان لحد "+arDate(x.apply_closes_at)):"");
         else if(x.apply_closes_at) dl="التقديم لحد "+arDate(x.apply_closes_at);
@@ -5796,8 +5891,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         loadJson("apt-index.json").then(function(d){
           var rows=(d&&d.rows)||[];
           if(!rows.length) return;
+          try{ window.APT_IDX_QUICK=(d&&d.quick)||null; window.APT_IDX_GEN=(d&&d.generated_at)||null; }catch(e){}
+          /* 2026-12-31 (الأب): v42 بقى معاه ٦ فلاج لكل صف — الفلتر بيقراها زي ما هي، مفيش إعادة حساب. */
           window.APT_IDX=rows.map(function(r){
-            return {id:String(r[0]),kind:r[1],deal:r[2],rooms:r[3],finish:r[4],price:r[5],area:r[6],sub_area:null,title:r[7],_idx:1};
+            return {id:String(r[0]),kind:r[1],deal:r[2],rooms:r[3],finish:r[4],price:r[5],area:r[6],sub_area:null,title:r[7],_idx:1,
+                    cash:!!r[9],ready:!!r[10],ground:!!r[11],furnished:!!r[12],has_image:!!r[13],cheap_meter:!!r[14]};
           });
           try{ if(typeof buildFacets==="function"&&typeof renderFacetTree==="function"){ renderFacetTree(); } }catch(e){}
           try{ if(typeof renderApts==="function") renderApts(); }catch(e){}
@@ -7090,7 +7188,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     host.appendChild(all);
     groups.slice(0,14).forEach(function(g){
       var b=document.createElement("button"); b.type="button";
-      b.className="chip"+(MEDF.group===g.key?" active":""); b.textContent=g.key;
+      b.className="chip"+(MEDF.group===g.key?" active":"");
+      /* 2026-12-31 (الأب): كل اختيار فلتر لازم يبان عليه عدده. العدد من ميتا الكتالوج
+         (نفس مصدر الصفوف) — مش محسوب في المتصفح. */
+      b.appendChild(document.createTextNode(g.key));
+      if(g.count!=null){ b.appendChild(document.createTextNode(" ")); var _c=document.createElement("span"); _c.className="cnt"; _c.textContent=fmt(g.count); b.appendChild(_c); }
       b.onclick=function(){ MEDF.group=g.key; MEDF.shown=60; renderMed(); };
       host.appendChild(b);
     });
@@ -7943,6 +8045,13 @@ var FXAPT=(function(){
     {k:"new7",   label:"آخر ٧ أيام", test:function(r){ var t=r.posted_at?Date.parse(r.posted_at):NaN; return !isNaN(t) && (Date.now()-t)<=7*864e5; }}
   ];
   function smartOn(k){ return !!(state.smart&&state.smart[k]); }
+  /* 2026-12-31 (الأب): فلاج كل شيب سريع — من الفهرس v43 زي ما هو، مفيش إعادة حساب في الجافاسكريبت. */
+  var FLAG={photos:"has_image",lowppm:"cheap_meter",furn:"furnished",ground:"ground",ready:"ready",cash:"cash"};
+  function passFlags(r){
+    if(!r) return false;
+    for(var i=0;i<SMART.length;i++){ var k=SMART[i].k; if(smartOn(k)){ var f=FLAG[k]; if(f && !r[f]) return false; } }
+    return true;
+  }
   function anySmart(){ return !!(state.smart&&Object.keys(state.smart).some(function(k){ return state.smart[k]; })); }
   function passSmart(r){
     for(var i=0;i<SMART.length;i++){ var s=SMART[i]; if(smartOn(s.k) && !s.test(r)) return false; }
@@ -8135,15 +8244,40 @@ var FXAPT=(function(){
     host.innerHTML="";
     var pool=aptFiltered(["smart"]);
     var shown=0;
+    /* 2026-12-31 (الأب): الحقول اللي الفلاتر السريعة بتقراها (صور · وصف · سداد · تاريخ النشر)
+       موجودة في الصفحات المحمّلة بس. الرقم قبل تحميل كل الصفحات كان ٢٨٠ والنتيجة بعده ١٩٣٢.
+       القاعدة: رقم مش مضمون = «…» لحد ما الصفحات تخلص، وبعدها الرقم النهائي. */
+    var _full=!!window.__aptAllLoaded;
+    var _idxPool=null; try{ _idxPool=aptFiltered(["smart"], (window.APT_IDX&&APT_IDX.length)?APT_IDX:null); }catch(e){ _idxPool=null; }
+    /* 2026-12-31 (الأب): أرقام الشيبات بقت من `quick` اللي مالك الفهرس بيحسبه وقت البناء
+       (apt-index.json) — من أول لحظة، من غير أي منطق مكرر هنا. ولما الصفحات الكاملة تتحمّل
+       (وقت الضغط) الرقم بيتحسب من نفس الصفوف اللي الفلتر بيفلترها. */
+    var QK=window.APT_IDX_QUICK||null;
+    var QMAP={photos:"has_image",lowppm:"cheap_meter",furn:"furnished",ground:"ground",ready:"ready",cash:"cash"};
     SMART.forEach(function(s){
-      if(smartOn(s.k)) return;
-      var n=0; pool.forEach(function(r){ if(s.test(r)) n++; });
-      if(!n) return;
+      if(s.k==="new7") return;   /* سناب شوت بيغلط بعد يوم — الشيب بيتشال بدل رقم غلط */
+      var _on=smartOn(s.k);
+      /* 2026-12-31 (الأب): العدّاد = عدد صفوف الفهرس اللي فلاجها مفتوح، على نفس المصفوفة اللي
+         الكليك بيفلترها (v43). محسوب محليًا ⇒ يظهر فورًا، صفر تحميل زيادة، ومستحيل يخالف النتيجة. */
+      var f=FLAG[s.k], n=0;
+      /* 2026-12-31: فيه id مكرر في الفهرس — العدّاد كان بيعدّ الصفّين والكليك بيجيب صف واحد (٨٠٧ ضد ٨٠٦).
+         العدّ بمعرّف فريد = نفس اللي بيترسم. */
+      if(_idxPool && f){ var _seen={}; _idxPool.forEach(function(r){ var id=String(r.id); if(r[f] && !_seen[id]){ _seen[id]=1; n++; } }); }
+      else { pool.forEach(function(r){ if(s.test(r)) n++; }); }
+      if(!n && !_on) return;
       shown++;
-      var b=el("button","fxc"); b.type="button";
+      var b=el("button","fxc"+(_on?" on active":"")); b.type="button";
+      if(_on) b.setAttribute("aria-pressed","true");
       b.appendChild(document.createTextNode(s.label));
       b.appendChild(el("span","n",fmt(n)));
-      b.onclick=function(){ state.smart=state.smart||{}; state.smart[s.k]=true; renderApts(); };
+      /* 2026-12-31 (الأب): الشيب الفعّال يفضل ظاهر ومتحدد، والضغط عليه تاني يشيل الفلتر. */
+      b.onclick=function(){
+        state.smart=state.smart||{};
+        var now=!state.smart[s.k];
+        state.smart[s.k]=now;
+        if(now){ try{ aptLoadAll(); }catch(e){} }
+        renderApts();
+      };
       host.appendChild(b);
     });
     var saved=savedSnap||loadSaved();
@@ -8176,7 +8310,9 @@ var FXAPT=(function(){
     host.appendChild(g);
   }
   function topVals(key,getter,limit){
-    var pool=aptFiltered([key]), map={};
+    /* 2026-12-31 (الأب): شيبات الشيت كانت بتعد من الصفحات المحمّلة (٢٨٠) بينما النتايج
+       بتتفلتر على الفهرس الكامل (٣٠١١) ⇒ «٢ غرف ١٠٥» ونتايج ٣٥٦. العدّ بقى من نفس الفهرس. */
+    var pool=aptFiltered([key],aptIdxPool()), map={};
     pool.forEach(function(r){ var v=getter(r); if(v===null||v===undefined||v==="") return; var k=norm(v); if(!map[k]) map[k]={v:v,n:0}; map[k].n++; });
     var arr=Object.keys(map).map(function(k){ return {v:map[k].v,n:map[k].n}; }).sort(function(a,b){ return b.n-a.n; });
     return limit?arr.slice(0,limit):arr;
@@ -8306,7 +8442,16 @@ var FXAPT=(function(){
     sel.onchange=function(){ state.sort=this.value; var a=$("aptSort"); if(a) a.value=this.value; renderApts(); };
     gso.appendChild(sel); list.appendChild(gso);
 
-    var res=aptFiltered().length;
+    /* 2026-12-31 (الأب): شيب عدده صفر مايتعرضش (إلا لو هو المختار) — «الكل ٠» كان بيوعد بحاجة مش موجودة */
+    try{
+      [].slice.call(list.querySelectorAll('.fxgchips > button.fxc')).forEach(function(b){
+        var n=b.querySelector('span.n'); if(!n) return;
+        var v=String(n.textContent||'').replace(/[٠-٩]/g,function(c){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)); });
+        if(parseInt(v,10)===0 && !/(^|\s)on(\s|$)/.test(b.className)){ b.style.display='none'; b.setAttribute('aria-hidden','true'); }
+      });
+    }catch(e){}
+    /* 2026-12-31 (الأب): رقم زر التطبيق من نفس عدّاد الشيب (فهرس الـ٣٠١١) — مش من المحمّل */
+    var res=aptIdxCount(); if(!res) res=aptFiltered().length;
     var fb=$("fxSheetDone"); if(fb) fb.textContent="وريني "+fmt(res)+" نتيجة";
   }
   function openSheet(){
@@ -8423,7 +8568,7 @@ var FXAPT=(function(){
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 
-  return {afterRender:afterRender, anySmart:anySmart, passSmart:passSmart, clearAll:clearAll,
+  return {afterRender:afterRender, anySmart:anySmart, passSmart:passSmart, passFlags:passFlags, FLAG:FLAG, clearAll:clearAll,
           isActive:aptActive, renderEmpty:renderEmpty, calcDomain:function(){ calcDomain(); },
           paint:function(){ paintSliders(); }, openSheet:openSheet, save:save};
 })();
@@ -9113,15 +9258,30 @@ var FXOFF=(function(){
     var note=el("span","fxc ghost"); note.style.pointerEvents="none"; note.style.opacity=".75";
     /* رقم واحد للكتالوج من counts.json — مجموع عدّادات المتاجر كان بيطلع رقم تاني (٣٦٢٣٦ مقابل ٣٠٦٥٣) */
     var _catN=(typeof COUNTS==="object"&&COUNTS&&typeof COUNTS.offers==="number")?COUNTS.offers:allN;
-    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+window.liveNum("panel-offers",pool.length,window.__isEn())+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmt(_catN);
+    var _uOff=(window.__isEn()?" offers":" عرض");
+    note.textContent=(window.__isEn()?"Available now: ":"متاح دلوقتي: ")+window.liveNum("panel-offers",pool.length,window.__isEn())+_uOff+(window.__isEn()?" · Catalogue: ":" · الكتالوج: ")+fmt(_catN)+_uOff;
     host.appendChild(note); n++;
+    /* 2026-12-31 (تعليمات المالك): رقم الشيبة = عدد المتاجر اللي هتظهر فعلاً لما تتضغط،
+       ووحدته مكتوبة. قبل كده كان بيعدّ عروض والشاشة بتعرض متاجر ⇒ «بالصور ٥٤٣» ضد «٤٩ متجر». */
+    var _stUnit=function(k){ try{ return plNum(k,"متجر","متجرين","متاجر","متجر"); }catch(e){ return fmt(k)+" متجر"; } };
+    var _stFor=function(s){
+      var k=0;
+      try{ stores().forEach(function(st){
+        if(state.store!=="all" && st.name!==state.store) return;
+        var mine=(st.offers||[]).filter(function(o){return !o.ref;}).filter(function(o){
+          return (state.cat==="all"||catHit(o.category,state.cat)) && passOne(o) && s.test(o);
+        });
+        if(mine.length) k++;
+      }); }catch(e){}
+      return k;
+    };
     SMART.forEach(function(s){
       if(smartOn(s.k)) return;
-      var c=0; pool.forEach(function(o){ if(s.test(o)) c++; });
+      var c=_stFor(s);
       if(!c) return; n++;
       var b=el("button","fxc"); b.type="button";
       try{ b.setAttribute("data-count",String(c)); }catch(e){}
-      b.appendChild(document.createTextNode(s.label+" ")); b.appendChild(el("span","n",fmt(c)));
+      b.appendChild(document.createTextNode(s.label+" ")); b.appendChild(el("span","n",_stUnit(c)));
       b.onclick=function(){ state.offSmart=state.offSmart||{}; state.offSmart[s.k]=true; renderOffers(); };
       host.appendChild(b);
     });

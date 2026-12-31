@@ -533,7 +533,10 @@
     return all.filter(function (r) { return r && r.server; });
   }
   function recName(r) { return r.name_ar || r.name || r.name_en || ''; }
-  function riwayahOf(r) { return r.riwayah || String(r.rewaya || '').split(' - ')[0].trim(); }
+  /* ٢٠٢٦-١٢-٣١: الداتا فيها 'شعبة  عن عاصم' (مسافتين) و'شعبة عن عاصم' (مسافة واحدة) لنفس الرواية
+     → كانوا بيطلعوا اختيارين بنفس الاسم. التطبيع بيخليهم صف واحد بعدّاد مجموع. */
+  function rwNorm(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+  function riwayahOf(r) { return rwNorm(r.riwayah) || rwNorm(String(r.rewaya || '').split(' - ')[0]); }
   function riwayahStats() {
     var map = {}, tot = 0;
     recitersList().forEach(function (r) { var k = riwayahOf(r); if (!k) return; map[k] = (map[k] || 0) + 1; tot++; });
@@ -575,7 +578,7 @@
     if (Number(r.surah_total) > 0 && Number(r.surah_total) < 114) badges += '<span class="b p">' + ar(r.surah_total) + ' سورة</span>';
     return '<button class="qr-rec" type="button" role="option" data-id="' + esc(r.moshaf_id) + '" aria-pressed="' + (String(S.surahReciter && S.surahReciter.moshaf_id) === String(r.moshaf_id)) + '">'
       + '<span class="nm">' + esc(recName(r)) + '</span>'
-      + '<span class="b">' + esc(r.rewaya || riwayahOf(r)) + '</span>' + badges + '</button>';
+      + '<span class="b">' + esc(rwNorm(r.rewaya || riwayahOf(r))) + '</span>' + badges + '</button>';
   }
   function recCountText() {
     if (!U.recCount) return;
