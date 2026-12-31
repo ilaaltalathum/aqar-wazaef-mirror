@@ -215,9 +215,14 @@ try:
                 continue
             _j = json.load(io.open(_f, encoding='utf-8'))
             _list = _j.get('offers') if isinstance(_j, dict) else _j
+            _st_rows = 0
             for _o in (_list or []):
-                _rows += 1
                 _k = str(_o.get('category') or _o.get('cat') or '').strip()
+                # 2026-12-31: صفوف «فرع …» مش صفوف عروض — مش بتتحسب في offers_rows
+                if _k in {'فرع', 'الفروع', 'فروع', 'فرع متجر', 'فرع المتجر', 'branches', 'branch', 'store branch'}:
+                    continue
+                _rows += 1
+                _st_rows += 1
                 # 2026-12-30: اسم فرع متجر مش قسم — بيتشال من الأقسام (نفس القايمة في make_counts).
                 if not _k or _k in {'فرع', 'الفروع', 'فروع', 'فرع متجر', 'فرع المتجر', 'branches', 'branch', 'store branch'}:
                     continue
@@ -227,6 +232,14 @@ try:
                 if _kk not in _seen:
                     _seen[_kk] = 1
                     _catprod[_k] = _catprod.get(_k, 0) + 1
+            # 2026-12-31: صفوف المتجر نفسها من غير «فرع» — عشان مجموع المتاجر = offers_rows
+            try:
+                if _st.get('rows') != _st_rows:
+                    if _st.get('count') == _st.get('rows'): _st['count'] = _st_rows
+                    _st['rows'] = _st_rows
+                    _oi['_storeRowsFixed'] = True
+            except Exception:
+                pass
         if _rows:
             _old_merged = _c.get('offers_categories_merged') or {}
             _merged = {}
@@ -253,7 +266,7 @@ try:
             _prod_sum = sum(v.get('products', 0) for v in _c.get('offers_categories_merged', {}).values())
             _c.pop('offers_products', None)
             _c['offers_stores'] = len([x for x in (_oi.get('stores') or []) if x.get('file')])
-            if _oi.get('total') != _rows:
+            if _oi.get('total') != _rows or _oi.pop('_storeRowsFixed', False):
                 _oi['total'] = _rows
                 io.open('offers/index.json', 'w', encoding='utf-8').write(
                     json.dumps(_oi, ensure_ascii=False, separators=(',', ':')))
@@ -567,7 +580,8 @@ def _fstat_block():
             _cls, _lbl = 'mid', 'متوسط'
         else:
             _cls, _lbl = 'old', 'قديم'
-        _when = _clock(_ts) if _ts.date() == now.date() else (_ar(_ts.day) + '/' + _ar('%02d' % _ts.month))
+        # 2026-12-31 (قرار الأب): كل سطر في الفوتر = تاريخ كامل بالسنة + الوقت — «٣٠/١٢» من غير سنة ممنوع
+        _when = _ar(_ts.day) + ' ' + _MON[_ts.month - 1] + ' ' + _ar(_ts.year) + ' · ' + _clock(_ts)
         _rows.append('<li><b>%s</b> <span class="fw">%s</span> <span class="st %s">%s</span></li>' % (_name, _when, _cls, _lbl))
         if _maxts is None or _ts > _maxts:
             _maxts = _ts
@@ -600,14 +614,22 @@ try:
 except Exception as _se:
     print('WARN: static stamp failed:', _se)
 try:
+    # 2026-12-31 (الأب): أوقات الفوتر من ملفات الداتا نفسها — ملف واحد صغير (stamps.json).
+    # نفس السكربت بيتشغّل في كل دفع داتا (بدون بيلد) عشان الفوتر يبقى صح من غير إعادة بناء.
+    try:
+        import make_stamps as _ms
+        _ms.write('.')
+    except Exception as _e:
+        # 2026-12-31 (الأب): ممنوع بيلد ينشر فوتر فاضي — الفشل هنا بيوقف البيلد كله.
+        raise SystemExit('BUILD ABORTED: stamps.json failed: %s' % _e)
     if '<!--FSTAT-->' in src2:
-        _fb = _fstat_block()
-        src2 = re.sub(r'<!--FSTAT-->.*?<!--/FSTAT-->', lambda m: '<!--FSTAT-->' + _fb + '<!--/FSTAT-->', src2, count=1, flags=re.S)
-        print('BUILD fstat rows: %d' % (0 if not _fb else _fb.count('<li>')))
-        if _FMAX_ISO:
-            src2 = re.sub(r'(<ul class="fstat" id="fstat")', lambda m: m.group(1) + ' data-max="' + _FMAX_ISO + '"', src2, count=1)
-            src2 = re.sub(r'(<span id="stamp">)[^<]*(</span>)', lambda m: m.group(1) + 'آخر تحديث للبيانات: ' + _FMAX_TXT + m.group(2), src2, count=1)
-            print('BUILD stamp = max(source times) = ' + _FMAX_ISO)
+        # 2026-12-31 (الأب): «كل رقم على الموقع له مصدره ووقته». سطور الفوتر والـ«آخر تحديث»
+        # بقوا يتحسبوا وقت التحميل في app.js من نفس ملفات الداتا اللي التابات بتقراها.
+        # البيلد بيسيب المكان فاضي و«—» بس — ممنوع أي سطر أو وقت بيتولّد هنا.
+        src2 = re.sub(r'<!--FSTAT-->.*?<!--/FSTAT-->', '<!--FSTAT--><!--/FSTAT-->', src2, count=1, flags=re.S)
+        src2 = re.sub(r'(<ul class="fstat" id="fstat")(?:\s+data-max="[^"]*")*', r'\1', src2, count=1)
+        src2 = re.sub(r'(<span id="stamp">)[^<]*(</span>)', lambda m: m.group(1) + 'آخر تحديث للبيانات: —' + m.group(2), src2, count=1)
+        print('BUILD fstat: runtime-rendered (0 baked rows)')
 except Exception as _fe:
     print('WARN: fstat failed:', _fe)
 io.open('index.html','w',encoding='utf-8').write(src2)

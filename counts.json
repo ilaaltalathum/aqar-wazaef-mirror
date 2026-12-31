@@ -1,6 +1,6 @@
 {
  "offers": 30940,
- "offers_rows": 34216,
+ "offers_rows": 34176,
  "offers_categories": {
   "ألبان وأجبان": 622,
   "مكونات طبخ": 704,
@@ -393,17 +393,17 @@
  },
  "cmp": 108,
  "clothes": 31742,
- "apts": 3009,
+ "apts": 3011,
  "apts_by_kind": {
   "apartment": 2311,
-  "shop": 481,
-  "land": 141,
+  "shop": 482,
+  "land": 142,
   "factory": 38,
   "warehouse": 32,
   "cemetery": 5,
   "garage": 1
  },
- "jobs": 20,
+ "jobs": 22,
  "stores": 55,
  "govjobs": 6,
  "housing": 6,
@@ -418,9 +418,9 @@
  "islamic": 7,
  "fx": 10,
  "gold": 24,
- "radio": 11680,
+ "radio": 11645,
  "radio_countries": 185,
- "radio_eg": 74,
+ "radio_eg": 65,
  "tv": 30703,
  "tv_countries": 231,
  "tv_live": 6046,
@@ -434,8 +434,8 @@
  "hajj": 170,
  "fav": 0,
  "donations": 746,
- "donations_verified": 600,
- "donations_needs_confirmation": 137,
+ "donations_verified": 608,
+ "donations_needs_confirmation": 133,
  "donations_failed": 0,
  "donations_countries": 22,
  "donations_with_site": 569,
@@ -450,17 +450,17 @@
  "clothes_stores": 45,
  "clothes_delivery": 11,
  "offers_cat_clothes": 26742,
- "apts_total": 3009,
+ "apts_total": 3011,
  "apts_by_deal": {
-  "sale": 2384,
-  "rent": 625
+  "sale": 2385,
+  "rent": 626
  },
  "apts_by_deal_kind": {
   "sale|apartment": 1934,
   "rent|apartment": 377,
   "rent|land": 4,
-  "rent|shop": 186,
-  "sale|land": 137,
+  "rent|shop": 187,
+  "sale|land": 138,
   "sale|shop": 295,
   "rent|factory": 29,
   "rent|warehouse": 29,
@@ -469,7 +469,7 @@
   "sale|cemetery": 5,
   "sale|garage": 1
  },
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "donations_no_online_route": 112,
  "by_country": {
   "السعودية": 161,
@@ -506,9 +506,9 @@
   "تحويل بنكي": 106,
   "صفحة الجهة الرسمية": 4
  },
- "donations_don_link": 247,
+ "donations_don_link": 249,
  "donations_don_hq": 108,
- "donations_don_need": 137,
- "donations_don_site": 254,
+ "donations_don_need": 133,
+ "donations_don_site": 256,
  "donations_verified_no_link": 103
 }

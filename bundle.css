@@ -320,12 +320,12 @@ main.wrap{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px);display:b
   #swall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px auto 0;width:min(100% - 32px,1600px)}
   @media(min-width:640px){#swall{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(min-width:1100px){#swall{grid-template-columns:repeat(6,minmax(0,1fr))}}
-  #bottombar{position:fixed;inset-inline:0;bottom:0;z-index:120;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:rgba(12,32,30,.96);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);box-sizing:border-box}
+  /* ٢٠٢٦-١٢-٣١: زرار «تحديث» اتشال ⇒ عمودين كانوا بيسيبوا نص الشريط فاضي. auto-fit بيتأقلم مع عدد الأزرار. */
+  #bottombar{position:fixed;inset-inline:0;bottom:0;z-index:120;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;align-items:center;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:rgba(12,32,30,.96);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);box-sizing:border-box}
   #bottombar .bbtn{flex:1 1 0;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.10);color:#eafaf7;font-family:inherit;font-weight:800;font-size:.86rem;cursor:pointer}
   #bottombar .bbtn:active{transform:translateY(1px)}
   #navfab{display:none!important}
   #bottombar .bbtn{width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #bottombar #refreshAll{display:inline-flex !important}
   @media(max-width:520px){#bottombar{gap:6px;padding:8px 10px}#bottombar .bbtn{font-size:.74rem;padding:0 6px}#bottombar #tSpeed{font-size:.72rem;padding:0 8px}}
   body{padding-bottom:72px}
   #reqNote:empty{display:none}
@@ -1724,7 +1724,11 @@ footer .wrap{padding:0 12px}
 
 
 
-footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+/* 2026-12-31 (الأب): كان ٩٢px فراغ ثابت على كل المقاسات.
+   على الديسكتوب الشريط السفلي بقى عنصر في الفوتر (bbar-foot · static) ⇒ مفيش حاجة تستاه ٩٢px.
+   على الموبايل الشريط لسه fixed وارتفاعه ٦١px ⇒ نسيب له ٧٤px (٦١ + ١٣ فاصل) بس. */
+footer{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+@media (max-width:1023px){footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))}}
 .fnav{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;margin:0 0 8px}
 .fnav-b{min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer}
 .fnav-b:active{background:var(--chip)}
@@ -2376,6 +2380,12 @@ html[data-home="1"] #adhSlot{display:none !important}
 #panel-apts .apt-skel{ height:224px; border-radius:16px; margin:10px 0; background:linear-gradient(90deg,#e9eee9 25%,#f6f8f5 37%,#e9eee9 63%); background-size:400% 100%; animation:aptSkel 1.2s ease-in-out infinite; }
 @keyframes aptSkel{ 0%{background-position:100% 50%} 100%{background-position:0 50%} }
 @media(prefers-reduced-motion:reduce){ #panel-apts .apt-skel{ animation:none; } }
+  /* ٢٠٢٦-١٢-٣١: صف شرائح المشغولات كان بيتقفل في ٣٤px على الموبايل (scrollWidth ٤٥٤) —
+     الشيب مش ظاهرة ومش قابلة للدوس. نفس قواعد الأقسام التانية: عرض كامل + لف. */
+  #panel-jewel .filters > input{margin-bottom:0 !important;}
+  #jewelChips{width:100% !important;max-width:100% !important;flex-direction:column !important;gap:2px !important;min-width:0 !important;}
+  #jewelChips .fgroup{width:100% !important;max-width:100% !important;box-sizing:border-box !important;flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;min-width:0 !important;}
+  #jewelChips .fgroup .chip{white-space:nowrap !important;max-width:100% !important;min-height:44px !important;flex:0 0 auto !important;}
 
 
 /* ==== theme-studio.css ==== */
@@ -3432,8 +3442,11 @@ body.wallmode main.wrap{min-height:0 !important}
 
 /* 2026-12-29: صف شيب الملابس سطر واحد أفقي بسكرول بدل wrap بارتفاع 132px
    — الفلتر كانت ٤٦٨px وأول كارت ٨٤٧px. نفس نمط #dnFilters الموجود. */
-#ccFilters .ccr{max-height:none;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+/* 2026-12-31 (الأب): «أخرى · ٢٤٤» كانت بره الشاشة على ٣٩٠ ورا سحب أفقي محدش يعرفه.
+   صفوف شيب الملابس بقت تلف (wrap) زي صفوف المشغولات، والشيب min-height 44px. */
+#ccFilters .ccr{max-height:none;overflow:visible;flex-wrap:wrap;padding-bottom:0;gap:6px;width:100%}
 #ccFilters .ccr>*{flex:0 0 auto}
+#ccFilters .ccr>.chip{min-height:44px}
 
 /* «النوع» أهم فلتر في الملابس — الـ٥ شيب كانوا ٤٨٢px في صندوق ٣٥٨px فيقع «يونيسكس» ورا السحب.
    تصغير الحشوة والخط للمجموعة دي بس (٥ شيب = ٣٥٠px، فيه ٨px فايض). «المتجر» سايبها بسكرول. */
@@ -3542,4 +3555,44 @@ html[data-boot-tab] #swall{display:none !important}
    القياس على ٣٩٠: كل شريحة ١٥٤px — بنحجز النهائي من الأول. */
 #swall:not(.casc-wall) .stile{min-height:154px}   /* 2026-12-30: المدرّج بيحدد ارتفاعه بنفسه */
 /* 2026-12-30: القياس على ١٢٨٠ كمان = ١٥٤px لكل شريحة، والحوش ٨١٠px. الحجز على كل المقاسات. */
+
+/* 2026-12-31 (الأب): توحيد النصوص الصغيرة على ١٣px — الهيدر والفوتر بس.
+   مقاسات كانت ١١٫٨٤ / ١٢ / ١٢٫١٦ / ١٢٫٤٨ / ١٢٫٨ ومتفاوتة. نصوص الكروت والمحتوى ما اتلمستش. */
+header#hdr .t, header#hdr .wx-i, header#hdr .wx-t, header#hdr #copyList, header#hdr .tagline,
+footer .sig, footer .fstat, footer .fstat b, footer .fstat .fw, footer .fstat .st,
+footer #stamp, footer .fxnote, footer #verBuild, footer #verRefresh,
+footer .fnav-b, footer .wrap > p,
+header#hdr .hdr-goal, header#hdr .hdr-goal span, header#hdr .hdr-field-ph, header#hdr .hdr-field-kbd,
+header#hdr .hc-back, header#hdr .hc-back span, header#hdr .hdr-chip { font-size: 13px !important }
+/* 2026-12-31: «اسمع الأذان» كان ٢٠px = حشوة ١٠+١٠ والنص مقصوص (max-width:0 من قاعدة تانية).
+   الزائر بيشوف شريحة ٢٠px فاضية — بنخلي الزرار على قد نصه. مش لامس القاعدة القديمة (:746). */
+html body #prayerBar #adhanGo { max-width: none !important; width: auto !important; min-width: 0 !important;
+  white-space: nowrap !important; overflow: visible !important; padding: 0 10px !important }
+
+/* 2026-12-31 (الأب): في ١٢٨٠px كان الوقت بيتقطع بنقط («٧:٥٠...») في خلايا الفوتر.
+   الوقت ما يتقصّش أبدًا: الخلية تاخد سطر كامل لحد ١٤٠٠px، والقيمة تفضل كاملة. */
+.fstat .fw { flex: 0 0 auto; overflow: visible; text-overflow: clip }
+@media (max-width: 1400px) { .fstat { grid-template-columns: 1fr } }
+
+/* 2026-12-31: الهيدر المضغوط (.is-min) كان وارث min-height:139px من index.html — ٩١px أخضر فاضي فوق كل صفحة على ١٢٨٠ */
+html body header.top#hdr.is-min{min-height:48px}
+
+/* 2026-12-31 (قرار الأب): أرقام أسعار المقارنة ١٩٫٢px → ٢٤px. السبب: ٥ (حلقة) و٠ (نقطة) بيتقروا زي بعض
+   عند ١٩٫٢px. المقاس بس على أرقام السعر — مش على نصوص الكروت ولا العناوين. */
+html body .cmpprice .cmpv{font-size:1.5rem;line-height:1.25}
+
+/* 2026-12-31 (قرار الأب): على الموبايل صف عنوان الكارت كان nowrap+overflow:hidden فاسم المنتج والشيبات بيتقصّوا.
+   العنوان ياخد سطره، والشيبات تنزل تحته وتلف — والملف دا بيتحمّل بعد css/all.css فبيلغي قاعدة 2136. */
+@media (max-width:700px){
+  html body .cmprowh{flex-wrap:wrap !important;overflow:visible !important;white-space:normal !important;align-items:flex-start !important;row-gap:6px !important}
+  html body .cmprowh > div:first-child{flex:1 1 100% !important;min-width:0 !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:anywhere !important;line-height:1.45 !important}
+  html body .cmprowh .badge{flex:0 0 auto !important;white-space:nowrap !important;max-width:100% !important;overflow:visible !important;text-overflow:clip !important}
+  html body #cmpStoreChips, html body .chips{flex-wrap:wrap !important;overflow:visible !important}
+}
+
+/* 2026-12-31: على ٣٢٠px السعر ٢٤px أوسع من الخلية (١٠١px) فالعملة كانت بتنزل سطر. الرقم سطر والعملة سطر أصغر. */
+@media (max-width:360px){
+  html body .cmpprice .cmpv .mnum{white-space:nowrap}
+  html body .cmpprice .cmpv .mcur{display:block;font-size:.62em;line-height:1.15;margin-top:1px}
+}
 

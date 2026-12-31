@@ -42,7 +42,13 @@ for r in sr:
         continue
     _oprods.add((_nm, _sz))
 if _oprods: out['offers'] = len(_oprods)
-out['offers_rows'] = len(sr)
+# 2026-12-31 (قرار الأب): ٤٠ صف «فرع …» (بلا سعر ولا لينك ولا حجم) مش صفوف عروض — مش بتتحسب صفوف
+_BRANCH = {'فرع', 'الفروع', 'فروع', 'فرع متجر', 'فرع المتجر', 'branches', 'branch', 'store branch'}
+def _row_cat(r):
+    if isinstance(r, (list, tuple)) and len(r) > 2: return str(r[2] or '').strip()
+    if isinstance(r, dict): return str(r.get('category') or '').strip()
+    return ''
+out['offers_rows'] = sum(1 for r in sr if _row_cat(r) not in _BRANCH)
 # فئات العروض بعددها من الكتالوج الكامل — الشرائح بتتبني منها، مش من الكروت المحمّلة
 _cats = {}
 # 2026-12-30: «فرع» اسم فرع متجر اتسجل كتصنيف (٤٠ صف) — مش قسم حقيقي، فمش بيتحسب قسم.
@@ -70,7 +76,11 @@ if sr:
         a = _agg.setdefault(c, {'rows': 0, 'products': 0, 'keys': []})
         a['rows'] += 1
         if str(cat).strip() not in a['keys']: a['keys'].append(str(cat).strip())
-        key = (c, norm(nm or ''))
+        # 2026-12-31 (قرار الأب): الحجم جزء من المفتاح — «١٫٥ لتر» و«٦٠٠ مل» مش منتج واحد
+        _sz = ''
+        if isinstance(r, (list, tuple)) and len(r) > 6: _sz = str(r[6] or '')
+        elif isinstance(r, dict): _sz = str(r.get('size') or '')
+        key = (c, norm(nm or ''), _sz)
         if key not in _seen:
             _seen[key] = 1
             a['products'] += 1
@@ -121,7 +131,9 @@ def _apt_sane(r):
     _d = str(r.get('deal') or '')
     return not ((_d == 'sale' and _p >= 1000000000) or (_d == 'rent' and _p >= 5000000))
 if _ai:
-    _ai = [r for r in _ai if isinstance(r, dict) and _apt_sane(r)]
+    # 2026-12-31 (الأب): مفيش استبعاد هنا — الفهرس نفسه منقّى من المصدر، والقاعدة الثابتة
+    # كانت بتحذف إعلانات سليمة (أرض ١٠٫٢ مليار موثقة · فندق ٦ مليون إيجار سوق).
+    _ai = [r for r in _ai if isinstance(r, dict)]
     _bk = {}
     for _r in _ai:
         _k = _r.get('kind') or 'apartment'
@@ -291,10 +303,8 @@ try:
         for _r in _arows:
             _dd = str(_r.get('deal') or ''); _kk = str(_r.get('kind') or 'apartment')
             # نفس قاعدة الاستبعاد اللي في الواجهة: سعر مستحيل مايتعدّش
-            if not _apt_sane(_r):
-                continue
             _d[_dd] += 1; _dk[_dd + '|' + _kk] += 1
-        out['apts_total'] = sum(1 for _r in _arows if isinstance(_r, dict) and _apt_sane(_r))
+        out['apts_total'] = sum(1 for _r in _arows if isinstance(_r, dict))
         out['apts_by_deal'] = dict(_d)
         out['apts_by_deal_kind'] = dict(_dk)
 except Exception as _ae:
@@ -306,5 +316,12 @@ out.pop('offers_products', None)
 # 2026-12-30 (بيلد ٢): offers_verified رقم بلا تعريف ومفيش معادلة بتطلعه. الواجهة بقت بتقرا
 # offers_rows + offers_stores، فالسطر بيفضل ظاهر من غير «منها متحقق».
 out.pop('offers_verified', None)
+# 2026-12-31: as_of كان بيتوارث من counts.json اللايف (فضل 2026-12-30 يومين) — بقى تاريخ التوليد بتوقيت القاهرة
+try:
+    from zoneinfo import ZoneInfo as _ZI
+    import datetime as _dt
+    out['as_of'] = _dt.datetime.now(_ZI('Africa/Cairo')).date().isoformat()
+except Exception as _tz_e:
+    print('as_of skipped:', _tz_e)
 io.open('counts.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
 print(json.dumps(out, ensure_ascii=False))
