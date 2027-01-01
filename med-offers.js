@@ -1,6 +1,6 @@
 /* ===== أهم العروض — قسم جوه تاب الأدوية ===== */
 (function(){
-  var D=null, META=null, ERR='', F={cat:'all',chain:'all',band:'all',cur:'all'};
+  var D=null, META=null, UNV=null, ERR='', F={cat:'all',chain:'all',band:'all',cur:'all'};
   var CUR_AR={EGP:'ج.م',SAR:'ر.س',AED:'د.إ'};
   var CUR_EN={EGP:'EGP',SAR:'SAR',AED:'AED'};
   function CUR_(c){ return (isEn()?CUR_EN:CUR_AR)[c]||c||''; }
@@ -8,6 +8,7 @@
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function has(v){return v!==null&&v!==undefined&&String(v).trim()!=='';}
   function num(n){try{var x=Number(n);if(!isFinite(x))return '—';return x.toLocaleString('ar-EG',{maximumFractionDigits:2});}catch(e){return String(n);}}
+  function dn(n){try{var x=Number(n);if(!isFinite(x))return '—';return x.toLocaleString(isEn()?'en-GB':'ar-EG',{maximumFractionDigits:0});}catch(e){return String(n);}}
   function fmtDate(iso){
     try{ var d=new Date(iso); if(isNaN(d.getTime())) return '';
       var loc=isEn()?'en-GB':'ar-EG';
@@ -87,14 +88,25 @@
     if(!D){ box.appendChild(el('div','ofempty',isEn()?'Loading…':'بيتحمّل…')); return; }
     if(head){
       var chains={}; (D.offers||[]).forEach(function(o){ chains[o.chain]=1; });
+      var nch=Object.keys(chains).length, full=fmtDate(D.as_of), tOnly=full;
+      try{ tOnly=new Intl.DateTimeFormat(isEn()?'en-GB':'ar-EG',{hour:'numeric',minute:'2-digit',timeZone:'Africa/Cairo'}).format(new Date(D.as_of)); }catch(e){}
+      /* سطر قصير مضمون ما يتكسرش بحرف واحد على سطر — التاريخ الكامل في title */
       head.textContent=isEn()
-        ? ((D.count||0)+' offers from '+Object.keys(chains).length+' chains — last check '+fmtDate(D.as_of))
-        : ((D.count||0)+' عرض من '+Object.keys(chains).length+' سلاسل — آخر فحص '+fmtDate(D.as_of));
+        ? (dn(D.count||0)+' offers · '+dn(nch)+' chains · last check '+tOnly)
+        : (dn(D.count||0)+' عرض · '+dn(nch)+' سلاسل · آخر فحص '+tOnly);
+      head.title=(isEn()?'Offers: ':'عروض: ')+dn(D.count||0)+(isEn()?' · chains: ':' · سلاسل: ')+dn(nch)+(isEn()?' · last check ':' · آخر فحص ')+full;
       if(!fresh()){ head.textContent += ' ⚠ آخر تحديث متأخر'; head.classList.add('ofstale'); }
     }
     var rows=list();
     var cnt=document.getElementById('ofCount');
     if(cnt) cnt.textContent=rows.length+' عرض';
+    /* سطر الصدق: عدد العروض اللي سعرها لسه بيتأكد — الرقم من counts.unverified_price_count في نفس الداتا */
+    var unv=document.getElementById('ofUnv');
+    if(!unv && cnt && cnt.parentNode){ unv=el('div','ofunv',''); unv.id='ofUnv'; cnt.parentNode.insertBefore(unv,cnt.nextSibling); }
+    if(unv){
+      if(UNV>0){ unv.textContent=isEn()?(dn(UNV)+' offers with a price being verified'):(dn(UNV)+' عرض سعره بيتأكد'); unv.hidden=false; }
+      else { unv.textContent=''; unv.hidden=true; }
+    }
     if(!rows.length){ box.appendChild(el('div','ofempty','مفيش عروض مطابقة للفلاتر.')); return; }
 
     var feat=rows.filter(function(o){return o.featured===true;});
@@ -147,6 +159,10 @@
     if(D) return;
     fetch('offers-pharma.json?v='+(window.BUILD||'')).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
       .then(function(j){ D=j; build(); render();
+        /* عدد الأسعار اللي لسه بتتأكد — ملف صغير (٩ كيلو) وما بيأخرش رسم الشبكة */
+        fetch('offers-pharma-meta.json?v='+(window.BUILD||'')).then(function(r){ return r.ok?r.json():null; })
+          .then(function(m){ try{ var c=m&&m.counts; if(c&&typeof c.unverified_price_count==='number'){ UNV=c.unverified_price_count; render(); } }catch(e){} })
+          .catch(function(){});
         /* تغييرات الأسعار بتتجاب بعد الرسم — ممنوع تأخّر العرض نفسه */
         loadChanges().then(function(){ try{ render(); }catch(e){} });
       }).catch(function(){ ERR='1'; render(); });

@@ -19,7 +19,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
   }
   var DATA_URL = "data-core.json";   /* الشقق اتشالت منه — بتيجي من apt/index.json */
   var OFFERS_URL = "offers.json";
-  var BUILD = "2027-01-01-0052-34cccd";
+  var BUILD = "2027-01-01-1605-3be772";
   var SB_URL = "https://cucvisnvbqphmlcvammq.supabase.co";
   var SB_KEY = "sb_publishable_NtDF7VaLvfohWPqF0JtXbA_wejPNvi1";
   function sbHeaders(){ return {"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}; }
@@ -505,7 +505,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     all.type="button";
     var _hasRows=!!(state.data&&state.data.apartments&&state.data.apartments.length);
     /* 2026-12-28: كان بيفضل «…» للأبد لأن داتا الشقق بقت مؤجلة (1246) — بنعرض عدد counts.json لحد ما توصل */
-    var _cntTxt=_hasRows?fmt(total):((window.COUNTS&&typeof COUNTS.apts==="number")?fmt(COUNTS.apts):"\u2026");
+    /* ٢٠٢٧-٠١-٠١ (الأب): رقم شيب «الكل» = عدد نتايج التاب بنفس الفلتر الحالي.
+       قبل كده كان بيرجع لـCOUNTS.apts (كل الفهرس ٣٠١٢) والنتايج ١٩٣٥ — رقمين متضادين على نفس الشاشة.
+       المصدر بقى نفس مصدر عدّاد النتايج: الفلترة على فهرس الشقق (aptIdxCount). */
+    var _idxReady=!!(window.APT_IDX&&window.APT_IDX.length);
+    var _cntTxt=_idxReady?fmt(aptIdxCount()):((window.__APT_IDX_FAIL&&window.COUNTS&&typeof COUNTS.apts==="number")?fmt(COUNTS.apts):"\u2026");
     all.appendChild(el("span","cnt",_cntTxt));
     all.onclick=function(){state.selectedAreas=[]; renderChips(); renderApts();};
     box.appendChild(all);
@@ -3760,9 +3764,12 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     order.forEach(function(k){
       if(!j.karat || !j.karat[k]) return;
       var g=j.karat[k];
-      out.push({kind:"gram",karat:k,title:"عيار "+arD(k),badge:"جرام",sell:g.sell,buy:g.buy});
+      out.push({kind:"gram",karat:k,title:"عيار "+arD(k),badge:"جرام",sell:g.sell,buy:g.buy,
+                src:g.source||null,srcUrl:g.source_url||null,readAt:g.read_at||null,
+                derived:g.derived===true,derivation:g.derivation||null});
     });
-    if(j.pound) out.push({kind:"pound",karat:"21",title:"جنيه الذهب",badge:"٨ جرام عيار ٢١",sell:j.pound.sell,buy:j.pound.buy});
+    if(j.pound) out.push({kind:"pound",karat:"21",title:"جنيه الذهب",badge:"٨ جرام عيار ٢١",sell:j.pound.sell,buy:j.pound.buy,
+                          src:j.pound.source||null,srcUrl:j.pound.source_url||null,readAt:j.pound.read_at||null});
     if(j.ounce_usd) out.push({kind:"ounce",karat:null,title:"أونصة الذهب",badge:"دولار",usd:j.ounce_usd.sell,usdBuy:j.ounce_usd.buy});
     (j.types||[]).forEach(function(t){
       var n=Number(t.count)||0;
@@ -4018,6 +4025,24 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
           c.appendChild(el("div","price",fmtMoney(c2.sell)));
           /* كارت العيار: بيع · شراء بس. التحويلات للعملات مكانها كارت الأونصة */
           var _enB=(window.__isEn&&window.__isEn()); c.appendChild(el("div","cmpt",_enB?("Buy: "+fmt(c2.buy)+" EGP"):("شراء: "+fmtMoney(c2.buy))));
+          /* ٢٠٢٧-٠١-٠١ (الأب): كارت العيار لازم يقول مصدره ووقت قراءته، وعيار ٢٢ يقول إنه محسوب */
+          if(c2.derived){
+            var _dv=el("div","cmpt",_enB?"Calculated from 24k — not a published price":("محسوب من ع٢٤ — مش سعر مقروء من المصدر"));
+            _dv.style.cssText="font-size:11px;color:#92400e;font-weight:800";
+            if(c2.derivation) _dv.title=String(c2.derivation);
+            c.appendChild(_dv);
+          }
+          if(c2.src){
+            var _sl=el("div","posted",_enB?"Source: ":"المصدر: ");
+            _sl.style.cssText="font-size:11px;color:var(--muted);margin-top:2px";
+            if(c2.srcUrl){
+              var _sa=document.createElement("a"); _sa.href=c2.srcUrl; _sa.target="_blank"; _sa.rel="noopener nofollow";
+              _sa.textContent=c2.src; _sa.style.cssText="color:var(--brand);font-weight:800;text-decoration:underline";
+              _sl.appendChild(_sa);
+            } else _sl.appendChild(document.createTextNode(c2.src));
+            if(c2.readAt) _sl.appendChild(document.createTextNode(" · قراءة "+seenLabel(c2.readAt)));
+            c.appendChild(_sl);
+          }
         }
         box.appendChild(c);
       });
@@ -4026,8 +4051,11 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       if(gc){
         gc.innerHTML="";
         gc.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:4px 0 0";
-        var gtxt=el("span",null,(window.__isEn&&window.__isEn())? (fmt(cur.length)+" of "+fmt(all.length)+" prices shown"+(cur.length===0?" · no match":(cur.length<all.length?" · matches filter":""))) : (fmt(cur.length)+" من "+fmt(all.length)+" سعر معروض"+(cur.length===0?" · مفيش مطابقة":(cur.length<all.length?" · مطابق للفلتر":""))));
-        gc.appendChild(gtxt);
+        /* ٢٠٢٧-٠١-٠١ (الأب): «٢٤ من ٢٤» مالوش فايدة — السطر يظهر بس لما الفلتر يخفّي حاجة */
+        if(cur.length!==all.length){
+          var gtxt=el("span",null,(window.__isEn&&window.__isEn())? (fmt(cur.length)+" of "+fmt(all.length)+" prices shown"+(cur.length===0?" · no match":" · matches filter")) : (fmt(cur.length)+" من "+fmt(all.length)+" سعر معروض"+(cur.length===0?" · مفيش مطابقة":" · مطابق للفلتر")));
+          gc.appendChild(gtxt);
+        }
         var sel=document.createElement("select"); sel.id="goldSort";
         sel.setAttribute("aria-label","ترتيب أسعار الذهب");
         sel.style.cssText="font-family:inherit;font-size:.78rem;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:34px;margin-inline-start:auto";
@@ -4038,22 +4066,7 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
         gc.appendChild(sel);
       }
       metaLine("goldMeta", j.as_of, j.source, j.source_url);
-      /* 2026-12-30: السعر ممكن يكون ثابت ساعات والمصدر مقروء دلوقت — بنقول الاتنين صريحين:
-         «السعر ثابت من …» + «آخر فحص …» بتاريخ كامل بالسنة، من غير ما ندّعي إنه لحظي. */
-      try{
-        var _kk=j.karat||{}, _maxh=0, _chg=null;
-        Object.keys(_kk).forEach(function(k){ var r=_kk[k]||{}; var h=Number(r.static_hours)||0;
-          if(h>_maxh){ _maxh=h; _chg=r.price_changed_at||null; } });
-        var _gm=$("goldMeta");
-        if(_gm && _maxh>=1){
-          var _nd=document.createElement("div");
-          _nd.className="posted"; _nd.style.cssText="font-size:12px;color:var(--muted);margin-top:2px";
-          _nd.textContent=(window.__isEn&&window.__isEn())
-            ? ("Price unchanged since "+(_chg?fmtStamp(_chg):"—")+" · page checked "+fmtStamp(j.as_of))
-            : ("السعر ثابت من "+(_chg?fmtStamp(_chg):"—")+" · آخر فحص "+fmtStamp(j.as_of));
-          _gm.parentNode.insertBefore(_nd,_gm.nextSibling);
-        }
-      }catch(e){}
+      /* ٢٠٢٧-٠١-٠١: سطر القدم/الفحص بقى في gold_freshness.js (سطر واحد في الهيدر) — مش هنا */
       try{ var _gc=$("goldCount"), _gm=$("goldMeta"); if(_gc&&_gm&&_gm.parentNode===_gc){ _gc.parentNode.insertBefore(_gm,_gc.nextSibling); } if(_gm){ _gm.style.cssText="font-size:12px;margin:2px 0 8px;color:var(--muted);white-space:normal;overflow:visible;width:100%"; } }catch(e){}
       loadJson("gold-history.json").then(function(h){
         var gh=$("goldHist"); if(gh) gh.hidden=true;
@@ -5898,8 +5911,9 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
                     cash:!!r[9],ready:!!r[10],ground:!!r[11],furnished:!!r[12],has_image:!!r[13],cheap_meter:!!r[14]};
           });
           try{ if(typeof buildFacets==="function"&&typeof renderFacetTree==="function"){ renderFacetTree(); } }catch(e){}
+          try{ if(typeof renderChips==="function") renderChips(); }catch(e){}
           try{ if(typeof renderApts==="function") renderApts(); }catch(e){}
-        }).catch(function(){ window.__APT_IDX_FAIL=1; try{ if(typeof renderApts==="function") renderApts(); }catch(e){} });
+        }).catch(function(){ window.__APT_IDX_FAIL=1; try{ if(typeof renderChips==="function") renderChips(); }catch(e){} try{ if(typeof renderApts==="function") renderApts(); }catch(e){} });
       }catch(e){}
     }
     return loadJson("apt/p0.json").then(function(j){
@@ -6978,6 +6992,34 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     MED_EXTRA_P=fetch(medU("med/eg/card-extras.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ MED_EXTRA=(j&&j.rows)||{}; MED_EXTRA_P=null; try{ renderMed(); }catch(e){} }).catch(function(){ MED_EXTRA_P=null; });
   }
+  /* ٢٠٢٧-٠١-٠١ (الأب): شكل واحد لمربع الحرف في كل القسم — والحرف معاه نوع الشكل بالعربي،
+     ولو النوع مش معروف المربع يفضل من غير أي كلمة. */
+  var MED_FORM_AR={"tab":"أقراص","tabz":"أقراص","cap":"كبسولات","capsule":"كبسولات","syrup":"شراب","susp":"معلّق",
+    "solution":"محلول","sol":"محلول","drops":"نقط","drop":"نقط","oint":"مرهم","cream":"كريم","gel":"جل","lotion":"لوشن",
+    "spray":"بخاخ","sachet":"أكياس","powder":"مسحوق","supp":"لبوس","suppository":"لبوس","amp":"أمبولات","ampoule":"أمبولات",
+    "vial":"فيالات","inhaler":"بخاخ استنشاق","patch":"لاصق","serum":"سيرم","shampoo":"شامبو","lozenge":"أقراص استحلاب",
+    "eff_tab":"فوار","emulsion":"مستحلب","other":"","":""};
+  var MED_FORM_EN={"tab":"tablets","cap":"capsules","syrup":"syrup","susp":"suspension","solution":"solution","drops":"drops",
+    "oint":"ointment","cream":"cream","gel":"gel","lotion":"lotion","spray":"spray","sachet":"sachets","powder":"powder",
+    "supp":"suppositories","amp":"ampoules","vial":"vials","inhaler":"inhaler","patch":"patch","serum":"serum","shampoo":"shampoo",
+    "lozenge":"lozenges","eff_tab":"effervescent","emulsion":"emulsion","other":"","":""};
+  function medFormLabel(f){
+    var k=String(f||"").trim().toLowerCase(); if(!k) return "";
+    var en=!!(window.__isEn&&window.__isEn());
+    if(en) return MED_FORM_EN[k]||"";
+    return MED_FORM_AR[k]!==undefined?MED_FORM_AR[k]:"";
+  }
+  function medLetterTile(im,it){
+    try{
+      var nm=String((it&&(it.name_ar||it.name_en))||"?").trim();
+      im.className="medimg meddraw";
+      im.textContent=nm.replace(/^[\s\u064B-\u065F\u0670]+/,"").charAt(0)||"?";
+      var lab=medFormLabel(it&&it.form);
+      if(lab) im.setAttribute("data-form",lab); else im.removeAttribute("data-form");
+      im.title="مفيش صورة متاحة من المصدر";
+      im.setAttribute("aria-label","مفيش صورة متاحة من المصدر");
+    }catch(e){}
+  }
   function medCard(it){
     var c=el("div","card medcard");
     var _ex=(MED_EXTRA&&MED_EXTRA[it.id])||null;
@@ -6986,24 +7028,21 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
     var _src=it.img||it.image||"";
     var isSA=(MED_CC==="SA");
     if(!_src && isSA){
-      im.className="medimg meddraw";
-      im.textContent=String(it.name_ar||it.name_en||"?").trim().charAt(0);
-      im.setAttribute("data-form",it.form||"");
+      medLetterTile(im,it);
     } else if(_src){
       var i=document.createElement("img"); i.loading="lazy"; i.alt="";
       i.src=(/[^\x00-\x7F]/.test(_src)?encodeURI(_src):_src);
-      i.onerror=function(){ this.style.display="none"; if(im && !im.textContent) im.textContent="💊"; };
+      i.onerror=function(){ this.style.display="none"; medLetterTile(im,it); };
       im.appendChild(i);
-    } else { im.textContent="💊"; im.title="مفيش صورة متاحة من المصدر"; im.setAttribute("aria-label","مفيش صورة متاحة من المصدر"); }
+    } else {
+      /* مربع حرف بدل أيقونة الدوا — القسم يبان متعمّد مش ناقص */
+      medLetterTile(im,it);
+    }
     c.appendChild(im);
     var info=el("div","medinfo");
     var nm=el("div","medname",it.name_ar||it.name_en||"");
     info.appendChild(nm);
-    if(!_src){
-      var _ni=el("div","mednoimg",(window.__isEn&&window.__isEn())?"No image available from the source":"مفيش صورة متاحة من المصدر");
-      _ni.style.cssText="font-size:.58rem;opacity:.55;margin:1px 0 0";
-      info.appendChild(_ni);
-    }
+    /* ٢٠٢٧-٠١-٠١: السطر «مفيش صورة متاحة من المصدر» اتشال من وش الكارت — بقى title/aria على المربع */
     var sub=[];
     var _enF=(window.__isEn&&window.__isEn())?true:false;
     var _FORM_EN={"قطرة":"drops","نقط فم":"oral drops","كبسولة":"capsule","كبسولات":"capsules","قرص":"tablet","اقراص":"tablets","أقراص":"tablets","امبول":"ampoule","امبولات":"ampoules","أمبول":"ampoule","شراب":"syrup","لبوس":"suppository","لبوس اطفال":"pediatric suppository","مرهم":"ointment","كريم":"cream","بخاخ":"spray","فوار":"effervescent","اكياس":"sachets","أكياس":"sachets","محلول":"solution","حقن":"injection","نقط":"drops"};
@@ -7350,13 +7389,21 @@ try{window.__T0=Math.round(performance.now());}catch(e){}
       /* 2026-12-29: med/<cc>/last-checked.json كان واقف على 28 ديسمبر بينما med/index.json فيه
          last_checked = 29 ديسمبر 15:55. الهيدر كان بيفضّل الملف الأقدم. الأحدث من الاتنين يكسب. */
       var _lcT=_lc&&_lc.last_checked_at?Date.parse(_lc.last_checked_at):NaN;
-      var _idxT=MED_INDEX_LC?Date.parse(MED_INDEX_LC):NaN;
-      if(!isNaN(_idxT)&&(isNaN(_lcT)||_idxT>_lcT)){ _lc=null; }
+      /* ٢٠٢٧-٠١-٠١ (الأب): المقارنة تبقى مع آخر فحص *البلد نفسه* من med/index.json
+         مش مع الرقم العام — وإلا لابل السعودية (قائمة رسمية ٢٧ ديسمبر) كان بيتشال
+         ويظهر تاريخ مصر مكانه. */
+      var _idxLcForCc=null;
+      try{ (MED_COUNTRIES||[]).forEach(function(c){ if(String(c.code||"").toUpperCase()===_lck.toUpperCase() && c.last_checked) _idxLcForCc=c.last_checked; }); }catch(e){}
+      if(!_idxLcForCc && MED_INDEX_LC && _lck.toLowerCase()==="eg") _idxLcForCc=MED_INDEX_LC;
+      var _idxT=_idxLcForCc?Date.parse(_idxLcForCc):NaN;
+      /* ٢٠٢٧-٠١-٠١: لابل الملف هو النص المنضبط (وتيرة الفحص لكل بلد) — بنسقطه بس لو
+         الفهرس أحدث بفرق حقيقي (أكتر من ساعة)، مش بفرق ثواني. */
+      if(!isNaN(_idxT)&&(isNaN(_lcT)||(_idxT-_lcT)>3600e3)){ _lc=null; }
       var _lcLbl=_lc?(((window.__isEn&&window.__isEn())&&_lc.label_en)||_lc.label_ar):"";
       if(_lcLbl) _l2+=(_l2?" · ":"")+_lcLbl;
       /* ٢٠٢٦-١٢-٢٩: مفيش last-checked.json لكل دولة → كان بيقع على generated_at (٢٨ ديسمبر) بينما
          med/index.json فيه last_checked=15:55. الأحدث أولًا. */
-      else if(MED_INDEX_LC) _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Last check: ":"آخر فحص: ")+seenLabel(MED_INDEX_LC);
+      else if(_idxLcForCc) _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Last check: ":"آخر فحص: ")+seenLabel(_idxLcForCc);
       else if(MED_META&&MED_META.generated_at) _l2+=(_l2?" · ":"")+((window.__isEn&&window.__isEn())?"Index: ":"الفهرس: ")+seenLabel(MED_META.generated_at);
       var _l3="";
       if(MED_META&&MED_META.price_date_min) _l3=(window.__isEn&&window.__isEn())

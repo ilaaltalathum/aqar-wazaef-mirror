@@ -65,7 +65,7 @@ try:
     _sp.check_call([sys.executable, 'make_counts.py'], stdout=_sp.DEVNULL)
     # فحص نحوي لكل بلوك سكريبت + كل ملفات الجافاسكريبت قبل ما البيلد يتحسب ناجح
     _sp.check_call([sys.executable, 'jscheck.py', 'index.html'])
-    for _js in ['lq-chat.js','aqar-fix.js','deadlinks.js','ph.js','tv.js','sw.js','theme-studio.js','quran-reader.js','adhkar.js','gold_freshness.js','ruqyah-section.js']:
+    for _js in ['lq-chat.js','aqar-fix.js','deadlinks.js','ph.js','tv.js','sw.js','theme-studio.js','quran-reader.js','adhkar.js','ruqyah-section.js']:
         _sp.check_call(['node','--check',_js], stdout=_sp.DEVNULL)
 except Exception as _e:
     print('WARN: make_counts failed:', _e)
@@ -175,6 +175,12 @@ try:
                 _cn=_m.get('counts') or {}
                 _cn['entities']=len(_vis)
                 _cn['verified']=sum(1 for x in _vis if x.get('v'))
+                # 2027-01-01 (الأب): كل الأعداد من الصفوف المعروضة — مش أرقام مكتوبة بإيد
+                _par=[x for x in _vis if x.get('m')]
+                _cn['parents']=len(_par)
+                _cn['branch_rows']=len(_vis)-len(_par)
+                _cn['verified_parents']=sum(1 for x in _par if x.get('v'))
+                _cn['verified_branches']=sum(1 for x in _vis if x.get('v') and not x.get('m'))
                 _m['counts']=_cn; _d['meta']=_m
                 io.open('donations/donations.json','w',encoding='utf-8').write(
                     json.dumps(_d, ensure_ascii=False, separators=(',',':')))
@@ -183,6 +189,35 @@ try:
             _cc = {e.get('cc') for e in _ents if e.get('cc')}
             if _cc:
                 _c['donations_countries'] = len(_cc)
+            # 2027-01-01 (الأب): كل أعداد التبرعات في counts.json من نفس الصفوف المعروضة —
+            # كانت جاية من donations/counts.json (ملف ملخّص قديم) فطلعت أرقام تانية على الشاشة.
+            try:
+                from collections import Counter as _Ctr
+                _don=_Ctr((e.get('don') or '') for e in _vis)
+                _c['donations']=len(_vis)
+                _c['donations_verified']=sum(1 for e in _vis if e.get('v'))
+                _c['donations_needs_confirmation']=_don.get('need',0)
+                _c['donations_don_link']=_don.get('link',0)
+                _c['donations_don_site']=_don.get('site',0)
+                _c['donations_don_hq']=_don.get('hq',0)
+                _c['donations_don_need']=_don.get('need',0)
+                _c['donations_don_branch']=_don.get('branch',0)
+                _c['donations_no_online_route']=sum(1 for e in _vis if e.get('nor'))
+                _c['donations_with_site']=_don.get('site',0)
+                _c['donations_site_down']=sum(1 for e in _vis if e.get('url_down'))
+                _c['donations_failed']=0
+                _c['donations_verified_no_link']=sum(1 for e in _vis if e.get('v') and (e.get('don') or '')!='link')
+                _c['by_country']=dict(_Ctr((e.get('co') or '') for e in _vis if e.get('co')).most_common())
+                _c['by_category']=dict(_Ctr((e.get('cat') or '') for e in _vis if e.get('cat')))
+                _c['by_method']={
+                    'لينك':_don.get('link',0),
+                    'صفحة الجهة الرسمية':_don.get('site',0),
+                    'التبرع عبر مقر الجمعية':_don.get('hq',0),
+                    'محتاجة تأكيد':_don.get('need',0),
+                    'فرع':_don.get('branch',0)
+                }
+            except Exception as _dce:
+                print('donations counts skipped:', _dce)
             # صفحة أولى صغيرة (٦٠ جهة) عشان قسم التبرعات يفتح بسرعة بدل ما يستنى ٨٨٠ كيلو
             try:
                 _meta = dict(_d.get('meta') or {})

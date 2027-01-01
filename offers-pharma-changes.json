@@ -1,2122 +1,1574 @@
 {
-  "generated_at": "2026-12-31T23:28:42+02:00",
-  "as_of": "2026-12-31T23:28:42+02:00",
-  "prev_as_of": "2026-12-31T18:28:29+02:00",
-  "added_count": 222,
-  "removed_count": 2,
-  "price_changed_count": 7,
+  "generated_at": "2027-01-01T12:17:30+02:00",
+  "as_of": "2027-01-01T12:17:30+02:00",
+  "prev_as_of": "2027-01-01T05:16:21+02:00",
+  "added_count": 81,
+  "removed_count": 25,
+  "price_changed_count": 10,
   "added": [
     {
-      "id": "of-6842742a65",
+      "id": "of-de655ef695",
       "chain": "صيدليات الدواء",
-      "product_name": "بيوتي تايم، اسفنجة بحر طبيعية حجم وسط - 1 قطعة",
-      "price_before": 92.0,
-      "price_after": 1.0,
+      "product_name": "بيومارين، كبسولات أوميجا 3 - 60 كبسولة",
+      "price_before": 57.7,
+      "price_after": 28.85,
       "currency": "SAR",
       "new_to_site": true
     },
     {
-      "id": "of-ef1b6fa5bd",
-      "chain": "لايف فارمسي",
-      "product_name": "لايف لاصق جروح معقم - 30 قطعة",
-      "price_before": 15.75,
-      "price_after": 2.0,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-5a20002eed",
-      "chain": "لايف فارمسي",
-      "product_name": "صن شاين نيوترشن كروميوم بيكولينيت 500ميكروغرام أقراص 100",
-      "price_before": 72.98,
-      "price_after": 14.6,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-0c730a4f61",
-      "chain": "صيدليات النهدي",
-      "product_name": "فيلورجا تايم فيلر مكثف 30 مل",
-      "price_before": 561.2,
-      "price_after": 169.35,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-ba0af66c34",
+      "id": "of-7f7ed90f33",
       "chain": "صيدليات الدواء",
-      "product_name": "ميبيلين، ستوديو لاستنج دراما جل محدد العين لون أسود - 1 قطعة",
-      "price_before": 59.5,
-      "price_after": 17.85,
+      "product_name": "بيوجارليك، مكمل غذائي خلاصة الثوم - 60 قرص",
+      "price_before": 73.0,
+      "price_after": 36.5,
       "currency": "SAR",
       "new_to_site": true
     },
     {
-      "id": "of-92c0f6df5b",
-      "chain": "لايف فارمسي",
-      "product_name": "أديرما بروتكت للبشرة الدهنية المعرضة لحب الشباب (SPF50+) 40 مل",
-      "price_before": 76.13,
-      "price_after": 15.23,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-8a09ffcb5b",
-      "chain": "صيدليات النهدي",
-      "product_name": "فيث ان ناتشرز شامبو بالشيا و الأرغان 400مل",
-      "price_before": 46.95,
-      "price_after": 14.24,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-58cdf5bacf",
-      "chain": "صيدليات الدواء",
-      "product_name": "ريميل، برو ذيس واي قلم تحديد الحواجب بني 003 - 1 قطعة",
-      "price_before": 62.0,
-      "price_after": 18.6,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-d553590fa8",
-      "chain": "لايف فارمسي",
-      "product_name": "أورغانيك إيرث كالسيوم نباتي 60 كبسولة",
-      "price_before": 91.88,
-      "price_after": 18.38,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7760d36450",
-      "chain": "صيدليات النهدي",
-      "product_name": "سينسلاب زوري فيتامينات متعددة - 60 حبة بطعم الشوكولاتة بالحليب",
-      "price_before": 144.95,
-      "price_after": 46.0,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-bdc6151598",
-      "chain": "لايف فارمسي",
-      "product_name": "صن شاين نيوتريشن رويال جيلي 500 مجم 100 كبسولة هلامية",
-      "price_before": 99.75,
-      "price_after": 19.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-f138746468",
-      "chain": "صيدليات النهدي",
-      "product_name": "فلورجا سكن يونيفاي سيروم 30 مل",
-      "price_before": 442.75,
-      "price_after": 141.75,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-c8bd3613bc",
-      "chain": "لايف فارمسي",
-      "product_name": "راديانت بلاتينوم إل-كارنيتين 500 ملغ، دعم التمثيل الغذائي للدهون والطاقة وإدارة الوزن - 90 كبسولة",
-      "price_before": 236.25,
-      "price_after": 51.45,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-1e7b8ebdd0",
-      "chain": "صيدليات الدواء",
-      "product_name": "ماكس فاكتور، بخاخ تثبيت مكياج - 1 قطعة",
-      "price_before": 71.3,
-      "price_after": 21.39,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-355f1e73ed",
-      "chain": "صيدليات الدواء",
-      "product_name": "ريميل، لاستينج فينيش كريم أساس 403 جولدن كاراميل - 1 قطعة",
-      "price_before": 72.0,
-      "price_after": 21.6,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-9b5d5478d9",
-      "chain": "صيدليات الدواء",
-      "product_name": "ماكس فاكتور، ماستربيس، ماسكارا، دايفين لاش، أسود كثيف - 1 قطعة",
-      "price_before": 73.6,
-      "price_after": 22.08,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-d00ba8d4f5",
-      "chain": "صيدليات النهدي",
-      "product_name": "بودي ليشيوس - فلورال فانتزي - بودي سبلاش ٢١٧ مل",
-      "price_before": 29.79,
-      "price_after": 9.95,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-90167e2469",
-      "chain": "صيدليات الدواء",
-      "product_name": "بورجوا، ماسكارا، جلامور، أسود 01 - 1 قطعة",
-      "price_before": 80.99,
-      "price_after": 24.3,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-8585fd2cd5",
-      "chain": "لايف فارمسي",
-      "product_name": "La Roche Posay Cicaplast Baume B5+ Ultra-Repairing Balm 40ml",
-      "price_before": 90.01,
-      "price_after": 29.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-dbc9e4e766",
-      "chain": "صيدليات النهدي",
-      "product_name": "فاركوم اتش دي زيت ترميم الشعر بالكيراتين وزيت المونوي - 100 مل",
-      "price_before": 37.95,
-      "price_after": 13.11,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-64d3997ec9",
-      "chain": "صيدليات الدواء",
-      "product_name": "بورجوا، ظل العيون، جلامور، أول نظرة 03 - 1 قطعة",
-      "price_before": 87.0,
-      "price_after": 26.09,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-2b803a5371",
-      "chain": "لايف فارمسي",
-      "product_name": "لا روش بوزيه أنثيليوس يوڤي ميو 400 [SPF50+] كريم مرطب 50 مل",
-      "price_before": 148.0,
-      "price_after": 49.06,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7abfda20f0",
-      "chain": "لايف فارمسي",
-      "product_name": "Shiseido Fino Premium Touch Beauty Serum Conditioner, Deep Repair & Hydration for Dry, Damaged Hair - 550ml",
-      "price_before": 68.25,
-      "price_after": 23.33,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-f1e2e5f845",
-      "chain": "لايف فارمسي",
-      "product_name": "شيسيدو فينو بريميوم تاتش بيوتي سيروم شامبو، مرطب لإصلاح الشعر الجاف والتالف - 550 مل",
-      "price_before": 68.25,
-      "price_after": 23.54,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-c2a50e8976",
+      "id": "of-0a668c1b96",
       "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "زيت الخروع ERA CARE",
-      "price_before": 60.0,
-      "price_after": 54.0,
+      "product_name": "زيت الإصلاح والإطالة ERA CARE — حمام زيت",
+      "price_before": 126.0,
+      "price_after": 113.4,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-76962e1a4d",
+      "id": "of-4d8628d986",
       "chain": "صيدليات سيف",
-      "product_name": "ليسترين غسول للفم توتال كير زيرو تيث بروتكت 250 مل",
-      "price_before": 150.0,
-      "price_after": 105.0,
+      "product_name": "سترونج فيل تونك لوشن سبراي للشعر 220 مل",
+      "price_before": 185.0,
+      "price_after": 138.75,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-f7fdfeb300",
+      "id": "of-51195ce53a",
       "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "زيت جوز الهند ERA CARE",
-      "price_before": 60.0,
-      "price_after": 54.0,
+      "product_name": "زيت الورد ERA CARE",
+      "price_before": 128.0,
+      "price_after": 115.2,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-86ef7f1a5f",
-      "chain": "صيدليات الدواء",
-      "product_name": "ماكس فاكتور، بودرة أساس ناتشورال 003 - 1 قطعة",
-      "price_before": 115.0,
-      "price_after": 34.5,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-fa192f4a0b",
-      "chain": "لايف فارمسي",
-      "product_name": "كبسولات تونالين سي إل إيه 1300 مجم 60 كبسولة هلامية من سولجار",
-      "price_before": 227.85,
-      "price_after": 89.25,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-f6c9a1ea98",
+      "id": "of-49a37ffabd",
       "chain": "صيدليات سيف",
-      "product_name": "ليسترين غسول للفم زيرو حماية للثة والاسنان 500 مل",
-      "price_before": 210.0,
-      "price_after": 147.0,
+      "product_name": "سترونج فيل اكسترا كريم للشعر 120 جم",
+      "price_before": 185.0,
+      "price_after": 138.75,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-4a6e8d94cc",
+      "id": "of-34862f6199",
       "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "شاور جل الأطفال ERA CARE",
-      "price_before": 65.0,
-      "price_after": 58.5,
+      "product_name": "بادي اسكراب ERA CARE",
+      "price_before": 130.0,
+      "price_after": 117.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-62afb9d815",
-      "chain": "صيدليات النهدي",
-      "product_name": "سنسيلاب فليكسي فورس كولاجين كوندروتن بلس - 15 كيس",
-      "price_before": 194.99,
-      "price_after": 69.0,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-75d6c85bd7",
+      "id": "of-f810b993d3",
       "chain": "صيدليات سيف",
-      "product_name": "Listerine Mo.Wash 500ml Advanced White مضمضة لبني",
-      "price_before": 210.0,
-      "price_after": 147.0,
+      "product_name": "سترونج فيل شامبو للشعر 220 مل",
+      "price_before": 185.0,
+      "price_after": 138.75,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-9cd71e72b5",
+      "id": "of-f340f30210",
       "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "المرطب النهاري ERA CARE — الأصفر",
-      "price_before": 66.0,
-      "price_after": 59.4,
+      "product_name": "شامبو التنظيف العميق ERA CARE",
+      "price_before": 132.0,
+      "price_after": 118.8,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-2276110681",
-      "chain": "لايف فارمسي",
-      "product_name": "صن شاين نيوترشن نيوترا لين ماكس، مثبط شهية، مانع دهون وكربوهيدرات، هضم صحي - 180 كبسولة",
-      "price_before": 262.5,
-      "price_after": 103.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-c3e30d6dca",
+      "id": "of-d38ba9188f",
       "chain": "صيدليات سيف",
-      "product_name": "ليسترين غسول للفم توتال كير زيرو لحماية الاسنان 500 مل",
-      "price_before": 210.0,
-      "price_after": 147.0,
+      "product_name": "شان جل مرطب للبشرة الدهنية والمختلطة 120جرام",
+      "price_before": 190.0,
+      "price_after": 142.5,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-9a1620c179",
+      "id": "of-9da7ae39e7",
       "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "مرطب جل الصبار ERA CARE — الهيدروجل",
-      "price_before": 68.0,
-      "price_after": 61.2,
+      "product_name": "غسول الساليسيليك ERA CARE",
+      "price_before": 137.0,
+      "price_after": 123.3,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-3d74b04c11",
-      "chain": "صيدليات الدواء",
-      "product_name": "بويرر، حمام بخار للوجه، 3 في 1، اف اس 60 - 1 جهاز",
-      "price_before": 249.55,
-      "price_after": 74.86,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-77cb83908b",
-      "chain": "لايف فارمسي",
-      "product_name": "كيكي هيلث هيمالايا شيلاجيت ريزين نقي، معادن أثرية، حمض الفولفيك ومحفز طبيعي للطاقة، 30 غ",
-      "price_before": 236.25,
-      "price_after": 99.0,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-5534da93e0",
+      "id": "of-128da91220",
       "chain": "صيدليات سيف",
-      "product_name": "Avrelle Hair Perfume 100ml Peach &amp; Jasmine",
-      "price_before": 290.0,
-      "price_after": 203.0,
+      "product_name": "Glamylab Whitening Toner 200ml",
+      "price_before": 300.0,
+      "price_after": 225.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-374a6db34e",
+      "id": "of-9f35d9e302",
       "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "فوت كريم ERA CARE — مرطب القدم",
-      "price_before": 68.0,
-      "price_after": 61.2,
+      "product_name": "بادي لوشن للتقشير والترطيب ERA CARE",
+      "price_before": 139.0,
+      "price_after": 125.1,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-eae318789f",
-      "chain": "العربية للصيدليات",
-      "product_name": "زاك انتنس جيم اون او دي بارفان للرجال - 150 مل",
-      "price_before": 419.0,
-      "price_after": 339.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-3bd0a8d032",
-      "chain": "صيدليات النهدي",
-      "product_name": "قمر حفائض (6-12) شهر (8-14)كجم-مقاس(4) صندوق ميجا 124حفاضة",
-      "price_before": 159.05,
-      "price_after": 59.92,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-5538f89c7a",
-      "chain": "صيدليات الدواء",
-      "product_name": "بويرر، FC49 فرشاة كهربائية لتنظيف وشد البشرة - 1 جهاز",
-      "price_before": 286.35,
-      "price_after": 85.91,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-4a3e3dc4a4",
-      "chain": "لايف فارمسي",
-      "product_name": "Hairgrow 5% Minoxidil Topical Solution for Men 50 mL Hair Growth Scalp Treatment",
-      "price_before": 41.0,
-      "price_after": 17.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-d2364f5771",
-      "chain": "صيدليات سيف",
-      "product_name": "Avrelle Hair Perfume 100ml Berries &amp; Magnolia",
-      "price_before": 290.0,
-      "price_after": 203.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-ca7e50b57f",
+      "id": "of-04887f4952",
       "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "زيت السمسم ERA CARE",
-      "price_before": 75.0,
-      "price_after": 67.5,
+      "product_name": "كلاري هير ميست مرطب ومعطر للشعر (هير أفير) 200 مل",
+      "price_before": 139.59,
+      "price_after": 125.63,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-69fbfe3293",
-      "chain": "العربية للصيدليات",
-      "product_name": "زيت الزيتون ريد ون هير لجميع أنواع الشعر 236 مل",
-      "price_before": 84.0,
-      "price_after": 68.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-32fde8d73d",
+      "id": "of-0c7159d236",
       "chain": "صيدليات سيف",
-      "product_name": "Avrelle Hair Perfume 100ml Oud &amp; Sandalwood",
-      "price_before": 290.0,
-      "price_after": 203.0,
+      "product_name": "جلامي لاب كريم تفتيج معامل حماية 30 - 50 جم",
+      "price_before": 460.0,
+      "price_after": 345.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-d4ba5a4192",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "شامبو الأطفال ERA CARE",
-      "price_before": 85.0,
-      "price_after": 76.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-01d9fb84a2",
-      "chain": "صيدليات النهدي",
-      "product_name": "قمر حفائض (12-18) شهر (11-15)كجم-مقاس(5)-70حفاضة",
-      "price_before": 103.95,
-      "price_after": 39.91,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-092e34bcb4",
+      "id": "of-8944f55e7b",
       "chain": "صيدليات سيف",
-      "product_name": "أفريل سبراي معطر للشعر برائحة الزهور و اللافندر 100مل",
-      "price_before": 290.0,
-      "price_after": 203.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-712f36998e",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "مرطب الشفاه ERA CARE — ليب بالم",
-      "price_before": 85.0,
-      "price_after": 76.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-9524a85af2",
-      "chain": "العربية للصيدليات",
-      "product_name": "كولور مي فولت ام 150 مل",
-      "price_before": 169.0,
-      "price_after": 137.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-32d2f86d1d",
-      "chain": "لايف فارمسي",
-      "product_name": "أورجانيك إيرث ماغنيسيوم 60 كبسولة",
-      "price_before": 147.0,
-      "price_after": 67.31,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-c5a817c1e6",
-      "chain": "صيدليات سيف",
-      "product_name": "أفريل چل للشعر بخلاصة بذور الكتان 250مل",
-      "price_before": 320.0,
-      "price_after": 224.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-914fa045dd",
-      "chain": "صيدليات سيف",
-      "product_name": "أفريل زيت الشعر بزيوت الروزماري و الزيتون و الجرجير 50مل",
-      "price_before": 330.0,
-      "price_after": 231.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-3b157a2b1c",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "شيا واكس ERA CARE — للتصفيف",
-      "price_before": 85.0,
-      "price_after": 76.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-8f0e5c84b9",
-      "chain": "العربية للصيدليات",
-      "product_name": "سمارت كولكشن ليلي بخاخ جسم للنساء 250 مل",
-      "price_before": 181.0,
-      "price_after": 150.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-2d985d84c8",
-      "chain": "صيدليات النهدي",
-      "product_name": "فاركوم اتش دي صبغة شعر رقم 7.1 أشقر رمادي",
-      "price_before": 25.3,
-      "price_after": 10.01,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-d01f2629c3",
-      "chain": "صيدليات الدواء",
-      "product_name": "ستايل، بيوتي فرشاة سيليكون لشد وتنظيف البشرة - 1 قطعة",
-      "price_before": 95.45,
-      "price_after": 36.27,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-0f78279ad7",
-      "chain": "صيدلية.كوم",
-      "product_name": "ناو فودز زيت اللوز الحلو 118 مل",
-      "price_before": 37.29,
-      "price_after": 22.25,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-9be19b6db8",
-      "chain": "صيدليات سيف",
-      "product_name": "أفريل زيت الشعر بفيتامين هـ 50مل",
-      "price_before": 330.0,
-      "price_after": 231.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-694c87cb89",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "المرطب الليلي ERA CARE — الكولاجين",
-      "price_before": 89.0,
-      "price_after": 80.1,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-2341e85ba0",
-      "chain": "صيدليات النهدي",
-      "product_name": "فاركوم اتش دي صبغة شعر رقم 6.65 أشقر أحمر داكن مكثف",
-      "price_before": 25.3,
-      "price_after": 10.05,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-91383b3d19",
-      "chain": "صيدلية.كوم",
-      "product_name": "فازلين لوشن الجسم اللون الموحد بيرفيكت 10 400 مل",
-      "price_before": 40.95,
-      "price_after": 24.99,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-b9a2fd9b8b",
-      "chain": "لايف فارمسي",
-      "product_name": "صن شاين نيوتريشن الغرسنية الصبغية 500 مجم كبسولات نباتية 100 كبسولة",
-      "price_before": 194.25,
-      "price_after": 99.75,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-1f69ee866f",
-      "chain": "بوتس الخليج",
-      "product_name": "Skinage Active Body ",
-      "price_before": 315.0,
-      "price_after": 157.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-71597bb379",
-      "chain": "صيدليات سيف",
-      "product_name": "أفريل بلسم بالكيراتين و الكولاجين 400مل",
-      "price_before": 395.0,
-      "price_after": 276.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-bfcee8df26",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "شاور جل ERA CARE — روائح مختلفة",
-      "price_before": 90.0,
-      "price_after": 81.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-3d6866df56",
-      "chain": "العربية للصيدليات",
-      "product_name": "مود تاهيتي لوشن للجسم 150 جم",
-      "price_before": 100.0,
-      "price_after": 83.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-c4bc2d919e",
-      "chain": "صيدليات النهدي",
-      "product_name": "فاركوم اتش دي صبغة شعر رقم 9.1 أشقر رمادي فاتح جداً",
-      "price_before": 25.3,
-      "price_after": 10.05,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7e9101e6c7",
-      "chain": "صيدلية.كوم",
-      "product_name": "فيتشي مزيل عرق رول بيوتي ديو 50 مل",
-      "price_before": 88.55,
-      "price_after": 54.99,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7cbc520196",
-      "chain": "لايف فارمسي",
-      "product_name": "شامبو ضد القشرة من نيزورال - 100 مل",
-      "price_before": 57.75,
-      "price_after": 29.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-f67802f5c5",
-      "chain": "صيدليات سيف",
-      "product_name": "أفريل بلسم بزبدة الشيا و زيت الارجان 400مل",
-      "price_before": 395.0,
-      "price_after": 276.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-dada3c5040",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "زيت الروزماري (إكليل الجبل) ERA CARE",
-      "price_before": 95.0,
-      "price_after": 85.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-17de9edd30",
-      "chain": "العربية للصيدليات",
-      "product_name": "كريم بيوديرما فوتوديرم لايت ألترا بعامل حماية من الشمس 50+، 100 مل",
-      "price_before": 1193.0,
-      "price_after": 990.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-77aa1da695",
-      "chain": "صيدليات النهدي",
-      "product_name": "فاركوم اتش دي صبغة شعر رقم 8.1 أشقر رمادي فاتح",
-      "price_before": 25.3,
-      "price_after": 10.05,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-36c6757e02",
-      "chain": "صيدلية.كوم",
-      "product_name": "دوف كريم للعرق اورجينال 50 مل",
-      "price_before": 27.03,
-      "price_after": 16.99,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-95b7c1978c",
-      "chain": "لايف فارمسي",
-      "product_name": "نورديك صن شاين أوميغا 1280 ملغ + COQ10 100 ملغ – سوفتجيل عالية الفعالية لدعم القلب والدماغ والطاقة – 100 كبسولة",
-      "price_before": 366.45,
-      "price_after": 189.0,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-2b54e06868",
-      "chain": "صيدليات سيف",
-      "product_name": "أفريل بلسم بزيت الزيتون و زيت الجرجير 400مل",
-      "price_before": 395.0,
-      "price_after": 276.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7230ef5116",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "دايبر كريم ERA CARE — كريم الحفاض",
-      "price_before": 96.0,
-      "price_after": 86.4,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-c20a4ddb70",
-      "chain": "صيدليات النهدي",
-      "product_name": "فاركوم اتش دي صبغة شعر رقم 10.79 أشقر بلاتيني لؤلؤي",
-      "price_before": 25.3,
-      "price_after": 10.05,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-a88e2a9bde",
-      "chain": "صيدلية.كوم",
-      "product_name": "بياري صابونة كركم 75 جم",
-      "price_before": 7.0,
-      "price_after": 4.5,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-e048b0bed1",
-      "chain": "صيدليات سيف",
-      "product_name": "أفريل ماسك للشعر بالكيراتين و الكولاجين 500مل",
+      "product_name": "Glamylab Whitening Sensitive Areas Gel 50gm",
       "price_before": 500.0,
-      "price_after": 350.0,
+      "price_after": 375.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-98e7731af0",
+      "id": "of-d66bd83948",
       "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "زيت السعد ERA CARE",
+      "product_name": "شامبو ضد القشرة ERA CARE",
+      "price_before": 152.0,
+      "price_after": 136.8,
+      "currency": "EGP",
+      "new_to_site": true
+    },
+    {
+      "id": "of-38a9174c05",
+      "chain": "صيدليات سيف",
+      "product_name": "جلامي لاب سيروم الريتينول 30 مل",
+      "price_before": 510.0,
+      "price_after": 382.5,
+      "currency": "EGP",
+      "new_to_site": true
+    },
+    {
+      "id": "of-30b2746bf3",
+      "chain": "صيدليات سيف",
+      "product_name": "Glamylab Hydra Intense Cream 100gm Frag. Free",
+      "price_before": 550.0,
+      "price_after": 412.5,
+      "currency": "EGP",
+      "new_to_site": true
+    },
+    {
+      "id": "of-7b5581fc0d",
+      "chain": "صيدليات سيف",
+      "product_name": "جلامي لاب واقي شمس بمعامل حماية 50+ 50 مل",
+      "price_before": 550.0,
+      "price_after": 412.5,
+      "currency": "EGP",
+      "new_to_site": true
+    },
+    {
+      "id": "of-a1f8b3ad69",
+      "chain": "صيدليات النهدي",
+      "product_name": "أفين هيالورون أكتيف B3 كريم للعين بتصحيح ثلاثي 15 مل",
+      "price_before": 226.55,
+      "price_after": 113.28,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-a0b741b516",
+      "chain": "صيدليات عبدالخالق وجمال",
+      "product_name": "شامبو التقشير المضاد للقشرة ERA CARE",
+      "price_before": 165.0,
+      "price_after": 148.5,
+      "currency": "EGP",
+      "new_to_site": true
+    },
+    {
+      "id": "of-d5102543d8",
+      "chain": "صيدليات النهدي",
+      "product_name": "أفين كريم مرطب زيرا كالم 200 مل",
+      "price_before": 258.75,
+      "price_after": 129.38,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-bdc8f0f48e",
+      "chain": "صيدليات النهدي",
+      "product_name": "أفين هيالورون كريم ليلي مضاد للتجاعيد 40 مل",
+      "price_before": 289.8,
+      "price_after": 144.9,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-08ffb3f3e6",
+      "chain": "صيدليات النهدي",
+      "product_name": "أفين هيالورون أكتيف B3 كريم متعدد الفعالية 50 مل",
+      "price_before": 315.1,
+      "price_after": 157.55,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-14587bb79a",
+      "chain": "صيدليات سيف",
+      "product_name": "جونسون اند جونسون شامبو للاطفال وقت النوم طبيعي هادئ 200 مل",
       "price_before": 105.0,
       "price_after": 94.5,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-de70fbcaa8",
-      "chain": "صيدليات النهدي",
-      "product_name": "فاركوم اتش دي صبغة شعر رقم 1 أسود أبنوسي",
-      "price_before": 25.3,
-      "price_after": 10.05,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-de06a307e3",
-      "chain": "العربية للصيدليات",
-      "product_name": "ناو فودز زيت بذور اليقطين 1000 مجم 100 كبسولة هلامية",
-      "price_before": 2100.0,
-      "price_after": 1750.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-73c7a15ad2",
-      "chain": "صيدليات النهدي",
-      "product_name": "فاركوم اتش دي صبغة شعر رقم 3 بني داكن",
-      "price_before": 25.3,
-      "price_after": 10.05,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7e03da07f2",
+      "id": "of-9e464924eb",
       "chain": "بوتس الخليج",
-      "product_name": "Swedish Nutra Collagen Gold Retinol Ampoules 12500mg 25ml 15s ",
-      "price_before": 475.0,
-      "price_after": 237.5,
+      "product_name": "Collagen Joint & Body ",
+      "price_before": 277.0,
+      "price_after": 180.0,
       "currency": "AED",
       "new_to_site": true
     },
     {
-      "id": "of-2afcdbc5c0",
-      "chain": "صيدليات النهدي",
-      "product_name": "ديونيكا بخاخ مضاد للتعرق مضاد للبكتيريا 200 مل",
-      "price_before": 24.96,
-      "price_after": 9.95,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-960c71d142",
-      "chain": "صيدلية.كوم",
-      "product_name": "فيم فريش سبراي معطر 125 مل",
-      "price_before": 21.85,
-      "price_after": 16.9,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-8a850f3654",
-      "chain": "بوتس الخليج",
-      "product_name": "Neofollics Hair Growth Conditioner 250ml ",
-      "price_before": 146.0,
-      "price_after": 87.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-50fdd016f5",
-      "chain": "العربية للصيدليات",
-      "product_name": "كولور مي جولد 150 مل",
-      "price_before": 169.0,
-      "price_after": 143.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-ce7d4f91d5",
-      "chain": "صيدليات النهدي",
-      "product_name": "ديونيكا بخاخ مضاد للتعرق نعومة البودرة 200 مل",
-      "price_before": 24.96,
-      "price_after": 9.95,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-d53e01fdd2",
-      "chain": "بوتس الخليج",
-      "product_name": "Nuxe Very Rose Cleansing Foam 150ml ",
-      "price_before": 79.0,
-      "price_after": 51.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-99b8a354e7",
-      "chain": "العربية للصيدليات",
-      "product_name": "إنيركوس برو رقم 8 ماسك ترطيب الشعر 250 مل",
-      "price_before": 1008.0,
-      "price_after": 853.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-f0afbcd8fd",
-      "chain": "صيدليات الدواء",
-      "product_name": "دوف، جل استحمام بالصندل والهيل - 532 مل",
-      "price_before": 53.9,
-      "price_after": 21.56,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-98cd9794f5",
-      "chain": "بوتس الخليج",
-      "product_name": "Nuxe Very Rose Cleansing Jelly 150ml ",
-      "price_before": 79.0,
-      "price_after": 51.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-0d444cbd82",
-      "chain": "لايف فارمسي",
-      "product_name": "أورجانيك إيرث بروبيوتكس للنساء كبسولات 30",
-      "price_before": 288.75,
-      "price_after": 186.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-9355663c16",
-      "chain": "لايف فارمسي",
-      "product_name": "صن شاين نيوتريشن فيغور ماكس أقراص 120 قطعة",
-      "price_before": 366.45,
-      "price_after": 240.45,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-3b88608ad7",
-      "chain": "بوتس الخليج",
-      "product_name": "Nuxe High Shine Shampoo 200ml ",
-      "price_before": 86.0,
-      "price_after": 56.0,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7f4132ffea",
-      "chain": "صيدليات الدواء",
-      "product_name": "دوف، غسول الجسم اللوتس - 500 مل",
-      "price_before": 64.75,
-      "price_after": 25.9,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-46b5bee3c0",
-      "chain": "صيدليات النهدي",
-      "product_name": "أفين سيكالفيت بلس كريم مرمم وواقي للبشرة 40 مل",
-      "price_before": 98.9,
-      "price_after": 39.56,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-8526f11bcf",
-      "chain": "صيدليات الدواء",
-      "product_name": "لايفبوى، غسول الجسم ضد البكتيريا بالفحم والنعناع - 700 مل",
-      "price_before": 64.75,
-      "price_after": 25.9,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-57d1776b43",
-      "chain": "العربية للصيدليات",
-      "product_name": "بلسم بلانكي للأطفال لفك تشابك الشعر +3، 150 مل",
-      "price_before": 255.0,
-      "price_after": 220.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-3f7c287c6b",
-      "chain": "صيدليات الدواء",
-      "product_name": "دوف، غسول للجسم، تغذية عميقة، خال من السلفات - 750 مل",
-      "price_before": 68.0,
-      "price_after": 27.2,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-f865cff9ef",
-      "chain": "لايف فارمسي",
-      "product_name": "لايف – ملح ملحي فسيولوجي جرعة واحدة 20X5 مل",
-      "price_before": 29.0,
-      "price_after": 19.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-93fdcf8675",
-      "chain": "العربية للصيدليات",
-      "product_name": "كامارا سكندالوس بور فيم – رذاذ معطر منعش – 250 مل",
-      "price_before": 200.0,
-      "price_after": 173.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-6308d03d65",
-      "chain": "صيدليات النهدي",
-      "product_name": "أفين كلينانس غسول جل للبشرة الدهنية 400 مل",
-      "price_before": 178.25,
-      "price_after": 71.3,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-d224fb088a",
-      "chain": "صيدليات الدواء",
-      "product_name": "دوف، غسول للجسم منعش خيار وشاى أخضر - 750 مل",
-      "price_before": 68.0,
-      "price_after": 27.2,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-6b8003312c",
-      "chain": "لايف فارمسي",
-      "product_name": "كبسولات هيدروكسيكت هاردكور ايليت من مصل تك - 110 كبسولة",
-      "price_before": 80.0,
-      "price_after": 54.94,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-f5536b73ac",
-      "chain": "بوتس الخليج",
-      "product_name": "Nuxe Very Rose Face Scrub 75ml ",
-      "price_before": 97.5,
-      "price_after": 63.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-16369e4e18",
-      "chain": "العربية للصيدليات",
-      "product_name": "بيوريتانز برايد حمض الفوليك 1333 ميكروجرام Dfe (حمض الفوليك 800 ميكروجرام) 250 قرص",
-      "price_before": 750.0,
-      "price_after": 650.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-5b2eebb279",
-      "chain": "صيدليات الدواء",
-      "product_name": "براون، سيريس 3 ماكينة تشذيب الكل في واحد للحية والشعر - 1 جهاز",
-      "price_before": 189.75,
-      "price_after": 75.9,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-ad45c8e471",
-      "chain": "لايف فارمسي",
-      "product_name": "ماسيل كور إل-كارنيتين سائل 4500 ملغ 89 مل، دعم الطاقة وعمليات الأيض الدهني، 12 زجاجة",
-      "price_before": 151.2,
-      "price_after": 106.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-5e11af75a8",
-      "chain": "صيدليات النهدي",
-      "product_name": "سوبيو بامبو قناع طين ديتوكس 50مل",
-      "price_before": 48.99,
-      "price_after": 20.0,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-38eaa62a2c",
-      "chain": "لايف فارمسي",
-      "product_name": "صن شاين نيوترشن ألتيميت هير كبسولات مالتي فيتامين 90",
-      "price_before": 294.0,
-      "price_after": 205.8,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-d950198165",
-      "chain": "العربية للصيدليات",
-      "product_name": "ماء العطر المنعش كامارا ساي - 250 مل",
-      "price_before": 251.0,
-      "price_after": 220.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-f837f9db9a",
-      "chain": "بوتس الخليج",
-      "product_name": "Nuxe Intense Nourishing Leave In Conditioner 10ml0 ",
-      "price_before": 105.0,
-      "price_after": 68.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-5093c14081",
-      "chain": "العربية للصيدليات",
-      "product_name": "مود لاتينو لوشن للجسم 150 جم",
-      "price_before": 125.0,
-      "price_after": 110.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-719c8488cc",
-      "chain": "صيدليات الدواء",
-      "product_name": "براون، ماكينة حلاقة كهربائية للرجال، للوجه والجسم - 1 قطعة",
-      "price_before": 270.25,
-      "price_after": 108.1,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-ac8257aed9",
-      "chain": "صيدليات سيف",
-      "product_name": "مولفيكس ماكسي رقم (4) 8 قطع 7-15 كجم",
-      "price_before": 65.0,
-      "price_after": 52.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-745fe2350a",
+      "id": "of-745a61993a",
       "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "بادي ميست Midnight Pulse ERA CARE",
-      "price_before": 180.0,
-      "price_after": 162.0,
+      "product_name": "تونر الجليكوليك 8% ERA CARE — الفضي",
+      "price_before": 192.0,
+      "price_after": 172.8,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-38795f64c3",
-      "chain": "صيدليات النهدي",
-      "product_name": "مومز باث ليفة تقشير الجسم القوية ( علبة 8 حبات )",
-      "price_before": 172.32,
-      "price_after": 74.95,
+      "id": "of-5645da9ed7",
+      "chain": "صيدليات الدواء",
+      "product_name": "دابر، هيربولين، الصبار وفيتامين ه، ترطيب عميق – 225 مل",
+      "price_before": 12.5,
+      "price_after": 8.75,
       "currency": "SAR",
       "new_to_site": true
     },
     {
-      "id": "of-163381ba10",
+      "id": "of-eea3706b33",
       "chain": "بوتس الخليج",
-      "product_name": "Nuxe Very Rose Plumping Lip Serum 8ml ",
-      "price_before": 116.0,
-      "price_after": 75.5,
+      "product_name": "Nuxe Super Serum 10 Eye Cream 15ml ",
+      "price_before": 297.0,
+      "price_after": 193.0,
       "currency": "AED",
       "new_to_site": true
     },
     {
-      "id": "of-462b204aac",
+      "id": "of-31c4dfe06e",
       "chain": "صيدليات سيف",
-      "product_name": "مولفيكس ميني رقم (2) 10 قطع",
-      "price_before": 67.0,
-      "price_after": 53.6,
+      "product_name": "جونسون اند جونسون شامبو للاطفال وقت النوم طبيعي هادئ 500 مل",
+      "price_before": 150.0,
+      "price_after": 135.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-33ceaa5064",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "بادي ميست Oud ERA CARE",
-      "price_before": 185.0,
-      "price_after": 166.5,
+      "id": "of-4a5eb6c5c0",
+      "chain": "صيدليات النهدي",
+      "product_name": "اس في ار مضاد للتعرق رول 48 ساعة 50 مل",
+      "price_before": 87.4,
+      "price_after": 44.95,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-891bd3826d",
+      "chain": "العربية للصيدليات",
+      "product_name": "لوريال باريس ماجيك ريتاتش بخاخ لإخفاء جذور الشعر الفوري بني داكن 75 مل",
+      "price_before": 823.0,
+      "price_after": 750.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-c74795c9d8",
-      "chain": "لايف فارمسي",
-      "product_name": "يونيفرسال نيوترشن أنيمال كتس 42 عبوة",
-      "price_before": 177.45,
-      "price_after": 129.0,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-c80b54cd34",
-      "chain": "بوتس الخليج",
-      "product_name": "Nuxe Dark Spot Correcting Hand Cream Vitamin C 75ml ",
+      "id": "of-6d41e6ffa8",
+      "chain": "صيدليات النهدي",
+      "product_name": "رينفو إيليس 1 سي - ميزان الجسم الذكي أبيض",
       "price_before": 129.0,
-      "price_after": 84.0,
-      "currency": "AED",
+      "price_after": 67.3,
+      "currency": "SAR",
       "new_to_site": true
     },
     {
-      "id": "of-1f8d117ab3",
-      "chain": "صيدليات سيف",
-      "product_name": "مولفيكس حديثي الولادة رقم (1) 11 قطعة 2-5 كجم",
-      "price_before": 71.0,
-      "price_after": 56.8,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-85b1bd6a9e",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "بادي ميست Whisper ERA CARE",
-      "price_before": 185.0,
-      "price_after": 166.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-c8d493d541",
-      "chain": "العربية للصيدليات",
-      "product_name": "كامارا ساي فاشن رذاذ معطر منعش – 250 مل",
-      "price_before": 251.0,
-      "price_after": 225.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-6d49a86fc6",
+      "id": "of-6037f077c6",
       "chain": "بوتس الخليج",
-      "product_name": "Nuxe Dry oil Huile Prodigieuse 50ml ",
-      "price_before": 131.5,
-      "price_after": 85.5,
+      "product_name": "Nuxe Alfa Anti Ageing Day Cream 50mlâ Â Â Â Â ",
+      "price_before": 306.5,
+      "price_after": 199.0,
       "currency": "AED",
       "new_to_site": true
     },
     {
-      "id": "of-1490263e54",
+      "id": "of-8d2ee296d2",
       "chain": "صيدليات سيف",
-      "product_name": "مولفيكس ميدي رقم (3) 9 قطع",
-      "price_before": 73.0,
-      "price_after": 58.4,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-9ec744ea9a",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "بادي ميست Desire ERA CARE",
-      "price_before": 195.0,
-      "price_after": 175.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-fcb5d5ffb8",
-      "chain": "صيدليات النهدي",
-      "product_name": "قمر حفائض مقاس (1)-عبوه ميجا 66 حفاضة",
-      "price_before": 66.93,
-      "price_after": 29.9,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-6068578fb6",
-      "chain": "لايف فارمسي",
-      "product_name": "Panadol Advance 24 Tablets",
-      "price_before": 14.0,
-      "price_after": 10.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-2af3f6936e",
-      "chain": "صيدليات سيف",
-      "product_name": "مولفيكس ماكسي رقم (4) 32 قطعة",
-      "price_before": 246.0,
-      "price_after": 196.8,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-37c79b9d96",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "واقي الشمس ERA CARE",
-      "price_before": 220.0,
-      "price_after": 198.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-76374f4567",
-      "chain": "صيدليات الدواء",
-      "product_name": "جيليت، لابس ماكينة حلاقة دافئة للرجال، مقاومة للماء - 1 عبوة",
-      "price_before": 570.0,
-      "price_after": 228.0,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7231212233",
-      "chain": "لايف فارمسي",
-      "product_name": "بانادول كولد آند فلو أول إن ون - لأعراض البرد والإنفلونزا مع السعال الصدري، 24 قرص",
-      "price_before": 24.0,
-      "price_after": 17.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-6b5e5e4433",
-      "chain": "بوتس الخليج",
-      "product_name": "Nuxe Huile Prodigieuse Or Florale Dry Oil 50ml ",
-      "price_before": 140.0,
-      "price_after": 91.0,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-2f12471ca2",
-      "chain": "صيدليات سيف",
-      "product_name": "مولفيكس جونيور اقتصادي رقم (5) 30 قطعة",
-      "price_before": 255.0,
-      "price_after": 204.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-6f618c8e0e",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "فيشي نورماديرم فيتوسوليوشن جل منظف 200 مل",
-      "price_before": 800.0,
-      "price_after": 720.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-269e034824",
-      "chain": "صيدليات الدواء",
-      "product_name": "كولجيت، فرشاة أسنان أطفال، 6+ سنوات، باتمان / باربي - 1 قطعة",
-      "price_before": 18.61,
-      "price_after": 9.3,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-0aac524924",
-      "chain": "صيدليات سيف",
-      "product_name": "مولفيكس حديثي الولادة اقتصادي رقم (1) 44 قطعة",
-      "price_before": 272.0,
-      "price_after": 217.6,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-90cd09b8a7",
-      "chain": "صيدليات عبدالخالق وجمال",
-      "product_name": "تيرسوس بيرفيوم ERA CARE",
-      "price_before": 860.0,
-      "price_after": 774.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-798a52a6a1",
-      "chain": "صيدليات النهدي",
-      "product_name": "النهدي مناديل معقمة 20 قطعة",
-      "price_before": 21.0,
-      "price_after": 10.5,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-9d46bfd55c",
-      "chain": "صيدليات الدواء",
-      "product_name": "كولجيت، فرشاة أسنان أورثوجارد، ناعمة، لتقويم الأسنان - 1 قطعة",
-      "price_before": 24.36,
-      "price_after": 12.18,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-3d0f41c169",
-      "chain": "بوتس الخليج",
-      "product_name": "Bionnex Organica Anti Hair Loss Shampoo For Dry & Damaged Hair 300 ml ",
-      "price_before": 142.0,
-      "price_after": 92.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-a55095fc89",
-      "chain": "صيدليات سيف",
-      "product_name": "مولفيكس جامبو حديثي الولادة رقم (1) 60 قطعة",
-      "price_before": 352.0,
-      "price_after": 281.6,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-e49b359be6",
-      "chain": "صيدليات الدواء",
-      "product_name": "نترودنت، فرشاة أسنان هيليكس، لإزالة الروائح الكريهة، متوسط - 2 قطعة",
-      "price_before": 25.0,
-      "price_after": 12.5,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7591c7212d",
-      "chain": "بوتس الخليج",
-      "product_name": "Bionnex Organica Anti Hair Loss Shampoo For Oily Hair 300 ml ",
-      "price_before": 142.0,
-      "price_after": 92.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-4665ac28bb",
-      "chain": "صيدليات سيف",
-      "product_name": "مولفيكس جامبو ميني رقم (2) 60 قطعة",
-      "price_before": 363.0,
-      "price_after": 290.4,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-29fb16bbde",
-      "chain": "العربية للصيدليات",
-      "product_name": "نيوسيل مارين كولاجين 120 كبسولة",
-      "price_before": 2100.0,
-      "price_after": 1900.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-6fd283eba3",
-      "chain": "صيدليات النهدي",
-      "product_name": "النهدي مناديل معقمة 80 قطعة",
-      "price_before": 69.0,
-      "price_after": 34.5,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-d11a67652b",
-      "chain": "صيدليات الدواء",
-      "product_name": "ألودنت، معجون الأسنان للأسنان الحساسة - 100 مل",
-      "price_before": 33.01,
-      "price_after": 16.5,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7011a27e4c",
-      "chain": "بوتس الخليج",
-      "product_name": "Bionnex Organica Anti Hair Loss Conditioner For All Hair Types 300 ml ",
-      "price_before": 142.0,
-      "price_after": 92.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-772f18e0e5",
-      "chain": "صيدليات سيف",
-      "product_name": "جونسون اند جونسون بيبي كولوجين بالليمون المنعش 125 مل",
-      "price_before": 110.0,
-      "price_after": 99.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-3fedd8575f",
-      "chain": "العربية للصيدليات",
-      "product_name": "فيتابيوتيكس ويل ومان بلس أوميجا 369 56 قرص/كبسولة",
-      "price_before": 2158.0,
-      "price_after": 1943.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7031915eff",
-      "chain": "صيدليات الدواء",
-      "product_name": "سنسوداين، فرشاة أسنان هيلثي كلين ناعمة، للاستخدام اليومي - 1 قطعة",
-      "price_before": 35.0,
-      "price_after": 17.5,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-4877dd0128",
-      "chain": "لايف فارمسي",
-      "product_name": "بخاخ الأنف متساوي التوتر للأطفال +0 سنة من سايكلير - 120 مل",
-      "price_before": 46.2,
-      "price_after": 36.99,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-918ce0d7ae",
-      "chain": "صيدليات سيف",
-      "product_name": "جونسون اند جونسون بيبي باث 200 مل",
-      "price_before": 125.0,
-      "price_after": 112.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-315b39ebaf",
-      "chain": "العربية للصيدليات",
-      "product_name": "فيتابيوتيكس ويلمان ماكس تريبل باك 84 قرص",
-      "price_before": 2920.0,
-      "price_after": 2628.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-83a00e7592",
-      "chain": "صيدليات الدواء",
-      "product_name": "سنسوداين، فرشاة أسنان هيلثي وايت ناعمة، للاستخدام اليومي - 1 قطعة",
-      "price_before": 35.0,
-      "price_after": 17.5,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-7efb03cf92",
-      "chain": "لايف فارمسي",
-      "product_name": "سيميلاك توتال كمفورت المرحلة 3 ، 12 شهر - 3 سنوات ، 820 جرام ، سهل الهضم ، العناية بالبطن",
-      "price_before": 96.72,
-      "price_after": 76.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-43ff7f6012",
-      "chain": "صيدليات سيف",
-      "product_name": "جونسون اند جونسون بيبي كولوجين احلام 125 مل",
-      "price_before": 135.0,
-      "price_after": 121.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-cfd2310b76",
-      "chain": "صيدليات الدواء",
-      "product_name": "توديز، شامبو للأطفال، ينظف بلطف لتهدئة فروة الرأس - 500 مل",
-      "price_before": 35.65,
-      "price_after": 17.83,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-f786ff61c5",
-      "chain": "لايف فارمسي",
-      "product_name": "سيميلاك توتال كومفورت المرحلة 2، من 6 إلى 12 شهرا، 820 جم، حليب الأطفال الصناعي.",
-      "price_before": 99.58,
-      "price_after": 79.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-bc41ac9bc3",
-      "chain": "بوتس الخليج",
-      "product_name": "Femepax Caps 60s ",
-      "price_before": 299.0,
-      "price_after": 194.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-1fdf8fa590",
-      "chain": "صيدليات سيف",
-      "product_name": "جونسون اند جونسون بيبي كولوجين بنسيم الصباح 125 مل",
-      "price_before": 135.0,
-      "price_after": 121.5,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-93c8d8d57a",
-      "chain": "العربية للصيدليات",
-      "product_name": "فيتابيوتكس ويل وومان 50+ 30 قرص",
-      "price_before": 1100.0,
-      "price_after": 999.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-faa05f523e",
-      "chain": "صيدليات الدواء",
-      "product_name": "سنسوداين، معجون أسنان عناية متعددة + تبييض الأسنان - 75 مل",
-      "price_before": 37.4,
-      "price_after": 18.7,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-dbd7c5c591",
-      "chain": "لايف فارمسي",
-      "product_name": "Otrivin 0.1% Adult Nasal Spray for fast effective Nasal Congestion Relief, 10ml",
-      "price_before": 29.5,
-      "price_after": 23.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-ae16604a97",
-      "chain": "صيدليات سيف",
-      "product_name": "جونسون اند جونسون بيبي باث وقت النوم بالافندر 300 مل",
+      "product_name": "جونسون اند جونسون كيدز لاتشابك بلسم سبراي 200 مل",
       "price_before": 160.0,
       "price_after": 144.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-5dd31a6f92",
-      "chain": "العربية للصيدليات",
-      "product_name": "ناو فودز زنك 50 مجم 100 قرص",
-      "price_before": 1100.0,
-      "price_after": 999.0,
+      "id": "of-b0a8549941",
+      "chain": "صيدليات عبدالخالق وجمال",
+      "product_name": "كابيكسي بلسم 250 ملي",
+      "price_before": 299.0,
+      "price_after": 269.1,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-d78730f1c3",
-      "chain": "صيدليات الدواء",
-      "product_name": "جونسون، سائل استحمام الأطفال غسول وفقاعات - 300 مل",
-      "price_before": 41.56,
-      "price_after": 20.78,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-acd9575df6",
-      "chain": "لايف فارمسي",
-      "product_name": "24 قرص بانادول مايجرين",
-      "price_before": 32.0,
-      "price_after": 25.99,
+      "id": "of-b0be9f40bb",
+      "chain": "بوتس الخليج",
+      "product_name": "Nuxe Alfa Darks Pot Correcting Serum 30mlâ Â Â Â Â Â Â Â Â ",
+      "price_before": 316.5,
+      "price_after": 205.5,
       "currency": "AED",
       "new_to_site": true
     },
     {
-      "id": "of-3d848254aa",
+      "id": "of-3a07711668",
+      "chain": "صيدليات عبدالخالق وجمال",
+      "product_name": "كلاري هير واتر 200 مل",
+      "price_before": 300.0,
+      "price_after": 270.0,
+      "currency": "EGP",
+      "new_to_site": true
+    },
+    {
+      "id": "of-c9cf7647cf",
+      "chain": "العربية للصيدليات",
+      "product_name": "جاجوار كلاسيك ريد باي - أو دو تواليت بخاخ 3.4 أوقية 100 ملي",
+      "price_before": 1249.0,
+      "price_after": 1150.0,
+      "currency": "EGP",
+      "new_to_site": true
+    },
+    {
+      "id": "of-83e6acc78b",
+      "chain": "صيدليات عبدالخالق وجمال",
+      "product_name": "كابيكسي شامبو 250 مل",
+      "price_before": 320.0,
+      "price_after": 288.0,
+      "currency": "EGP",
+      "new_to_site": true
+    },
+    {
+      "id": "of-3b3be3c70e",
+      "chain": "بوتس الخليج",
+      "product_name": "Bionnex Organica Anti Hair Loss Serum Concentrate 12x10 ml ",
+      "price_before": 352.0,
+      "price_after": 229.0,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-0e39587389",
+      "chain": "صيدليات عبدالخالق وجمال",
+      "product_name": "كابيكسي كريم شعر 120 مل",
+      "price_before": 320.0,
+      "price_after": 288.0,
+      "currency": "EGP",
+      "new_to_site": true
+    },
+    {
+      "id": "of-11d3ed4a9a",
+      "chain": "صيدليات النهدي",
+      "product_name": "يورياج مزيل عرق للبشرة الحساسة رول اون |حماية لمدة 24 ساعة| بدون الومنيوم 50 مل",
+      "price_before": 89.7,
+      "price_after": 49.94,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-2a8f2fe2aa",
+      "chain": "بوتس الخليج",
+      "product_name": "NUXE SUPER SERUM ANTAGNG CONCENTRATE 30ML ",
+      "price_before": 407.0,
+      "price_after": 264.5,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-d899e941f3",
+      "chain": "صيدليات عبدالخالق وجمال",
+      "product_name": "كلاري ليف ان كريم 300 جم",
+      "price_before": 340.0,
+      "price_after": 306.0,
+      "currency": "EGP",
+      "new_to_site": true
+    },
+    {
+      "id": "of-75a9982352",
+      "chain": "صيدليات النهدي",
+      "product_name": "يورياج فريش مزيل عرق اسبراي للجسم مع حجر الشب وزيت اللوز |فعالية 24 ساعة| 125 مل",
+      "price_before": 89.7,
+      "price_after": 49.94,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-84bc7b058c",
+      "chain": "صيدليات الدواء",
+      "product_name": "بريورين، اكسترا لدعم نمو الشعر يحتوي على البيوتين - 60 كبسولة",
+      "price_before": 194.35,
+      "price_after": 136.05,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-24ed2d420a",
+      "chain": "بوتس الخليج",
+      "product_name": "Trace Minerals Magnesium Glycinate 120Mg Powder Naturally Flavored Mixed Berry Lemonade Drink Mix 30 Day Supply 180G ",
+      "price_before": 120.0,
+      "price_after": 84.0,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-57e8dab153",
       "chain": "صيدليات سيف",
-      "product_name": "J&amp;J Kids Curl Defining Leave-In Cond. 200ml Shea Butter",
-      "price_before": 200.0,
-      "price_after": 180.0,
+      "product_name": "Clinique 3-Steps To Clean Oily Skin Set 3pcs",
+      "price_before": 2400.0,
+      "price_after": 2160.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-c3de7e9964",
-      "chain": "لايف فارمسي",
-      "product_name": "سيميلاك أدفانس جولد 2 تركيبة حليب 800 جم",
-      "price_before": 101.69,
-      "price_after": 83.75,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-9e34cc7ade",
-      "chain": "العربية للصيدليات",
-      "product_name": "ناو فودز جذور الزنجبيل 550 مجم 100 كبسولة",
-      "price_before": 964.0,
-      "price_after": 896.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-60416ec364",
+      "id": "of-c8dc4b52b8",
       "chain": "صيدليات الدواء",
-      "product_name": "بارودونتكس، معجون أسنان إصلاح فعال للثة نعناع منعش - 75 مل",
-      "price_before": 46.95,
-      "price_after": 23.47,
+      "product_name": "دوف، صابون قالب كريم الجمال - 125 جم",
+      "price_before": 10.2,
+      "price_after": 7.65,
       "currency": "SAR",
       "new_to_site": true
     },
     {
-      "id": "of-c58fa7de56",
-      "chain": "لايف فارمسي",
-      "product_name": "أبتاميل أدفانس تركيبة حليب خالية من زيت النخيل 2 800غ",
-      "price_before": 98.81,
-      "price_after": 82.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-8ef6c3572b",
-      "chain": "بوتس الخليج",
-      "product_name": "Trace Minerals Ionic Vitamin B12 Liquid 1000Mcg 2 Fl Oz (59Ml) ",
-      "price_before": 159.0,
-      "price_after": 111.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-154e0e2ce5",
+      "id": "of-66e0fd5ec7",
       "chain": "العربية للصيدليات",
-      "product_name": "ناو فودز فيتامين ب-1 100 مجم 100 قرص",
-      "price_before": 1107.0,
-      "price_after": 1029.0,
+      "product_name": "ناو فودز كيلب 150 ميكروجرام 200 قرص",
+      "price_before": 1312.0,
+      "price_after": 1220.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-6dbec072a5",
-      "chain": "صيدليات الدواء",
-      "product_name": "أولويز، فوط نسائية ماكسي سميكة، مقاس كبير، عبوة توفير - 48 قطعة",
-      "price_before": 47.96,
-      "price_after": 23.98,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-8b04b08d18",
-      "chain": "بوتس الخليج",
-      "product_name": "Trace Minerals Ionic Fulvic Acid 250Mg Liquid 2 Fl Oz (59Ml). ",
-      "price_before": 175.0,
-      "price_after": 122.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-496a6578da",
-      "chain": "العربية للصيدليات",
-      "product_name": "ناو نياسيناميد 500 مجم 100 كبسولة",
-      "price_before": 1128.0,
-      "price_after": 1049.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-8d64300798",
+      "id": "of-1cc263f052",
       "chain": "صيدليات النهدي",
-      "product_name": "النهدي قطن اذان 100 قطعه",
-      "price_before": 16.5,
-      "price_after": 8.26,
+      "product_name": "رينفو إليس 1 ميزان الجسم الذكي أسود (حتى 220 كجم)",
+      "price_before": 129.0,
+      "price_after": 78.52,
       "currency": "SAR",
       "new_to_site": true
     },
     {
-      "id": "of-c7ed237691",
+      "id": "of-5fbdd8352a",
       "chain": "صيدليات الدواء",
-      "product_name": "هيدرالايت، فوار لمعالجة الجفاف بنكهة البرتقال - 20 قرص",
-      "price_before": 69.0,
-      "price_after": 34.5,
+      "product_name": "دوف، صابون وردى - 125 جم",
+      "price_before": 10.2,
+      "price_after": 7.65,
       "currency": "SAR",
       "new_to_site": true
     },
     {
-      "id": "of-7d14ee38cb",
-      "chain": "لايف فارمسي",
-      "product_name": "حليب اس-26 جولد مرحلة-3 1600جم",
-      "price_before": 158.03,
-      "price_after": 137.96,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-ab69060c43",
+      "id": "of-d4fd3dc77f",
       "chain": "بوتس الخليج",
-      "product_name": "Now Foods Ultra Omega-3 500 Epa / 250 Dha 90 Softgels ",
-      "price_before": 229.0,
-      "price_after": 160.5,
+      "product_name": "Cystiphane Biorga Anti-Hair Loss Shampoo 200 ml ",
+      "price_before": 156.5,
+      "price_after": 109.5,
       "currency": "AED",
       "new_to_site": true
     },
     {
-      "id": "of-9a3c4fcb1e",
-      "chain": "العربية للصيدليات",
-      "product_name": "ناو فودز إل-ليسين 500 مجم 100 كبسولة",
-      "price_before": 1273.0,
-      "price_after": 1184.0,
+      "id": "of-ce057e5493",
+      "chain": "صيدليات سيف",
+      "product_name": "Clinique Honey For The Holidays (Almost Lipstick) Set 3pcs",
+      "price_before": 2800.0,
+      "price_after": 2520.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-166c5d271f",
+      "id": "of-9456db1d63",
+      "chain": "العربية للصيدليات",
+      "product_name": "ناو فودز كولين وإينوزيتول 100 كبسولة",
+      "price_before": 1642.0,
+      "price_after": 1527.0,
+      "currency": "EGP",
+      "new_to_site": true
+    },
+    {
+      "id": "of-f6245ea257",
       "chain": "صيدليات النهدي",
-      "product_name": "سامبوكول كيدز جاميز 30 حلوى",
-      "price_before": 55.62,
-      "price_after": 28.0,
+      "product_name": "رينفو إليس 2x مقياس دهون الجسم",
+      "price_before": 189.0,
+      "price_after": 115.04,
       "currency": "SAR",
       "new_to_site": true
     },
     {
-      "id": "of-86612e1bc8",
-      "chain": "لايف فارمسي",
-      "product_name": "نان أوبتيبرو المرحلة 3 1800 غ",
-      "price_before": 165.03,
-      "price_after": 144.07,
-      "currency": "AED",
+      "id": "of-1bca8933cc",
+      "chain": "صيدليات النهدي",
+      "product_name": "رينفو اليس 1 ميزان الجسم الذكى اسود",
+      "price_before": 129.33,
+      "price_after": 79.35,
+      "currency": "SAR",
       "new_to_site": true
     },
     {
-      "id": "of-e1f1d47367",
+      "id": "of-3d81d03fc6",
+      "chain": "صيدليات الدواء",
+      "product_name": "كوجي سان، صابون قالب، بحمض الكوجيك، تفتيح - 120 جم",
+      "price_before": 16.1,
+      "price_after": 12.08,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-02570df1bc",
+      "chain": "صيدليات النهدي",
+      "product_name": "أوركس فرشاة لتقويم الاسنان",
+      "price_before": 11.9,
+      "price_after": 7.74,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-1b7be9bb74",
+      "chain": "صيدليات النهدي",
+      "product_name": "اوركس فرشاه لسان",
+      "price_before": 14.9,
+      "price_after": 9.69,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-24119e93c5",
+      "chain": "صيدليات النهدي",
+      "product_name": "فيلفيتا شرائح شمعية للجسم حساسه 20 ش",
+      "price_before": 44.24,
+      "price_after": 29.99,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-0005dd0ce7",
       "chain": "بوتس الخليج",
-      "product_name": "Neocell Super Collagen + Vitamin C + Biotin 270 Tablets ",
-      "price_before": 249.0,
-      "price_after": 174.5,
+      "product_name": "Intermed Ergonomic Interbrush 0.50Mm 1X5 ",
+      "price_before": 90.0,
+      "price_after": 67.5,
       "currency": "AED",
       "new_to_site": true
     },
     {
-      "id": "of-864f0ad585",
+      "id": "of-4c9c4db4b7",
+      "chain": "صيدليات الدواء",
+      "product_name": "فازلين، لوشن للجسم، للعناية المركزة باشراقة الكاكاو - 725 مل",
+      "price_before": 50.75,
+      "price_after": 38.07,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-19fd8d5962",
+      "chain": "بوتس الخليج",
+      "product_name": "Intermed Ergonomic Interbrush 0.60Mm 1X5 ",
+      "price_before": 90.0,
+      "price_after": 67.5,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-d616d8d5ec",
+      "chain": "صيدليات النهدي",
+      "product_name": "ميديسانا ميزان تحليل الجسم BS 436",
+      "price_before": 228.85,
+      "price_after": 159.85,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-8a3bdc79f8",
+      "chain": "بوتس الخليج",
+      "product_name": "Intermed Αctisept Whitening Mouthwash 500Ml ",
+      "price_before": 99.0,
+      "price_after": 74.5,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-302b966629",
+      "chain": "بوتس الخليج",
+      "product_name": "Intermed Chlorhexil 0.12% Mouthwash 250Ml ",
+      "price_before": 99.0,
+      "price_after": 74.5,
+      "currency": "AED",
+      "new_to_site": true
+    },
+    {
+      "id": "of-66c714c3fe",
       "chain": "العربية للصيدليات",
-      "product_name": "ناو فودز كلوريلا 1000 مجم 60 قرص",
-      "price_before": 1678.0,
-      "price_after": 1561.0,
+      "product_name": "سمارت كولكشن سبورتيف بخاخ جسم للرجال 250 مل",
+      "price_before": 181.0,
+      "price_after": 170.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-1592fac308",
-      "chain": "لايف فارمسي",
-      "product_name": "K18 Leave-In Molecular Repair Hair Mask 50ml",
-      "price_before": 210.0,
-      "price_after": 182.04,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-d4f364282f",
+      "id": "of-b363c0c524",
       "chain": "بوتس الخليج",
-      "product_name": "Neocell, Collagen Type 1 & 3 Liquid, Pomegranate , 16 Fl Oz (473 Ml) ",
-      "price_before": 274.0,
-      "price_after": 192.0,
+      "product_name": "Intermed Ergonomic Interbrush Mini 0.40Mm 1X8 ",
+      "price_before": 103.0,
+      "price_after": 77.5,
       "currency": "AED",
       "new_to_site": true
     },
     {
-      "id": "of-6dd22ee3b8",
+      "id": "of-6f0dbcda9f",
       "chain": "العربية للصيدليات",
-      "product_name": "نيوسيل سوبر كولاجين مع فيتامين سي وبيوتين 90 قرص",
-      "price_before": 1678.0,
-      "price_after": 1561.0,
+      "product_name": "سمارت كولكشن دريمز بخاخ جسم للنساء 250 مل",
+      "price_before": 181.0,
+      "price_after": 170.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-20cb071443",
+      "id": "of-9c90229ebe",
+      "chain": "صيدليات الدواء",
+      "product_name": "كوكون، مناديل مبللة سميكة عبوة اقتصادية - 120 قطعة",
+      "price_before": 59.95,
+      "price_after": 44.97,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-d46d362968",
       "chain": "بوتس الخليج",
-      "product_name": "Nordic Naturals Complete Omega Xtra, 60 Softgels ",
-      "price_before": 279.0,
-      "price_after": 195.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-369d2833bf",
-      "chain": "العربية للصيدليات",
-      "product_name": "ناو فودز حمض ألفا ليبويك 600 مجم – 60 كبسولة نباتية",
-      "price_before": 1757.0,
-      "price_after": 1634.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-12f23c6555",
-      "chain": "لايف فارمسي",
-      "product_name": "سيميلاك توتال كومفورت جولد المرحلة 1، 0-6 أشهر، 820 جم، مع النيوكليوتيدات والبريبايوتكس",
-      "price_before": 88.73,
-      "price_after": 79.95,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-289730f9b3",
-      "chain": "بوتس الخليج",
-      "product_name": "Intermed Hy + Al Gel 30Gm ",
+      "product_name": "Il Salone Protein Mask For Dry Damaged Hair 250Ml ",
       "price_before": 109.5,
       "price_after": 82.0,
       "currency": "AED",
       "new_to_site": true
     },
     {
-      "id": "of-f1e58c0a02",
+      "id": "of-b3f78fd47a",
       "chain": "العربية للصيدليات",
-      "product_name": "ناو فودز كالسيوم ومغنيسيوم 120 كبسولة هلامية",
-      "price_before": 1852.0,
-      "price_after": 1723.0,
+      "product_name": "سمارت كولكشن بابل جم بخاخ جسم للنساء 250 مل",
+      "price_before": 181.0,
+      "price_after": 170.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-b36d7df2ec",
+      "id": "of-a25cef59f3",
+      "chain": "صيدليات الدواء",
+      "product_name": "كريستال سيروم شعر، يحمي من التقصف - 100 مل",
+      "price_before": 63.25,
+      "price_after": 47.44,
+      "currency": "SAR",
+      "new_to_site": true
+    },
+    {
+      "id": "of-c0a424be1e",
       "chain": "بوتس الخليج",
-      "product_name": "Semi Dilino Sublim Acqua Profumata 50Ml ",
-      "price_before": 120.0,
-      "price_after": 90.0,
+      "product_name": "Semi Dilino Reparative Sos Oil 6X13Ml ",
+      "price_before": 109.5,
+      "price_after": 82.0,
       "currency": "AED",
       "new_to_site": true
     },
     {
-      "id": "of-a911ad2ed1",
+      "id": "of-37c682c8d9",
       "chain": "العربية للصيدليات",
-      "product_name": "ناو فودز كانديدا سابورت 90 كبسولة نباتية",
-      "price_before": 1928.0,
-      "price_after": 1793.0,
+      "product_name": "بيوريتانز برايد كروميوم بيكولينات 800 ميكروجرام خالٍ من الخميرة 90 قرص",
+      "price_before": 1000.0,
+      "price_after": 950.0,
       "currency": "EGP",
       "new_to_site": true
     },
     {
-      "id": "of-033c0bfeeb",
-      "chain": "بوتس الخليج",
-      "product_name": "Semi Dilino Cristalli Di Seta 45Ml ",
-      "price_before": 150.0,
-      "price_after": 112.5,
-      "currency": "AED",
-      "new_to_site": true
-    },
-    {
-      "id": "of-2ee16e7a85",
-      "chain": "العربية للصيدليات",
-      "product_name": "ناو فودز دوبا ميوكونا 90 كبسولة نباتية",
-      "price_before": 1929.0,
-      "price_after": 1794.0,
-      "currency": "EGP",
-      "new_to_site": true
-    },
-    {
-      "id": "of-70161717ee",
-      "chain": "صيدليات النهدي",
-      "product_name": "كومفير جهاز مساج شياتسو للظهر والرقبة بالحرارة - جلد CF-2317",
-      "price_before": 602.22,
-      "price_after": 349.0,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-bbe9d2a904",
-      "chain": "صيدليات النهدي",
-      "product_name": "اوركس مضخة الماء",
-      "price_before": 349.95,
-      "price_after": 209.97,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-24f185d723",
-      "chain": "صيدليات النهدي",
-      "product_name": "بودي سبا سويت كاندي مينيز كيت 60 مل",
-      "price_before": 33.01,
-      "price_after": 19.95,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-74676d1a35",
-      "chain": "صيدليات النهدي",
-      "product_name": "أوركس للكبار فرشاة اسنان بطارية دوارة لون",
-      "price_before": 52.0,
-      "price_after": 33.8,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-88765dd248",
-      "chain": "صيدليات النهدي",
-      "product_name": "فيلفيتا شرائح شمعية 20 ق للوجه للبشرة الحساسه",
-      "price_before": 34.96,
-      "price_after": 22.99,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-9f148d9c83",
-      "chain": "صيدليات النهدي",
-      "product_name": "نيب + فاب مركز فيتامين سي فيكس فائق 15% 30 مل",
-      "price_before": 73.96,
-      "price_after": 66.15,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-f93ef516d1",
+      "id": "of-6c039cec18",
       "chain": "صيدليات الدواء",
-      "product_name": "ساكو، ميلاتونين 1.5 مج - 30 شريحة",
-      "price_before": 100.0,
-      "price_after": 70.0,
+      "product_name": "فيليبس، جهاز تمليس 376، بألواح سيراميك وكيراتين - 1 جهاز",
+      "price_before": 204.76,
+      "price_after": 153.57,
       "currency": "SAR",
       "new_to_site": true
     },
     {
-      "id": "of-f83652cf6f",
+      "id": "of-8adf6f700a",
       "chain": "صيدليات الدواء",
-      "product_name": "نيوترى فى، جوميز جلو بايتس كولاجين وبيوتين - 60 قطعة",
-      "price_before": 169.28,
-      "price_after": 118.5,
+      "product_name": "د ميلاكسين، بلسم سيمنريت كالسيوم لزيادة امتلاء البشرة - 9 جم",
+      "price_before": 118.45,
+      "price_after": 94.76,
       "currency": "SAR",
       "new_to_site": true
     },
     {
-      "id": "of-c66b9b4088",
+      "id": "of-3d6cf23649",
       "chain": "صيدليات الدواء",
-      "product_name": "جاميسون، زنك 10 مجم - 100 قرص",
-      "price_before": 55.0,
-      "price_after": 41.25,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-309ada1557",
-      "chain": "صيدليات الدواء",
-      "product_name": "جاميسون، 100 مجم مكمل مغنيسيوم - 100 قرص",
-      "price_before": 55.0,
-      "price_after": 41.25,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-66f73cb78f",
-      "chain": "صيدليات الدواء",
-      "product_name": "سيفن سيز، أوميجا 3 + فيتامينات متعددة، للمرأة، 30 يوما - 60 كبسولة",
-      "price_before": 109.0,
-      "price_after": 81.74,
-      "currency": "SAR",
-      "new_to_site": true
-    },
-    {
-      "id": "of-5e84477a02",
-      "chain": "صيدليات الدواء",
-      "product_name": "سيفن سيز، أوميجا 3 مع فيتامينات متعددة، للرجال - 60 كبسولة",
-      "price_before": 109.0,
-      "price_after": 81.74,
+      "product_name": "بانتين، شامبو، ضد تساقط الشعر - 500 مل",
+      "price_before": 22.41,
+      "price_after": 19.06,
       "currency": "SAR",
       "new_to_site": true
     }
   ],
   "removed": [
     {
-      "id": "of-76754537eb",
+      "id": "of-6842742a65",
       "chain": "صيدليات الدواء",
-      "product_name": "بيوتى تايم، فرشاة مسحوق تجميل، إحترافية - 1 قطعة",
+      "product_name": "بيوتي تايم، اسفنجة بحر طبيعية حجم وسط - 1 قطعة",
       "price_after": 1.0,
       "currency": "SAR",
       "still_on_site": false,
       "misses": 1,
       "gone_confirmed": true,
-      "verdict": "price_reverted",
+      "verdict": "gone_no_discount",
       "evidence": {
-        "url": "https://www.al-dawaa.com/ar/p/502699/beautytime-powder-brush-professional-1-pc",
-        "checked_at": "2026-12-31T23:29:00+02:00",
-        "page_price": 77.05,
+        "url": "https://www.al-dawaa.com/ar/p/505118/beautytime-natural-sea-sponge-medium-1-pc",
+        "page_price": 92.0,
         "page_original": null,
-        "note": "صفحة المنتج فيها سعر واحد ٧٧٫٠٥ ر.س بدون سعر قبل — الكارت في صفحة العروض كان بيقول ١ ر.س"
+        "recorded_after": 1.0,
+        "recorded_before": 92.0,
+        "source": "product_page_browser",
+        "prices_seen": [
+          92.0
+        ]
       }
     },
     {
-      "id": "of-6e47fa16dc",
+      "id": "of-ba0af66c34",
       "chain": "صيدليات الدواء",
-      "product_name": "بيوتى تايم، فرشاة بلاشر قابلة للسحب BT244 - قطعة واحدة",
-      "price_after": 1.0,
+      "product_name": "ميبيلين، ستوديو لاستنج دراما جل محدد العين لون أسود - 1 قطعة",
+      "price_after": 17.85,
       "currency": "SAR",
       "still_on_site": false,
       "misses": 1,
       "gone_confirmed": true,
-      "verdict": "price_reverted",
+      "verdict": "gone_no_discount",
       "evidence": {
-        "url": "https://www.al-dawaa.com/ar/p/505112/beauty-time-retractable-blusher-brush-applicator-bt244-1pc",
-        "checked_at": "2026-12-31T23:29:00+02:00",
-        "page_price": 63.25,
+        "url": "https://www.al-dawaa.com/ar/p/218680/maybelline-new-york-studio-lasting-drama-eyeliner-gel-black-1-pc",
+        "page_price": 59.5,
         "page_original": null,
-        "note": "صفحة المنتج فيها سعر واحد ٦٣٫٢٥ ر.س بدون سعر قبل — الكارت في صفحة العروض كان بيقول ١ ر.س"
+        "recorded_after": 17.85,
+        "recorded_before": 59.5,
+        "source": "product_page_browser",
+        "prices_seen": [
+          59.5,
+          46.0,
+          51.75,
+          44.85
+        ]
+      }
+    },
+    {
+      "id": "of-7760d36450",
+      "chain": "صيدليات النهدي",
+      "product_name": "سينسلاب زوري فيتامينات متعددة - 60 حبة بطعم الشوكولاتة بالحليب",
+      "price_after": 46.0,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://ecombe.nahdionline.com/ar/103622945",
+        "page_price": 144.946001,
+        "page_original": null,
+        "recorded_after": 46.0,
+        "recorded_before": 144.95,
+        "source": "product_page"
+      }
+    },
+    {
+      "id": "of-355f1e73ed",
+      "chain": "صيدليات الدواء",
+      "product_name": "ريميل، لاستينج فينيش كريم أساس 403 جولدن كاراميل - 1 قطعة",
+      "price_after": 21.6,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/241899/rimmel-lasting-finish-foundation-403-golden-caramel-1-pc",
+        "page_price": 72.0,
+        "page_original": null,
+        "recorded_after": 21.6,
+        "recorded_before": 72.0,
+        "source": "product_page_browser",
+        "prices_seen": [
+          72.0
+        ]
+      }
+    },
+    {
+      "id": "of-aea1575687",
+      "chain": "صيدليات الدواء",
+      "product_name": "سودواس، كرة التوازن الثابتة - 1 قطعة",
+      "price_after": 22.43,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/508173/pseudois-anti-brust-balance-stability-ball-1-pc",
+        "page_price": 74.75,
+        "page_original": null,
+        "recorded_after": 22.43,
+        "recorded_before": 74.75,
+        "source": "product_page_browser",
+        "prices_seen": [
+          74.75
+        ]
+      }
+    },
+    {
+      "id": "of-f52b7fec45",
+      "chain": "صيدليات الدواء",
+      "product_name": "سودواس، سجادة يوجا مانعة للإنزلاق - 1 قطعة",
+      "price_after": 32.78,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/508170/pseudois-non-slip-yoga-mat-1-pc",
+        "page_price": 109.25,
+        "page_original": null,
+        "recorded_after": 32.78,
+        "recorded_before": 109.25,
+        "source": "product_page_browser",
+        "prices_seen": [
+          109.25
+        ]
+      }
+    },
+    {
+      "id": "of-62afb9d815",
+      "chain": "صيدليات النهدي",
+      "product_name": "سنسيلاب فليكسي فورس كولاجين كوندروتن بلس - 15 كيس",
+      "price_after": 69.0,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://ecombe.nahdionline.com/ar/sensilab-flexi-force-collagen-chondroitin-plus-15-sachets",
+        "page_price": 194.994001,
+        "page_original": null,
+        "recorded_after": 69.0,
+        "recorded_before": 194.99,
+        "source": "product_page"
+      }
+    },
+    {
+      "id": "of-d01f2629c3",
+      "chain": "صيدليات الدواء",
+      "product_name": "ستايل، بيوتي فرشاة سيليكون لشد وتنظيف البشرة - 1 قطعة",
+      "price_after": 36.27,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/235063/style-beauty-silicone-facial-cleansing-brush-1-pc",
+        "page_price": 95.45,
+        "page_original": null,
+        "recorded_after": 36.27,
+        "recorded_before": 95.45,
+        "source": "product_page_browser",
+        "prices_seen": [
+          95.45
+        ]
+      }
+    },
+    {
+      "id": "of-211bc1ab05",
+      "chain": "صيدليات الدواء",
+      "product_name": "لايفبوى، غسول اليدين ضد البكتيريا، العناية الناعمة، ديزني - 200 مل",
+      "price_after": 5.01,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/244000/lifebuoy-antibacterial-hand-wash-mild-care-disney-200-ml",
+        "page_price": 12.54,
+        "page_original": null,
+        "recorded_after": 5.01,
+        "recorded_before": 12.54,
+        "source": "product_page_browser",
+        "prices_seen": [
+          12.54
+        ]
+      }
+    },
+    {
+      "id": "of-597f9cb99d",
+      "chain": "صيدليات الدواء",
+      "product_name": "لايفبوى، غسول اليدين ضد البكتيريا، توتال 10، سبايدرمان - 200 مل",
+      "price_after": 5.01,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/244001/lifebuoy-antibacterial-hand-wash-total-10-spiderman-200-ml",
+        "page_price": 12.54,
+        "page_original": null,
+        "recorded_after": 5.01,
+        "recorded_before": 12.54,
+        "source": "product_page_browser",
+        "prices_seen": [
+          12.54
+        ]
+      }
+    },
+    {
+      "id": "of-5b2eebb279",
+      "chain": "صيدليات الدواء",
+      "product_name": "براون، سيريس 3 ماكينة تشذيب الكل في واحد للحية والشعر - 1 جهاز",
+      "price_after": 75.9,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/244407/braun-series-3-all-in-one-beard-and-hair-styling",
+        "page_price": 189.75,
+        "page_original": null,
+        "recorded_after": 75.9,
+        "recorded_before": 189.75,
+        "source": "product_page_browser",
+        "prices_seen": [
+          189.75
+        ]
+      }
+    },
+    {
+      "id": "of-719c8488cc",
+      "chain": "صيدليات الدواء",
+      "product_name": "براون، ماكينة حلاقة كهربائية للرجال، للوجه والجسم - 1 قطعة",
+      "price_after": 108.1,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/238328/braun-shaver-men-face-body-1-pc",
+        "page_price": 270.25,
+        "page_original": null,
+        "recorded_after": 108.1,
+        "recorded_before": 270.25,
+        "source": "product_page_browser",
+        "prices_seen": [
+          270.25
+        ]
+      }
+    },
+    {
+      "id": "of-f9a964ab84",
+      "chain": "صيدليات الدواء",
+      "product_name": "ميكرولايف، جهاز قياس ضغط الدم لأعلى الذراع بي2 - 1 جهاز",
+      "price_after": 119.6,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/237571/microlife-blood-pressure-monitor-upper-arm-b2-basic",
+        "page_price": 299.0,
+        "page_original": null,
+        "recorded_after": 119.6,
+        "recorded_before": 299.0,
+        "source": "product_page_browser",
+        "prices_seen": [
+          299.0,
+          289.0,
+          625.0,
+          450.0
+        ]
+      }
+    },
+    {
+      "id": "of-554a3b5751",
+      "chain": "صيدليات الدواء",
+      "product_name": "براون، ماكينة تشذيب اللحية للرجال سيريس 5، BT5420 - 1 جهاز",
+      "price_after": 124.2,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/242090/braun-beard-trimmer-bt5420",
+        "page_price": 310.5,
+        "page_original": null,
+        "recorded_after": 124.2,
+        "recorded_before": 310.5,
+        "source": "product_page_browser",
+        "prices_seen": [
+          310.5
+        ]
+      }
+    },
+    {
+      "id": "of-b6d4dfa8f8",
+      "chain": "صيدليات الدواء",
+      "product_name": "براون، سيريس 3 ماكينة حلاقة كهربائية، حلاقة رطبة وجافة - 1 جهاز",
+      "price_after": 138.4,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/244406/braun-series-3-shaver-beard-wet-or-dry-shave",
+        "page_price": 346.0,
+        "page_original": null,
+        "recorded_after": 138.4,
+        "recorded_before": 346.0,
+        "source": "product_page_browser",
+        "prices_seen": [
+          346.0
+        ]
+      }
+    },
+    {
+      "id": "of-63df1c6ee4",
+      "chain": "صيدليات الدواء",
+      "product_name": "براون، مجموعة التصفيف الكل في واحد للرجال، MGK7420 - 1 جهاز",
+      "price_after": 216.2,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/242089/braun-all-in-one-style-kit-mgk7420",
+        "page_price": 540.5,
+        "page_original": null,
+        "recorded_after": 216.2,
+        "recorded_before": 540.5,
+        "source": "product_page_browser",
+        "prices_seen": [
+          540.5
+        ]
+      }
+    },
+    {
+      "id": "of-269e034824",
+      "chain": "صيدليات الدواء",
+      "product_name": "كولجيت، فرشاة أسنان أطفال، 6+ سنوات، باتمان / باربي - 1 قطعة",
+      "price_after": 9.3,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/230696/colgate-toothbrush-kids-batman-barbie-1-pc",
+        "page_price": 18.61,
+        "page_original": null,
+        "recorded_after": 9.3,
+        "recorded_before": 18.61,
+        "source": "product_page_browser",
+        "prices_seen": [
+          18.61
+        ]
+      }
+    },
+    {
+      "id": "of-e49b359be6",
+      "chain": "صيدليات الدواء",
+      "product_name": "نترودنت، فرشاة أسنان هيليكس، لإزالة الروائح الكريهة، متوسط - 2 قطعة",
+      "price_after": 12.5,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/508641/natrodent-toothbrush-helix-remove-bad-odors-2-pc",
+        "page_price": 25.0,
+        "page_original": null,
+        "recorded_after": 12.5,
+        "recorded_before": 25.0,
+        "source": "product_page_browser",
+        "prices_seen": [
+          25.0
+        ]
+      }
+    },
+    {
+      "id": "of-7031915eff",
+      "chain": "صيدليات الدواء",
+      "product_name": "سنسوداين، فرشاة أسنان هيلثي كلين ناعمة، للاستخدام اليومي - 1 قطعة",
+      "price_after": 17.5,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/246416/sensodyne-tooth-brush-healthy-clean-soft-1-pc",
+        "page_price": 35.0,
+        "page_original": null,
+        "recorded_after": 17.5,
+        "recorded_before": 35.0,
+        "source": "product_page_browser",
+        "prices_seen": [
+          35.0
+        ]
+      }
+    },
+    {
+      "id": "of-83a00e7592",
+      "chain": "صيدليات الدواء",
+      "product_name": "سنسوداين، فرشاة أسنان هيلثي وايت ناعمة، للاستخدام اليومي - 1 قطعة",
+      "price_after": 17.5,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/246417/sensodyne-tooth-brush-healthy-white-soft-1-pc",
+        "page_price": 35.0,
+        "page_original": null,
+        "recorded_after": 17.5,
+        "recorded_before": 35.0,
+        "source": "product_page_browser",
+        "prices_seen": [
+          35.0
+        ]
+      }
+    },
+    {
+      "id": "of-d78730f1c3",
+      "chain": "صيدليات الدواء",
+      "product_name": "جونسون، سائل استحمام الأطفال غسول وفقاعات - 300 مل",
+      "price_after": 20.78,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/231308/johnsons-kids-bubble-bath-wash-300-ml",
+        "page_price": 41.56,
+        "page_original": null,
+        "recorded_after": 20.78,
+        "recorded_before": 41.56,
+        "source": "product_page_browser",
+        "prices_seen": [
+          41.56
+        ]
+      }
+    },
+    {
+      "id": "of-6dbec072a5",
+      "chain": "صيدليات الدواء",
+      "product_name": "أولويز، فوط نسائية ماكسي سميكة، مقاس كبير، عبوة توفير - 48 قطعة",
+      "price_after": 23.98,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/401021/always-feminine-pads-maxi-thick-large-value-pack-48-pcs",
+        "page_price": 47.96,
+        "page_original": null,
+        "recorded_after": 23.98,
+        "recorded_before": 47.96,
+        "source": "product_page_browser",
+        "prices_seen": [
+          47.96
+        ]
+      }
+    },
+    {
+      "id": "of-70161717ee",
+      "chain": "صيدليات النهدي",
+      "product_name": "كومفير جهاز مساج شياتسو للظهر والرقبة بالحرارة - جلد CF-2317",
+      "price_after": 349.0,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://ecombe.nahdionline.com/ar/comfier-shiatsu-neck-and-back-massager-with-heat-leather-cf-2317",
+        "page_price": 602.22,
+        "page_original": null,
+        "recorded_after": 349.0,
+        "recorded_before": 602.22,
+        "source": "product_page"
+      }
+    },
+    {
+      "id": "of-f93ef516d1",
+      "chain": "صيدليات الدواء",
+      "product_name": "ساكو، ميلاتونين 1.5 مج - 30 شريحة",
+      "price_after": 70.0,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/107473/saco-melatonin-1-5-mg-30-strips",
+        "page_price": 100.0,
+        "page_original": null,
+        "recorded_after": 70.0,
+        "recorded_before": 100.0,
+        "source": "product_page_browser",
+        "prices_seen": [
+          100.0
+        ]
+      }
+    },
+    {
+      "id": "of-f83652cf6f",
+      "chain": "صيدليات الدواء",
+      "product_name": "نيوترى فى، جوميز جلو بايتس كولاجين وبيوتين - 60 قطعة",
+      "price_after": 118.5,
+      "currency": "SAR",
+      "still_on_site": false,
+      "misses": 1,
+      "gone_confirmed": true,
+      "verdict": "gone_no_discount",
+      "evidence": {
+        "url": "https://www.al-dawaa.com/ar/p/107476/nutri-v-glow-bites-gummies-collagen-biotin-60-pcs",
+        "page_price": 169.28,
+        "page_original": null,
+        "recorded_after": 118.5,
+        "recorded_before": 169.28,
+        "source": "product_page_browser",
+        "prices_seen": [
+          169.28
+        ]
       }
     }
   ],
   "price_changed": [
     {
-      "id": "of-cfdc3a8262",
+      "id": "of-92d3b14e10",
       "chain": "صيدليات النهدي",
-      "product_name": "نوكس منظف للوجة ومزيل للمكياج 200 مل",
-      "old_price_after": 30.05,
-      "new_price_after": 34.86,
-      "old_price_before": 87.14,
-      "new_price_before": 87.14,
+      "product_name": "ذا بيورست سوليوشنز مقشر للوجه لتجديد البشرة 30 مل",
+      "old_price_after": 20.0,
+      "new_price_after": 20.24,
+      "old_price_before": 50.6,
+      "new_price_before": 50.6,
       "currency": "SAR"
     },
     {
-      "id": "of-ebe1108ad3",
+      "id": "of-678122544e",
       "chain": "صيدليات النهدي",
-      "product_name": "نوكس غسول الجسم بالعسل 400 مل",
-      "old_price_after": 40.0,
-      "new_price_after": 52.49,
-      "old_price_before": 131.23,
-      "new_price_before": 131.23,
+      "product_name": "ذا بيورست سوليوشنز تونر مقشر لتجديد البشرة 200 مل",
+      "old_price_after": 20.0,
+      "new_price_after": 22.8,
+      "old_price_before": 57.01,
+      "new_price_before": 57.01,
       "currency": "SAR"
     },
     {
-      "id": "of-c623dae4f9",
+      "id": "of-5ef56497f8",
       "chain": "صيدليات النهدي",
-      "product_name": "أ-ديرما بيولوجي كريم عناية شاملة للبشرة 40 مل",
-      "old_price_after": 45.0,
-      "new_price_after": 65.71,
-      "old_price_before": 131.42,
-      "new_price_before": 131.42,
+      "product_name": "ذا بيورست سوليوشنز كريم معزز للترطيب 50 مل",
+      "old_price_after": 20.0,
+      "new_price_after": 34.02,
+      "old_price_before": 85.05,
+      "new_price_before": 85.05,
       "currency": "SAR"
     },
     {
-      "id": "of-2e9e03faed",
+      "id": "of-79f3560f0c",
       "chain": "صيدليات النهدي",
-      "product_name": "كوكسير تونر كولاجين الحلزون الأسود",
-      "old_price_after": 40.0,
-      "new_price_after": 67.51,
-      "old_price_before": 135.0,
-      "new_price_before": 135.0,
+      "product_name": "بودي ليشيوس - توستد فانيلا بين - بودي سبلاش ٢١٧ مل",
+      "old_price_after": 14.89,
+      "new_price_after": 12.95,
+      "old_price_before": 29.79,
+      "new_price_before": 29.79,
       "currency": "SAR"
     },
     {
-      "id": "of-8222f70e17",
+      "id": "of-77aa1da695",
       "chain": "صيدليات النهدي",
-      "product_name": "فلورجا كريم واقي شمس مضاد للتجاعيد SPF 50 40 مل",
-      "old_price_after": 68.9,
-      "new_price_after": 107.53,
-      "old_price_before": 215.05,
-      "new_price_before": 215.05,
+      "product_name": "فاركوم اتش دي صبغة شعر رقم 8.1 أشقر رمادي فاتح",
+      "old_price_after": 10.05,
+      "new_price_after": 11.95,
+      "old_price_before": 25.3,
+      "new_price_before": 25.3,
       "currency": "SAR"
     },
     {
-      "id": "of-4f81a52c09",
+      "id": "of-73c7a15ad2",
       "chain": "صيدليات النهدي",
-      "product_name": "فلورجا قناع لتجاعيد الوجه 50 مل",
-      "old_price_after": 125.15,
-      "new_price_after": 207.58,
-      "old_price_before": 415.15,
-      "new_price_before": 415.15,
+      "product_name": "فاركوم اتش دي صبغة شعر رقم 3 بني داكن",
+      "old_price_after": 10.05,
+      "new_price_after": 11.95,
+      "old_price_before": 25.3,
+      "new_price_before": 25.3,
       "currency": "SAR"
     },
     {
-      "id": "of-6752898c98",
+      "id": "of-5e11af75a8",
       "chain": "صيدليات النهدي",
-      "product_name": "فلورجا فيتامين سي سيرم لتجديد البشرة 3x10 مل",
-      "old_price_after": 178.5,
-      "new_price_after": 278.88,
-      "old_price_before": 557.75,
-      "new_price_before": 557.75,
+      "product_name": "سوبيو بامبو قناع طين ديتوكس 50مل",
+      "old_price_after": 20.0,
+      "new_price_after": 24.5,
+      "old_price_before": 48.99,
+      "new_price_before": 48.99,
+      "currency": "SAR"
+    },
+    {
+      "id": "of-848dee816e",
+      "chain": "صيدليات النهدي",
+      "product_name": "فلورجا ان سي اي اف شوت سيروم 15 مل",
+      "old_price_after": 154.59,
+      "new_price_after": 241.5,
+      "old_price_before": 483.0,
+      "new_price_before": 483.0,
+      "currency": "SAR"
+    },
+    {
+      "id": "of-8a09ffcb5b",
+      "chain": "صيدليات النهدي",
+      "product_name": "فيث ان ناتشرز شامبو بالشيا و الأرغان 400مل",
+      "old_price_after": 14.24,
+      "new_price_after": 25.96,
+      "old_price_before": 46.95,
+      "new_price_before": 46.95,
+      "currency": "SAR"
+    },
+    {
+      "id": "of-81a6374b0e",
+      "chain": "صيدليات النهدي",
+      "product_name": "سولاراي بلبيري التوت البري 60 مجم 60 كبسولة",
+      "old_price_after": 30.0,
+      "new_price_after": 43.55,
+      "old_price_before": 58.06,
+      "new_price_before": 58.06,
       "currency": "SAR"
     }
   ],
   "note": "removed = عروض اتأكد بفحص صفحتها إنها خلصت فعلًا (gone_confirmed=true ومعاها evidence: اللينك والوقت والسعرين اللي اتقروا). dropped_from_selection = عروض منشورة قبل كده لسه سارية وما دخلتش تحديد الدورة دي — بتفضل في الملف معروضة ومبتتشالش.",
   "dropped_from_selection": [
+    {
+      "id": "of-08d2b2c3e1",
+      "chain": "صيدليات الدواء",
+      "product_name": "فيليبس، سونيكير بروتكتيف كلين فرشاة أسنان كهربائية، أسود - 1 قطعة",
+      "price_after": 268.53,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-0aac524924",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس حديثي الولادة اقتصادي رقم (1) 44 قطعة",
+      "price_after": 244.8,
+      "currency": "EGP",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-0acdc1cc75",
+      "chain": "صيدليات الدواء",
+      "product_name": "روكس، معجون للأسنان الحساسة ورعاية اللثة - 94 جم",
+      "price_after": 28.75,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-0c730a4f61",
+      "chain": "صيدليات النهدي",
+      "product_name": "فيلورجا تايم فيلر مكثف 30 مل",
+      "price_after": 280.6,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-0d0ae1d16a",
+      "chain": "صيدليات النهدي",
+      "product_name": "نوكس مزيل العرق المنعش 50 مل",
+      "price_after": 24.96,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-0fd0df3d49",
+      "chain": "صيدليات النهدي",
+      "product_name": "إنزيميديكا بيتين أتش سي إل داعم الهضم وملطف المعدة 60 كبسولة",
+      "price_after": 41.3,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-1240657657",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي بلسم بخاخ ثنائي المرحلة للشعر التالف - 150 مل",
+      "price_after": 16.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-15276657fb",
+      "chain": "صيدليات الدواء",
+      "product_name": "سوفى، فوط نسائية سوفت آند سيكيور، ماكسي سميكة، مقاس كبير - 50 قطعة",
+      "price_after": 16.34,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-166c5d271f",
+      "chain": "صيدليات النهدي",
+      "product_name": "سامبوكول كيدز جاميز 30 حلوى",
+      "price_after": 41.71,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-1e7b8ebdd0",
+      "chain": "صيدليات الدواء",
+      "product_name": "ماكس فاكتور، بخاخ تثبيت مكياج - 1 قطعة",
+      "price_after": 21.39,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-1f8d117ab3",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس حديثي الولادة رقم (1) 11 قطعة 2-5 كجم",
+      "price_after": 60.35,
+      "currency": "EGP",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-230edb2ffa",
+      "chain": "صيدليات النهدي",
+      "product_name": "ناترول ميلاتونين سلييب 10 مجم بنكهة البرتقال 100 قرص",
+      "price_after": 61.66,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-2341e85ba0",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي صبغة شعر رقم 6.65 أشقر أحمر داكن مكثف",
+      "price_after": 11.95,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-23b7544b20",
+      "chain": "صيدليات النهدي",
+      "product_name": "إنزيميديكا ديري أسيست لهضم منتجات الألبان - 30 كبسولة",
+      "price_after": 50.22,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-2afcdbc5c0",
+      "chain": "صيدليات النهدي",
+      "product_name": "ديونيكا بخاخ مضاد للتعرق مضاد للبكتيريا 200 مل",
+      "price_after": 9.98,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-2b29d03a83",
+      "chain": "صيدليات النهدي",
+      "product_name": "ناتشرز باونتي ميلاتونين 5 مجم 90 كبسولة",
+      "price_after": 33.13,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-2b659bab12",
+      "chain": "صيدليات النهدي",
+      "product_name": "إنزيميديكا إنزايم كومبليت - 30 كبسولة",
+      "price_after": 52.95,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-2d985d84c8",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي صبغة شعر رقم 7.1 أشقر رمادي",
+      "price_after": 11.95,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
     {
       "id": "of-2e9e03faed",
       "chain": "صيدليات النهدي",
@@ -2125,15 +1577,83 @@
       "currency": "SAR",
       "still_on_site": true,
       "verified_on_page": true,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
-      "price_after_previous": 40.0,
-      "price_before": 135.0
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-2f12471ca2",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس جونيور اقتصادي رقم (5) 30 قطعة",
+      "price_after": 229.5,
+      "currency": "EGP",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-35ff146ac9",
+      "chain": "صيدليات النهدي",
+      "product_name": "فلورجا هيدرا هيل كريم تقليل خطوط البشرة 50 مل",
+      "price_after": 213.33,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-442764ed45",
+      "chain": "صيدليات النهدي",
+      "product_name": "قمر حفائض مقاس (2)-عبوه ميجا 64 حفاضة",
+      "price_after": 33.47,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     },
     {
       "id": "of-4632919f8b",
       "chain": "صيدليات النهدي",
       "product_name": "ميديكس اوميجا 3 للأطفال 140 مل شراب",
       "price_after": 46.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-466471ea63",
+      "chain": "لايف فارمسي",
+      "product_name": "Muscle Core High Protein Wafer Bar Dark Chocolate 40g – Box Of 12 Pieces",
+      "price_after": 69.0,
+      "currency": "AED",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-4665ac28bb",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس جامبو ميني رقم (2) 60 قطعة",
+      "price_after": 290.4,
+      "currency": "EGP",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-4cfd4e6b30",
+      "chain": "صيدليات النهدي",
+      "product_name": "ناتيورا سايبريكا بيري مقشر لتجديد الوجه مضاد للأكسدة 50 مل",
+      "price_after": 29.53,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-4e5387369d",
+      "chain": "صيدليات النهدي",
+      "product_name": "بورن وينر أكتيف بروتين - جوز الهند 2 × 30 جم 12 قطعة",
+      "price_after": 99.95,
       "currency": "SAR",
       "still_on_site": true,
       "verified_on_page": true,
@@ -2147,9 +1667,57 @@
       "currency": "SAR",
       "still_on_site": true,
       "verified_on_page": true,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
-      "price_after_previous": 125.15,
-      "price_before": 415.15
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-58cdf5bacf",
+      "chain": "صيدليات الدواء",
+      "product_name": "ريميل، برو ذيس واي قلم تحديد الحواجب بني 003 - 1 قطعة",
+      "price_after": 18.6,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-5e11af75a8",
+      "chain": "صيدليات النهدي",
+      "product_name": "سوبيو بامبو قناع طين ديتوكس 50مل",
+      "price_after": 20.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-5ef56497f8",
+      "chain": "صيدليات النهدي",
+      "product_name": "ذا بيورست سوليوشنز كريم معزز للترطيب 50 مل",
+      "price_after": 20.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-6025fc5390",
+      "chain": "صيدليات الدواء",
+      "product_name": "نوك، فيرست تشويس+ رضاعة مضادة للمغص 0-6 أشهر، أسد - 300 مل",
+      "price_after": 33.35,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-64d3997ec9",
+      "chain": "صيدليات الدواء",
+      "product_name": "بورجوا، ظل العيون، جلامور، أول نظرة 03 - 1 قطعة",
+      "price_after": 26.09,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     },
     {
       "id": "of-6752898c98",
@@ -2159,9 +1727,67 @@
       "currency": "SAR",
       "still_on_site": true,
       "verified_on_page": true,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
-      "price_after_previous": 178.5,
-      "price_before": 557.75
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-678122544e",
+      "chain": "صيدليات النهدي",
+      "product_name": "ذا بيورست سوليوشنز تونر مقشر لتجديد البشرة 200 مل",
+      "price_after": 20.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-73c7a15ad2",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي صبغة شعر رقم 3 بني داكن",
+      "price_after": 10.05,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-76374f4567",
+      "chain": "صيدليات الدواء",
+      "product_name": "جيليت، لابس ماكينة حلاقة دافئة للرجال، مقاومة للماء - 1 عبوة",
+      "price_after": 228.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-77aa1da695",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي صبغة شعر رقم 8.1 أشقر رمادي فاتح",
+      "price_after": 10.05,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-79f3560f0c",
+      "chain": "صيدليات النهدي",
+      "product_name": "بودي ليشيوس - توستد فانيلا بين - بودي سبلاش ٢١٧ مل",
+      "price_after": 14.89,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-81a6374b0e",
+      "chain": "صيدليات النهدي",
+      "product_name": "سولاراي بلبيري التوت البري 60 مجم 60 كبسولة",
+      "price_after": 30.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     },
     {
       "id": "of-8222f70e17",
@@ -2171,9 +1797,67 @@
       "currency": "SAR",
       "still_on_site": true,
       "verified_on_page": true,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
-      "price_after_previous": 68.9,
-      "price_before": 215.05
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-846b3ae65b",
+      "chain": "صيدليات الدواء",
+      "product_name": "جى بى، ميلاتونين 5 مجم مكمل غذائي - 100 كبسولة",
+      "price_after": 79.5,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-848dee816e",
+      "chain": "صيدليات النهدي",
+      "product_name": "فلورجا ان سي اي اف شوت سيروم 15 مل",
+      "price_after": 154.59,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-86ef7f1a5f",
+      "chain": "صيدليات الدواء",
+      "product_name": "ماكس فاكتور، بودرة أساس ناتشورال 003 - 1 قطعة",
+      "price_after": 34.5,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-8a09ffcb5b",
+      "chain": "صيدليات النهدي",
+      "product_name": "فيث ان ناتشرز شامبو بالشيا و الأرغان 400مل",
+      "price_after": 14.24,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-8f1e1dba11",
+      "chain": "صيدليات سيف",
+      "product_name": "بايوديرما سينسيبيو جل حول محيط العين 15 مل",
+      "price_after": 594.3,
+      "currency": "EGP",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-90167e2469",
+      "chain": "صيدليات الدواء",
+      "product_name": "بورجوا، ماسكارا، جلامور، أسود 01 - 1 قطعة",
+      "price_after": 24.3,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     },
     {
       "id": "of-92ce576d14",
@@ -2186,6 +1870,146 @@
       "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     },
     {
+      "id": "of-92d3b14e10",
+      "chain": "صيدليات النهدي",
+      "product_name": "ذا بيورست سوليوشنز مقشر للوجه لتجديد البشرة 30 مل",
+      "price_after": 20.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-98e9effe4d",
+      "chain": "لايف فارمسي",
+      "product_name": "سيلوكور سي4 بري-ووركاوت بطيخ، طاقة، ضخ وتركيز للأداء الرياضي، 30 حصة",
+      "price_after": 53.8,
+      "currency": "AED",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-9ae60d3b25",
+      "chain": "صيدليات النهدي",
+      "product_name": "سويس بروبيوتيك للهضم 35 مليار وحدة 30 كبسولة",
+      "price_after": 65.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-9b5d5478d9",
+      "chain": "صيدليات الدواء",
+      "product_name": "ماكس فاكتور، ماستربيس، ماسكارا، دايفين لاش، أسود كثيف - 1 قطعة",
+      "price_after": 22.08,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-9d46bfd55c",
+      "chain": "صيدليات الدواء",
+      "product_name": "كولجيت، فرشاة أسنان أورثوجارد، ناعمة، لتقويم الأسنان - 1 قطعة",
+      "price_after": 18.27,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-9f148d9c83",
+      "chain": "صيدليات النهدي",
+      "product_name": "نيب + فاب مركز فيتامين سي فيكس فائق 15% 30 مل",
+      "price_after": 66.15,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-a011321e7e",
+      "chain": "صيدليات النهدي",
+      "product_name": "بورن وينر بروتين كوكيز اكتيف شوكولا مضاعفة 75 جم",
+      "price_after": 6.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-a455b1a171",
+      "chain": "صيدليات الدواء",
+      "product_name": "لوكس، جل استحمام، غسول جسم زهرة الأوركيد السحرية، بعطر فاخر - 1 لتر",
+      "price_after": 27.5,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-a55095fc89",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس جامبو حديثي الولادة رقم (1) 60 قطعة",
+      "price_after": 299.2,
+      "currency": "EGP",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-a8c5cb138c",
+      "chain": "صيدليات النهدي",
+      "product_name": "نوكس هير برودجيو طقم ستارتر (شامبو وبلسم وما قبل الغسل)",
+      "price_after": 68.97,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-ac8257aed9",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس ماكسي رقم (4) 8 قطع 7-15 كجم",
+      "price_after": 55.25,
+      "currency": "EGP",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-b09c4d805e",
+      "chain": "صيدليات النهدي",
+      "product_name": "قمر حفائض أطفال مقاس 7 عبوة ميجا - 30 حفاضة",
+      "price_after": 29.9,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-c20a4ddb70",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي صبغة شعر رقم 10.79 أشقر بلاتيني لؤلؤي",
+      "price_after": 10.05,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-c4bc2d919e",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي صبغة شعر رقم 9.1 أشقر رمادي فاتح جداً",
+      "price_after": 10.05,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
       "id": "of-c623dae4f9",
       "chain": "صيدليات النهدي",
       "product_name": "أ-ديرما بيولوجي كريم عناية شاملة للبشرة 40 مل",
@@ -2193,9 +2017,27 @@
       "currency": "SAR",
       "still_on_site": true,
       "verified_on_page": true,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
-      "price_after_previous": 45.0,
-      "price_before": 131.42
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-cd4db0cb08",
+      "chain": "صيدليات النهدي",
+      "product_name": "ذا بيورست سوليوشنز تونر للتحكم في الزيوت للبشرة الدهنية 200 مل",
+      "price_after": 20.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-ce7d4f91d5",
+      "chain": "صيدليات النهدي",
+      "product_name": "ديونيكا بخاخ مضاد للتعرق نعومة البودرة 200 مل",
+      "price_after": 9.95,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     },
     {
       "id": "of-cfdc3a8262",
@@ -2205,9 +2047,27 @@
       "currency": "SAR",
       "still_on_site": true,
       "verified_on_page": true,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
-      "price_after_previous": 30.05,
-      "price_before": 87.14
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-d00ba8d4f5",
+      "chain": "صيدليات النهدي",
+      "product_name": "بودي ليشيوس - فلورال فانتزي - بودي سبلاش ٢١٧ مل",
+      "price_after": 9.95,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-d103a3db69",
+      "chain": "صيدليات النهدي",
+      "product_name": "بورن وينر بروتين كوكيز اكتيف شوكولا مضاعفة 60 جم",
+      "price_after": 5.9,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     },
     {
       "id": "of-d2a48f5e2b",
@@ -2220,6 +2080,46 @@
       "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     },
     {
+      "id": "of-d522cb8348",
+      "chain": "صيدليات النهدي",
+      "product_name": "قمر حفائض (6-12) شهر (8-14)كجم-مقاس(4)- 76حفاضة",
+      "price_after": 39.91,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-dbc9e4e766",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي زيت ترميم الشعر بالكيراتين وزيت المونوي - 100 مل",
+      "price_after": 13.11,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-de70fbcaa8",
+      "chain": "صيدليات النهدي",
+      "product_name": "فاركوم اتش دي صبغة شعر رقم 1 أسود أبنوسي",
+      "price_after": 10.05,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-e78db10f91",
+      "chain": "صيدلية.كوم",
+      "product_name": "ايسينس قلم تحديد العيون ضد الماء 02 بني",
+      "price_after": 11.99,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
       "id": "of-ebe1108ad3",
       "chain": "صيدليات النهدي",
       "product_name": "نوكس غسول الجسم بالعسل 400 مل",
@@ -2227,27 +2127,88 @@
       "currency": "SAR",
       "still_on_site": true,
       "verified_on_page": true,
-      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته",
-      "price_after_previous": 40.0,
-      "price_before": 131.23
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-f0afbcd8fd",
+      "chain": "صيدليات الدواء",
+      "product_name": "دوف، جل استحمام بالصندل والهيل - 532 مل",
+      "price_after": 40.42,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-f138746468",
+      "chain": "صيدليات النهدي",
+      "product_name": "فلورجا سكن يونيفاي سيروم 30 مل",
+      "price_after": 141.75,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-f5ff559424",
+      "chain": "صيدليات النهدي",
+      "product_name": "ذا بيورست سوليوشنز سيروم لتفتيح البشرة 30 مل",
+      "price_after": 20.0,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-f9cdcd495c",
+      "chain": "صيدليات النهدي",
+      "product_name": "بودي ليشيوس - عود بوكيه - بودي سبلاش ٢١٧ مل",
+      "price_after": 9.95,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-fac47c9907",
+      "chain": "صيدليات سيف",
+      "product_name": "مولفيكس جونيور رقم (5) 7 قطع 11-25 كجم",
+      "price_after": 53.55,
+      "currency": "EGP",
+      "still_on_site": true,
+      "verified_on_page": true,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-fcb5d5ffb8",
+      "chain": "صيدليات النهدي",
+      "product_name": "قمر حفائض مقاس (1)-عبوه ميجا 66 حفاضة",
+      "price_after": 29.9,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-fdf48652e7",
+      "chain": "صيدليات النهدي",
+      "product_name": "كارلسون ماجنيسيم 350 مج 180 كبسول",
+      "price_after": 33.35,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
+    },
+    {
+      "id": "of-ff28d859e3",
+      "chain": "صيدليات النهدي",
+      "product_name": "بودي ليشيوس - جاسمين بلووم - بودي سبلاش ٢١٧ مل",
+      "price_after": 9.95,
+      "currency": "SAR",
+      "still_on_site": true,
+      "verified_on_page": false,
+      "reason": "فضل معروض — لسه على الموقع بس ما دخلش تحديد الدورة دي، أو اتأكد إنه لسه ساري من صفحته"
     }
   ],
-  "dropped_from_selection_count": 10,
-  "verify_manually": [
-    {
-      "id": "of-6842742a65",
-      "chain": "صيدليات الدواء",
-      "product_name": "بيوتي تايم، اسفنجة بحر طبيعية حجم وسط - 1 قطع",
-      "price_after": 1.0,
-      "price_before": 92.0,
-      "evidence": {
-        "status": "ok",
-        "checked_at": "2026-12-31T23:29:00+02:00",
-        "url": "https://www.al-dawaa.com/ar/p/505118/beautytime-natural-sea-sponge-medium-1-pc",
-        "page_price": 1.0,
-        "page_original": 92.0,
-        "note": "صفحة المنتج فيها السعرين ١ و٩٢ ر.س — العرض حقيقي"
-      }
-    }
-  ]
+  "dropped_from_selection_count": 82
 }
