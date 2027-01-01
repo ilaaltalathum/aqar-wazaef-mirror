@@ -1679,6 +1679,99 @@
 "pound": 44920.0,
 "source_switch": true,
 "source_switch_from": "iSagha"
+},
+{
+"at": "2027-01-01T16:00",
+"last_checked": "2027-01-01T16:03:05+02:00",
+"source": "goldinegypt",
+"k24": 6415,
+"k21": 5615,
+"k18": 4815,
+"pound": 44920.0
+},
+{
+"at": "2027-01-01T16:54",
+"last_checked": "2027-01-01T17:58:39+02:00",
+"source": "iSagha",
+"k24": 6411.5,
+"k21": 5610.0,
+"k18": 4808.5,
+"pound": 44880.0,
+"source_switch": true,
+"source_switch_from": "goldinegypt"
+},
+{
+"at": "2027-01-01T17:58",
+"k24": 6411.5,
+"k21": 5610.0,
+"k18": null,
+"pound": null,
+"source": "iSagha"
+},
+{
+"at": "2027-01-01T18:30",
+"last_checked": "2027-01-01T18:58:41+02:00",
+"source": "goldinegypt",
+"k24": 6410,
+"k21": 5610,
+"k18": 4810,
+"pound": 44880.0,
+"source_switch": true,
+"source_switch_from": "iSagha"
+},
+{
+"at": "2027-01-01T19:00",
+"last_checked": "2027-01-01T19:05:11+02:00",
+"source": "goldinegypt",
+"k24": 6410,
+"k21": 5610,
+"k18": 4810,
+"pound": 44880.0
+},
+{
+"at": "2027-01-01T20:00",
+"last_checked": "2027-01-01T20:02:04+02:00",
+"source": "goldinegypt",
+"k24": 6410,
+"k21": 5610,
+"k18": 4810,
+"pound": 44880.0
+},
+{
+"at": "2027-01-01T21:00",
+"last_checked": "2027-01-01T21:01:04+02:00",
+"source": "goldinegypt",
+"k24": 6410,
+"k21": 5610,
+"k18": 4810,
+"pound": 44880.0
+},
+{
+"at": "2027-01-01T21:30",
+"last_checked": "2027-01-01T21:36:41+02:00",
+"source": "goldinegypt",
+"k24": 6425,
+"k21": 5620,
+"k18": 4815,
+"pound": 44880.0
+},
+{
+"at": "2027-01-01T22:00",
+"last_checked": "2027-01-01T22:02:43+02:00",
+"source": "goldinegypt",
+"k24": 6425,
+"k21": 5620,
+"k18": 4815,
+"pound": 44880.0
+},
+{
+"at": "2027-01-01T23:00",
+"last_checked": "2027-01-01T23:02:45+02:00",
+"source": "goldinegypt",
+"k24": 6425,
+"k21": 5620,
+"k18": 4815,
+"pound": 44880.0
 }
 ],
 "sources_note_ar": "كل قراءة ومعاها مصدرها. iSagha هو المرجع؛ لو كان واقف وقت القراءة بتتسجل من goldinegypt ومعلّمة بيه — فمفيش خلط بين مصدرين في نفس السلسلة.",
